@@ -68,11 +68,11 @@ export const jocs: Joc[] = [
     genere: "Misteri i rebel·lia al bosc",
     lema: "El bosc no té Wi-Fi. Té arrels.",
     desc: "Al Bosc de la Coma, l'empresa NaturaPlus vol plantar arbres de plàstic amb Wi-Fi i vendre aire pur embotellat a l'entrada. Les excavadores han tallat la Xarxa Miceli, l'internet dels fongs que lliga les arrels. La Iri i la Vet, de nenes, tenen un cap de setmana per tornar-la a encendre, abans que arribi el formigó.",
-    metadesc: "L'Última Arrel, una aventura gràfica en català i gratuïta per a nenes i nens a partir de 8 anys: dues germanes, un bosc i l'internet dels fongs. Es juga al navegador.",
+    metadesc: "L'Última Arrel, una aventura gràfica en català i gratuïta, per a tots els públics a partir de 8 anys: dues germanes, un bosc i l'internet dels fongs. Es juga al navegador.",
     captura: { src: "/img/ultimaarrel-joc.png", alt: "L'Última Arrel: la Iri, a la vora del Bosc de la Coma, al costat d'una porteta al peu d'un roure gros; a l'altra banda de la tanca, les excavadores i un cartell de «Bosc 2.0»", w: 640, h: 360 },
     portada: { src: "/img/ultimaarrel-portada.png", alt: "Portada de L'Última Arrel: un roure vell al capvespre, amb una porteta a la soca i, sota terra, les arrels lligades per fils de llum turquesa", w: 640, h: 360 },
     captura2: { src: "/img/ultimaarrel-joc2.png", alt: "La Zona Zero: la gent del poble davant de l'escenari de NaturaPlus, amb una pantalla de «Bosc 2.0» i ampolles gegants d'«Aire Pur»", w: 640, h: 360 },
-    fitxa: [["Tipus", "Aventura gràfica"], ["Durada", "1–1,5 hores"], ["Edat recomanada", "A partir de 8 anys"], ["Juga a", "Navegador, ordinador"]],
+    fitxa: [["Tipus", "Aventura gràfica"], ["Durada", "1–1,5 hores"], ["Edat recomanada", "Per a tots els públics, a partir de 8 anys"], ["Juga a", "Navegador, ordinador"]],
     fitxaExtra: [],
   },
   {

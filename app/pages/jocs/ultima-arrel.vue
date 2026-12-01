@@ -85,7 +85,7 @@ useJoc(j)
 
   <section>
     <div class="wrap">
-      <h2>Per a nenes i nens, i per a qui els acompanya</h2>
+      <h2>Per jugar-hi en família</h2>
       <p class="text">A cada escena hi ha dues o tres coses per fer, i tot el que cal és allà mateix. La lupa dona pistes: uns fils turquesa assenyalen on mirar. No es pot perdre. Les paraules difícils s'expliquen quan surten.</p>
     </div>
   </section>
