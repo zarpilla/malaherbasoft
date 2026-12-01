@@ -1,0 +1,13 @@
+[
+  {"n": "cambra", "s": {"rooms": {"iri": "fabrica_cambra", "vet": "gavina_cella"}, "items": {}, "active": "iri", "estat": {"flags": {"alarma_apagada": true, "porta_cambra_oberta": true}, "vars": {}}}, "espera": 1500},
+  {"n": "calderes", "s": {"rooms": {"iri": "fabrica_calderes", "vet": "gavina_cella"}, "items": {}, "active": "iri", "estat": {"flags": {}, "vars": {}}}, "espera": 2500},
+  {"n": "cella", "s": {"rooms": {"iri": "fabrica_cambra", "vet": "gavina_cella"}, "items": {}, "active": "vet", "estat": {"flags": {}, "vars": {}}}, "espera": 1200},
+  {"n": "memoria", "s": {"rooms": {"iri": "fabrica_cambra", "vet": "gavina_memoria"}, "items": {}, "active": "vet", "estat": {"flags": {"acte1_acabat": true, "porta_cella_oberta": true}, "vars": {}}}, "espera": 1500},
+  {"n": "magatzem", "s": {"rooms": {"iri": "fabrica_magatzem", "vet": "gavina_cella"}, "items": {}, "active": "iri", "estat": {"flags": {}, "vars": {}}}, "espera": 1500},
+  {"n": "nau", "s": {"rooms": {"iri": "proleg_gavina", "vet": "proleg_gavina"}, "items": {}, "active": "iri", "estat": {"flags": {}, "vars": {}}}, "espera": 600},
+  {"n": "passadis", "s": {"rooms": {"iri": "fabrica_cambra", "vet": "gavina_passadis"}, "items": {}, "active": "vet", "estat": {"flags": {"acte1_acabat": true, "porta_cella_oberta": true}, "vars": {}}}, "espera": 1500},
+  {"n": "fabrica_despatx", "s": {"rooms": {"iri": "fabrica_despatx", "vet": "fabrica_despatx"}, "items": {}, "active": "iri"}, "espera": 1500},
+  {"n": "fabrica_moll", "s": {"rooms": {"iri": "fabrica_moll", "vet": "fabrica_moll"}, "items": {}, "active": "iri"}, "espera": 1500},
+  {"n": "gavina_hangar", "s": {"rooms": {"iri": "gavina_hangar", "vet": "gavina_hangar"}, "items": {}, "active": "vet"}, "espera": 1500},
+  {"n": "proleg_fabrica", "s": {"rooms": {"iri": "proleg_fabrica", "vet": "proleg_fabrica"}, "items": {}, "active": "iri"}, "espera": 1500}
+]

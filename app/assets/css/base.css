@@ -1,0 +1,21 @@
+/* El que comparteixen totes les pàgines. Disseny fosc a propòsit. */
+:root {
+  --night: #15131f;      /* cel de les portades */
+  --night-2: #1d1a2b;
+  --ink: #ece7dc;
+  --ink-dim: #a9a3b8;
+  --sap: #9cc46a;        /* la mala herba */
+  --line: #2f2a44;
+  --display: "Pixelify Sans", "Courier New", monospace;
+  --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--sap); outline-offset: 3px; }
+.wrap {
+  max-width: var(--ample, 1080px); margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}

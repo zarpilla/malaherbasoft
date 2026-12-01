@@ -1,0 +1,12 @@
+[
+  {"n": "popa", "s": {"rooms": {"iri": "coberta_popa", "vet": "coberta_popa"}, "items": {}, "active": "vet", "estat": {"flags": {}, "vars": {"escena": 2}}}, "espera": 1500, "max": 14},
+  {"n": "infermeria", "s": {"rooms": {"iri": "sala_maquines", "vet": "infermeria"}, "items": {}, "active": "vet", "estat": {"flags": {}, "vars": {"escena": 2}}}, "espera": 1500},
+  {"n": "maquines", "s": {"rooms": {"iri": "sala_maquines", "vet": "pont"}, "items": {}, "active": "iri", "estat": {"flags": {}, "vars": {}}}, "espera": 1500},
+  {"n": "pont", "s": {"rooms": {"iri": "sala_maquines", "vet": "pont"}, "items": {}, "active": "vet", "estat": {"flags": {}, "vars": {"escena": 2}}}, "espera": 1500},
+  {"n": "proa", "s": {"rooms": {"iri": "coberta_proa", "vet": "infermeria"}, "items": {}, "active": "iri", "estat": {"flags": {}, "vars": {"escena": 2}}}, "espera": 1500},
+  {"n": "menjador", "s": {"rooms": {"iri": "sala_maquines", "vet": "menjador"}, "items": {}, "active": "vet", "estat": {"flags": {}, "vars": {"escena": 2}}}, "espera": 1500},
+  {"n": "camarot", "s": {"rooms": {"iri": "camarot_iri", "vet": "pont"}, "items": {}, "active": "iri", "estat": {"flags": {}, "vars": {}}}, "espera": 1500},
+  {"n": "lab", "s": {"rooms": {"iri": "sala_maquines", "vet": "laboratori"}, "items": {}, "active": "vet", "estat": {"flags": {}, "vars": {"escena": 2}}}, "espera": 1500},
+  {"n": "cuina", "s": {"rooms": {"iri": "sala_maquines", "vet": "cuina"}, "items": {}, "active": "vet", "estat": {"flags": {}, "vars": {"escena": 2}}}, "espera": 1500},
+  {"n": "proleg_punt7", "s": {"rooms": {"iri": "proleg_punt7", "vet": "proleg_punt7"}, "items": {}, "active": "iri"}, "espera": 1500}
+]

@@ -1,0 +1,154 @@
+/* Landings de les aventures: les captures manen. Mateixa nit i lletres que la home; cada pàgina hi posa el color del joc (--accent). */
+:where(html.p-joc) {
+--ample: 1180px;
+body { overflow-x: hidden; }
+img { display: block; width: 100%; height: auto; }
+.hero img, dialog img { image-rendering: pixelated; } /* les altres captures són al doble (1280) i es redueixen suaus, que el text es llegeixi */
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h2 { font-weight: 600; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.1; }
+h3 { font-weight: 600; font-size: 1.25rem; line-height: 1.25; }
+.text { color: var(--ink-dim); max-width: 62ch; margin: 14px 0 0; }
+figure { margin: 0; }
+figcaption { color: var(--ink-dim); font-size: .95rem; line-height: 1.45; margin-top: 10px; }
+figure img, .escena { border: 2px solid var(--line); }
+q { quotes: "«" "»"; color: var(--ink); font-style: italic; }
+section { padding-block: 64px; }
+.banda { background: var(--night-2); border-block: 2px solid var(--line); }
+.banda + .banda { border-top: 0; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* portada: la pantalla de títol del joc, tan gran com càpiga deixant a la vista el botó */
+.hero { padding-block: 8px 64px; }
+.hero h1 { width: min(100%, max(560px, calc((100svh - 330px) * 16 / 9))); margin: 0 auto; }
+.hero h1 img { border: 3px solid var(--accent); }
+.hero .intro { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px 56px; margin-top: 32px; align-items: start; }
+.hero .lema { font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.2 var(--display); color: var(--accent); margin: 0; text-wrap: balance; }
+.hero .accio { margin-top: 24px; }
+.hero p.desc { margin: 0; max-width: 58ch; font-size: 1.1rem; line-height: 1.55; }
+.play {
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 700 1.15rem/1 var(--display); letter-spacing: .03em;
+  background: var(--accent); color: var(--night); text-decoration: none;
+  padding: 16px 24px; box-shadow: 4px 4px 0 var(--ink);
+  transition: transform .08s, box-shadow .08s;
+}
+.play:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.play:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+.play svg { width: 12px; height: 14px; }
+.soon { display: inline-block; font: 700 1.1rem/1 var(--display); color: var(--accent); border: 2px dashed var(--accent); padding: 14px 20px; }
+.gratis { display: block; color: var(--ink-dim); font-size: .95rem; margin-top: 14px; }
+
+/* captures de dues en dues */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; margin-top: 32px; }
+.wide { margin-top: 32px; }
+
+/* text i captura de costat */
+.costat { display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px 48px; align-items: center; }
+.costat.gira { grid-template-columns: 1.5fr 1fr; }
+.costat > * { min-width: 0; }
+
+/* conversa del joc */
+.conversa { margin: 22px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; align-items: baseline; }
+.conversa dt { font: 600 1rem/1.4 var(--display); color: var(--accent); }
+.conversa dd { margin: 0; line-height: 1.45; }
+
+/* els passos, en ordre */
+.passos { list-style: none; margin: 32px 0 0; padding: 0; counter-reset: pas; display: grid; grid-template-columns: 1fr 1fr; gap: 36px 20px; }
+.passos li { counter-increment: pas; }
+.passos h3 { margin-top: 14px; }
+.passos h3::before { content: counter(pas) ". "; color: var(--accent); }
+.passos p { margin: 4px 0 0; color: var(--ink-dim); line-height: 1.45; }
+
+/* fitxes curtes de text */
+.fitxes { margin: 32px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fitxes > div { border: 2px solid var(--line); background: var(--night); padding: 18px 20px; }
+.fitxes dt { font: 600 1.15rem/1.3 var(--display); color: var(--accent); }
+.fitxes dd { margin: 6px 0 0; line-height: 1.45; }
+.fitxes dd small { display: block; color: var(--ink-dim); font-size: .95rem; margin-bottom: 4px; }
+.fitxes dd::first-letter { text-transform: uppercase; }
+
+/* pestanyes sense JavaScript */
+.tabs { border: 0; padding: 0; margin: 32px 0 0; min-width: 0; }
+.tabs legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tabs input { position: absolute; opacity: 0; pointer-events: none; }
+.tabs .tria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+.tabs label { cursor: pointer; padding: 12px 8px; text-align: center; border: 2px solid var(--line); font: 600 1.1rem/1.2 var(--display); }
+.tabs label:hover { border-color: var(--accent); }
+.tabs .panells > figure { display: none; }
+#t1:checked ~ .panells > :nth-child(1), #t2:checked ~ .panells > :nth-child(2), #t3:checked ~ .panells > :nth-child(3), #t4:checked ~ .panells > :nth-child(4) { display: block; }
+#t1:checked ~ .tria [for=t1], #t2:checked ~ .tria [for=t2], #t3:checked ~ .tria [for=t3], #t4:checked ~ .tria [for=t4] { background: var(--accent); border-color: var(--accent); color: var(--night); }
+.tabs input:focus-visible ~ .tria { outline: 2px solid var(--sap); outline-offset: 4px; }
+
+/* l'escena que es toca */
+.escena { position: relative; margin-top: 32px; overflow: hidden; }
+.escena button { display: none; }
+.diu { display: none; }
+.noms { display: none; }
+.frases { margin: 20px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; }
+.frases dt { font: 600 1rem/1.5 var(--display); color: var(--accent); }
+.frases dd { margin: 0; }
+.js .frases { display: none; }
+.js .escena button {
+  display: block; position: absolute; padding: 0; border: 0; background: none; cursor: pointer;
+  --l: 16px; --g: 3px; --c: color-mix(in srgb, var(--accent) 85%, #fff); opacity: .95; filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 2px #000);
+  background:
+    linear-gradient(var(--c) 0 0) 0 0 / var(--l) var(--g), linear-gradient(var(--c) 0 0) 0 0 / var(--g) var(--l),
+    linear-gradient(var(--c) 0 0) 100% 0 / var(--l) var(--g), linear-gradient(var(--c) 0 0) 100% 0 / var(--g) var(--l),
+    linear-gradient(var(--c) 0 0) 0 100% / var(--l) var(--g), linear-gradient(var(--c) 0 0) 0 100% / var(--g) var(--l),
+    linear-gradient(var(--c) 0 0) 100% 100% / var(--l) var(--g), linear-gradient(var(--c) 0 0) 100% 100% / var(--g) var(--l);
+  background-repeat: no-repeat;
+}
+.js .escena button:hover, .js .escena button.ara { opacity: 1; background-color: color-mix(in srgb, var(--accent) 22%, transparent); }
+.js .diu { display: flex; align-items: center; min-height: 6.4em; margin: 0; padding: 14px 20px; background: #0c0a14; border: 2px solid var(--line); border-top: 0; font-size: 1.15rem; line-height: 1.45; }
+.js .noms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.noms button { font: 500 1rem/1.2 var(--display); color: var(--ink); background: none; border: 2px solid var(--line); padding: 10px 14px; cursor: pointer; }
+.noms button:hover { border-color: var(--accent); }
+.noms button.vist { color: var(--accent); }
+.noms button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--night); }
+
+/* galeria */
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 12px; margin-top: 32px; }
+.gallery .full { grid-column: 1 / -1; }
+.gallery figcaption { margin: 6px 2px 4px; }
+a.zoom { display: block; cursor: zoom-in; }
+
+/* Aigua Verne: el preu */
+.preu { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: end; max-width: 520px; }
+.preu li { font: 700 1.4rem/1 var(--display); color: var(--accent); text-align: center; }
+.preu li::after { content: ""; display: block; margin-top: 8px; height: calc(var(--v) * 1.1px); background: var(--accent); }
+
+/* La Conjura de l'Avet: les tres còpies */
+.copies { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.copies li { background: #e3d1a4; color: #33230f; padding: 34px 16px 30px; text-align: center; font: 600 clamp(1.4rem, 3vw, 2.1rem)/1 var(--display); }
+.copies li small { display: block; font: 400 .95rem/1.3 var(--body); margin-bottom: 10px; }
+.copies mark { background: none; color: #b3251c; }
+
+.meta { display: flex; flex-wrap: wrap; gap: 20px 56px; margin: 0; }
+.meta dt { font: 500 .85rem/1.8 var(--display); color: var(--ink-dim); }
+.meta dd { margin: 0; font-size: 1.1rem; }
+.fi { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+
+.altres ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.altres a { display: block; text-decoration: none; font: 500 1rem/1.25 var(--display); }
+.altres img { border: 2px solid var(--line); margin-bottom: 8px; aspect-ratio: 16/9; object-fit: cover; }
+.altres a:hover img { border-color: var(--ink); }
+.altres h2 { font-size: 1.5rem; }
+
+
+@media (max-width: 760px) {
+  section { padding-block: 48px; }
+  .hero { padding-block: 0 48px; }
+  .hero h1 { width: auto; margin-inline: -16px; }
+  .hero h1 img { border-inline: 0; }
+  .hero .intro, .pair, .passos, .costat, .costat.gira, .fitxes, .gallery { grid-template-columns: 1fr; }
+  .hero .intro { margin-top: 22px; }
+  .costat.gira figure { order: 2; }
+  .escena { margin-inline: -16px; border-inline: 0; }
+  .js .escena button { --l: 7px; --g: 2px; }
+  .js .diu { margin-inline: -16px; border-inline: 0; min-height: 8em; }
+  .tabs .tria { grid-template-columns: 1fr 1fr; }
+  .altres ul { grid-template-columns: 1fr 1fr; }
+  .copies { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .play { transition: none; } }
+}

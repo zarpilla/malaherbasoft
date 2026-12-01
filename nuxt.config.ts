@@ -1,0 +1,55 @@
+import { jocs } from './app/data/jocs'
+
+// Dades del titular per a l'avís legal (.env en local, secrets a GitHub Actions). Només es fan servir en generar la web.
+const legal = {
+  titular: process.env.LEGAL_TITULAR || '',
+  nif: process.env.LEGAL_NIF || '',
+  domicili: process.env.LEGAL_DOMICILI || '',
+  correu: process.env.LEGAL_CORREU || '',
+}
+const falten = Object.entries(legal).filter(([, v]) => !v).map(([k]) => `LEGAL_${k.toUpperCase()}`)
+// La LSSI obliga a publicar-les: a la CI no es genera mai una web sense.
+if (falten.length && process.env.CI) throw new Error(`Falten variables per a l'avís legal: ${falten.join(', ')}`)
+for (const k of Object.keys(legal) as (keyof typeof legal)[]) legal[k] ||= `[${k}]`
+
+// Adreces antigues (acabades en .html) → noves
+const antigues = Object.fromEntries([
+  ['/avis-legal.html', '/avis-legal/'],
+  ...jocs.map((j) => [`/${j.slug}.html`, `/jocs/${j.slug}/`]),
+  ['/jocs', '/#jocs'],
+].map(([de, a]) => [de, { redirect: a }]))
+
+export default defineNuxtConfig({
+  compatibilityDate: '2026-11-01',
+  telemetry: false,
+  devtools: { enabled: false },
+  css: ['~/assets/css/base.css'],
+  // Pàgines estàtiques sense el JavaScript de Vue: els únics scripts són els de public/ (joc.js i verba.js)
+  features: { noScripts: 'all' },
+  experimental: { payloadExtraction: false, appManifest: false },
+  runtimeConfig: { legal },
+  routeRules: antigues,
+  nitro: {
+    prerender: {
+      // Sense seguir enllaços: /ni-un-ou/ i companyia són els jocs, que es publiquen des d'un altre repositori
+      crawlLinks: false,
+      failOnError: true,
+      routes: ['/', '/avis-legal', ...jocs.map((j) => `/jocs/${j.slug}`), ...Object.keys(antigues)],
+      ignore: ['/200.html', '/404.html'],
+    },
+  },
+  app: {
+    head: {
+      htmlAttrs: { lang: 'ca' },
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
+      link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
+        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        { rel: 'preload', href: '/fonts/pixelify-sans.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
+        { rel: 'preload', href: '/fonts/atkinson-400.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
+        { rel: 'stylesheet', href: '/fonts/fonts.css' },
+      ],
+    },
+  },
+})

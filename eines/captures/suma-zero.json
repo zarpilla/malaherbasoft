@@ -1,0 +1,13 @@
+[
+  {"n": "bar", "s": {"rooms": {"iri": "pis_estudi", "vet": "bar_sala"}, "items": {}, "active": "vet", "estat": {"flags": {"vet_marxa": true}, "vars": {}}}, "espera": 1500},
+  {"n": "terminal", "s": {"rooms": {"iri": "aeroport_terminal", "vet": "aeroport_terminal"}, "items": {}, "active": "vet", "estat": {"flags": {"vet_marxa": true, "bar_fet": true}, "vars": {}}}, "espera": 1200},
+  {"n": "vestibul", "s": {"rooms": {"iri": "bcmu_moll", "vet": "bcmu_vestibul"}, "items": {}, "active": "vet", "estat": {"flags": {"vet_marxa": true, "bar_fet": true, "aeroport_fet": true, "acte1_fet": true}, "vars": {}}}, "espera": 1500},
+  {"n": "despatx", "s": {"rooms": {"iri": "bcmu_moll", "vet": "bcmu_despatx"}, "items": {}, "active": "vet", "estat": {"flags": {"vet_marxa": true, "bar_fet": true, "aeroport_fet": true, "acte1_fet": true, "auditoria_acceptada": true}, "vars": {}}}, "espera": 1500},
+  {"n": "moll", "s": {"rooms": {"iri": "bcmu_moll", "vet": "bcmu_vestibul"}, "items": {}, "active": "iri", "estat": {"flags": {"vet_marxa": true, "bar_fet": true, "aeroport_fet": true, "acte1_fet": true}, "vars": {}}}, "espera": 1500},
+  {"n": "oficina", "s": {"rooms": {"iri": "aeroport_oficina", "vet": "aeroport_terminal"}, "items": {}, "active": "iri", "estat": {"flags": {"vet_marxa": true, "bar_fet": true}, "vars": {}}}, "espera": 1500},
+  {"n": "seguretat", "s": {"rooms": {"iri": "bcmu_moll", "vet": "bcmu_seguretat"}, "items": {}, "active": "vet", "estat": {"flags": {"vet_marxa": true, "bar_fet": true, "aeroport_fet": true, "acte1_fet": true, "auditoria_acceptada": true}, "vars": {}}}, "espera": 1500},
+  {"n": "avio", "s": {"rooms": {"iri": "avio", "vet": "avio"}, "items": {}, "active": "iri", "estat": {"flags": {"vet_marxa": true, "bar_fet": true, "aeroport_fet": true}, "vars": {}}}, "espera": 900, "max": 14},
+  {"n": "cuina", "s": {"rooms": {"iri": "pis_estudi", "vet": "pis_cuina"}, "items": {}, "active": "vet", "estat": {"flags": {}, "vars": {}}}, "espera": 1500},
+  {"n": "pis_estudi", "s": {"rooms": {"iri": "pis_estudi", "vet": "pis_estudi"}, "items": {}, "active": "iri"}, "espera": 1500},
+  {"n": "proleg_ginebra", "s": {"rooms": {"iri": "proleg_ginebra", "vet": "proleg_ginebra"}, "items": {}, "active": "iri"}, "espera": 1500}
+]

@@ -1,0 +1,16 @@
+[
+  {"n": "proleg", "s": {"rooms": {"iri": "proleg_terra2", "vet": "proleg_terra2"}, "items": {}, "active": "iri", "estat": {"flags": {}, "vars": {}}}, "espera": 800},
+  {"n": "aqua", "s": {"rooms": {"iri": "aqua_port", "vet": "aqua_port"}, "items": {}, "active": "iri", "estat": {"flags": {"aqua_oberta": true}, "vars": {"planeta": "aqua", "escena": 2}}}, "espera": 1500},
+  {"n": "fons", "s": {"rooms": {"iri": "aqua_fons", "vet": "aqua_fons"}, "items": {}, "active": "vet", "estat": {"flags": {"aqua_oberta": true}, "vars": {"planeta": "aqua", "escena": 2}}}, "espera": 1500},
+  {"n": "juana", "s": {"rooms": {"iri": "casa_juana", "vet": "casa_juana"}, "items": {}, "active": "vet", "estat": {"flags": {"aqua_oberta": true}, "vars": {"planeta": "aqua", "escena": 2}}}, "espera": 1500},
+  {"n": "port", "s": {"rooms": {"iri": "port_terra2", "vet": "port_terra2"}, "items": {}, "active": "vet", "estat": {"flags": {}, "vars": {}}}, "espera": 1500},
+  {"n": "mapa", "s": {"rooms": {"iri": "cantimplora_mapa", "vet": "cantimplora_bodega"}, "items": {}, "active": "iri", "estat": {"flags": {"aqua_oberta": true, "ferrum_oberta": true}, "vars": {}}}, "espera": 1500},
+  {"n": "salo", "s": {"rooms": {"iri": "palau_salo", "vet": "palau_servei"}, "items": {}, "active": "iri", "estat": {"flags": {"subhasta_comencada": true, "iri_gala": true}, "vars": {"preu_aigua": 112}}}, "espera": 1500},
+  {"n": "cantimplora_pont", "s": {"rooms": {"iri": "cantimplora_pont", "vet": "cantimplora_pont"}, "items": {}, "active": "iri"}, "espera": 1500},
+  {"n": "ferrum_carrer", "s": {"rooms": {"iri": "ferrum_carrer", "vet": "ferrum_carrer"}, "items": {}, "active": "iri"}, "espera": 1500},
+  {"n": "granja_graner_v", "s": {"rooms": {"iri": "granja_graner", "vet": "granja_graner"}, "items": {}, "active": "vet"}, "espera": 1500},
+  {"n": "granja_pati", "s": {"rooms": {"iri": "granja_pati", "vet": "granja_pati"}, "items": {}, "active": "iri"}, "espera": 1500},
+  {"n": "proleg_palau", "s": {"rooms": {"iri": "proleg_palau", "vet": "proleg_palau"}, "items": {}, "active": "iri"}, "espera": 1500},
+  {"n": "verdant_jardi", "s": {"rooms": {"iri": "verdant_jardi", "vet": "verdant_jardi"}, "items": {}, "active": "iri"}, "espera": 1500},
+  {"n": "verdant_jardi_v", "s": {"rooms": {"iri": "verdant_jardi", "vet": "verdant_jardi"}, "items": {}, "active": "vet"}, "espera": 1500}
+]

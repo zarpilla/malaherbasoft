@@ -1,0 +1,12 @@
+[
+  {"n": "claustre", "s": {"rooms": {"iri": "claustre", "vet": "claustre"}, "items": {}, "active": "vet", "estat": {"flags": {}, "vars": {"fase": 1}}}, "espera": 1500},
+  {"n": "placa", "s": {"rooms": {"iri": "placa_sant_pol", "vet": "placa_sant_pol"}, "items": {}, "active": "iri", "estat": {"flags": {}, "vars": {"fase": 1}}}, "espera": 1500},
+  {"n": "pont", "s": {"rooms": {"iri": "pont_ter", "vet": "claustre"}, "items": {}, "active": "iri", "estat": {"flags": {}, "vars": {"fase": 1}}}, "espera": 1500},
+  {"n": "apotecaria", "s": {"rooms": {"iri": "bugaderia", "vet": "apotecaria"}, "items": {}, "active": "vet", "estat": {"flags": {}, "vars": {"fase": 2}}}, "espera": 1500},
+  {"n": "scriptorium", "s": {"rooms": {"iri": "porteria", "vet": "scriptorium"}, "items": {}, "active": "vet", "estat": {"flags": {"disfressades": true, "porteria_passada": true}, "vars": {"fase": 3}}}, "espera": 1500},
+  {"n": "porteria", "s": {"rooms": {"iri": "porteria", "vet": "porteria"}, "items": {}, "active": "vet", "estat": {"flags": {"disfressades": true, "habits_fets": true}, "vars": {"fase": 3}}}, "espera": 1500},
+  {"n": "avet", "s": {"rooms": {"iri": "mur_avet", "vet": "mur_avet"}, "items": {}, "active": "iri", "estat": {"flags": {}, "vars": {}}}, "espera": 800, "max": 14},
+  {"n": "proleg", "s": {"rooms": {"iri": "proleg", "vet": "proleg"}, "items": {}, "active": "iri", "estat": {"flags": {}, "vars": {}}}, "espera": 600},
+  {"n": "placa_e", "s": {"rooms": {"iri": "placa_sant_pol", "vet": "claustre"}, "items": {}, "active": "iri", "estat": {"flags": {}, "vars": {"fase": 1}}}, "espera": 1500, "passos": [["click", 15, 250], ["wait", 3500], ["click", 300, 235], ["wait", 3500], ["move", 639, 359], ["wait", 800]]},
+  {"n": "mur_avet", "s": {"rooms": {"iri": "mur_avet", "vet": "mur_avet"}, "items": {}, "active": "iri"}, "espera": 1500}
+]

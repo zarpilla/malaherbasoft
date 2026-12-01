@@ -1,0 +1,6 @@
+{
+  "situacio": {"rooms": {"vet": "gavina_cella", "iri": "fabrica_calderes"}, "items": {"vet": ["avis_reciclatge", "llapis_ulls"]}, "active": "vet"},
+  "esperaEntrada": 5000,
+  "abans": [["tap", 576, 296], ["wait", 800], ["tap", 576, 296], ["wait", 800], ["tap", 576, 296], ["wait", 800], ["tap", 576, 296], ["wait", 800], ["tap", 576, 296], ["wait", 800], ["tap", 576, 296], ["wait", 800], ["tap", 576, 296], ["wait", 800], ["tap", 576, 296], ["wait", 800], ["tap", 576, 296], ["wait", 800], ["move", 560, 40, 200], ["wait", 900]],
+  "passos": [["wait", 400], ["click", 191, 344], ["wait", 350], ["move", 448, 67, 600], ["wait", 500], ["tap", 448, 67], ["wait", 5200]]
+}

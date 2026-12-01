@@ -1,0 +1,73 @@
+<script setup lang="ts">
+// Les dades del titular no són al repositori: vegeu .env.example
+const { legal } = useRuntimeConfig()
+useHead({ title: 'Avís legal i privacitat · Mala Herba Soft' })
+useSeoMeta({ description: 'Avís legal i política de privacitat de Mala Herba Soft.' })
+useHead({ htmlAttrs: { class: 'p-legal' } })
+</script>
+
+<template>
+  <div class="wrap legal">
+  <h1>Avís legal i privacitat</h1>
+  <p class="upd">Darrera actualització: 22 de novembre de 2026</p>
+
+  <h2>Qui hi ha darrere</h2>
+  <p>En compliment de l'article 10 de la Llei 34/2002, de serveis de la societat de la informació i de comerç electrònic (LSSI), aquestes són les dades del titular de malaherbasoft.cat:</p>
+  <dl>
+    <dt>Titular</dt><dd>{{ legal.titular }}</dd>
+    <dt>Nom comercial</dt><dd>WebCoop</dd>
+    <dt>NIF</dt><dd>{{ legal.nif }}</dd>
+    <dt>Domicili</dt><dd>{{ legal.domicili }}</dd>
+    <dt>Correu</dt><dd><a :href="`mailto:${legal.correu}`">{{ legal.correu }}</a></dd>
+  </dl>
+
+  <h2>Condicions d'ús</h2>
+  <p>Mala Herba Soft publica aventures gràfiques en català per jugar al navegador. Els jocs són gratuïts, no tenen anuncis i no cal registrar-se per jugar-hi.</p>
+  <p>Si vols donar suport al projecte, ho pots fer a través de Buy Me a Coffee. Les aportacions són voluntàries i no donen accés a cap contingut extra. Buy Me a Coffee és un servei extern, amb les seves pròpies condicions i política de privacitat: les dades que hi facis servir les tracta Buy Me a Coffee, no aquesta web.</p>
+  <p>La web i els jocs s'ofereixen tal com són. Es fa el possible perquè funcionin bé, però no es pot garantir que estiguin sempre disponibles ni lliures d'errors.</p>
+
+  <h2>Propietat intel·lectual</h2>
+  <p>Els jocs, els textos, les il·lustracions i el disseny d'aquesta web són obra del titular, llevat que s'indiqui el contrari. Hi pots jugar i en pots compartir l'enllaç tant com vulguis. Per copiar-ne, modificar-ne o distribuir-ne el contingut, cal permís per escrit.</p>
+  <p>Les tipografies Pixelify Sans i Atkinson Hyperlegible es fan servir sota la llicència SIL Open Font License 1.1.</p>
+
+  <h2>Privacitat</h2>
+  <p>La responsable del tractament de les dades és la persona titular indicada a dalt. En resum: aquesta web no fa servir galetes, no té anuncis, no et segueix i no guarda cap dada que t'identifiqui.</p>
+
+  <h3>Estadístiques de joc</h3>
+  <p>Els jocs envien avisos anònims quan comences una partida, arribes a un acte nou o veus un final, i quanta estona hi has jugat. Al servidor només es guarda un comptador per dia, joc i esdeveniment. No es guarda cap adreça IP, identificador, galeta ni hora exacta, i amb aquestes dades no se't pot identificar.</p>
+  <p>Si el teu navegador té activat Global Privacy Control o Do Not Track, els jocs no envien res.</p>
+
+  <h3>Seguretat del servidor</h3>
+  <p>Per evitar abusos, el servei d'estadístiques té l'adreça IP de qui hi envia avisos en memòria durant un minut com a màxim, per limitar el nombre de crides. No s'escriu enlloc i s'esborra sola. La base legal és l'interès legítim de mantenir el servei segur (article 6.1.f del RGPD).</p>
+  <p>El servidor web que allotja aquesta web no guarda registres d'accés: ni adreces IP, ni pàgines visitades, ni dades del navegador.</p>
+
+  <h3>Partides desades</h3>
+  <p>Les partides i les preferències del joc es desen al teu navegador, al teu dispositiu. No s'envien enlloc i les pots esborrar quan vulguis netejant les dades del lloc al navegador. És un emmagatzematge necessari perquè el joc funcioni, i per això no requereix consentiment (article 22.2 de la LSSI).</p>
+
+  <h3>Si ens escrius</h3>
+  <p>Si escrius a <a :href="`mailto:${legal.correu}`">{{ legal.correu }}</a>, es farà servir la teva adreça i el teu missatge només per respondre't, i no es guardaran més temps del necessari.</p>
+
+  <h3>Els teus drets</h3>
+  <p>Pots exercir els drets d'accés, rectificació, supressió, oposició, limitació i portabilitat escrivint a <a :href="`mailto:${legal.correu}`">{{ legal.correu }}</a>. Si creus que no s'han respectat, pots presentar una reclamació davant l'Agència Espanyola de Protecció de Dades (<a href="https://www.aepd.es/" rel="noopener">aepd.es</a>).</p>
+  </div>
+</template>
+
+<style>
+:where(html.p-legal) {
+--ample: 760px;
+body { line-height: 1.65; }
+main a { color: var(--sap); }
+.legal { padding-block: 24px 48px; }
+h1 { font: 600 clamp(1.9rem, 5vw, 2.6rem)/1.1 var(--display); margin: 0 0 8px; }
+.upd { color: var(--ink-dim); margin: 0 0 32px; }
+h2 { font: 600 1.35rem/1.25 var(--display); margin: 40px 0 10px; padding-top: 24px; border-top: 1px solid var(--line); }
+h3 { font-size: 1.05rem; margin: 24px 0 6px; }
+p, ul { margin: 0 0 14px; }
+ul { padding-left: 1.2em; }
+li { margin-bottom: 6px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 0 0 14px; }
+dt { color: var(--ink-dim); }
+dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 10px; } }
+}
+</style>

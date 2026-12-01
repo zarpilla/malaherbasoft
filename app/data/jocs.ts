@@ -1,0 +1,151 @@
+// Els jocs, en l'ordre en què surten a la home. Aquí hi ha tot el que es repeteix (home, landing, «Els altres jocs»);
+// el contingut propi de cada landing és a app/pages/jocs/<slug>.vue.
+export interface Imatge { src: string; alt: string; w: number; h: number }
+export interface Joc {
+  /** La landing és a /jocs/<slug>/ i el joc, a /<slug>/ */
+  slug: string
+  titol: string
+  /** Curt, per als enllaços */
+  nom: string
+  accent: string
+  jugable: boolean
+  /** Art de píxels: les imatges no se suavitzen */
+  pixel: boolean
+  genere: string
+  lema: string
+  desc: string
+  metadesc: string
+  captura: Imatge
+  portada: Imatge
+  captura2: Imatge
+  fitxa: [string, string][]
+  /** Files que només surten a la landing */
+  fitxaExtra?: [string, string][]
+}
+
+export const jocs: Joc[] = [
+  {
+    slug: "suma-zero",
+    titol: "Suma Zero",
+    nom: "Suma Zero",
+    accent: "#5fd4c4",
+    jugable: true,
+    pixel: true,
+    genere: "Atracament amb cor polític",
+    lema: "Repartir tots els diners del món. Què podria sortir malament?",
+    desc: "L'Iri és hacker; la Vet, cambrera i mentidera professional. No tenen ni per pizzes. Volen colar-se al Banc Central Mundial Unificat i repartir tots els diners del món a parts iguals. El pla és un desastre. Funciona massa bé.",
+    metadesc: "Suma Zero, una aventura gràfica en català i gratuïta: una hacker i una cambrera volen colar-se al banc mundial i repartir tots els diners. Es juga al navegador.",
+    captura: { src: "/img/sumazero-joc.png", alt: "Partida a Suma Zero: al bar La Propina, la Vet mira el cartell: «Aquí no es fia, demà sí. La filosofia d'en Tomàs. I la de la banca mundial.»", w: 640, h: 360 },
+    portada: { src: "/img/sumazero-portada.png", alt: "Portada de Suma Zero: un pis amb una finestra il·luminada, la ciutat de nit i la torre del banc al fons", w: 640, h: 360 },
+    captura2: { src: "/img/sumazero-joc2.png", alt: "L'Iri, al pis d'estudiant, davant dels ordinadors, amb el gat al costat i caixes de pizza per terra", w: 640, h: 360 },
+    fitxa: [["Tipus", "Aventura gràfica"], ["Durada", "4–6 hores"], ["Edat recomanada", "A partir de 12 anys"], ["Juga a", "Navegador, ordinador"]],
+    fitxaExtra: [["Finals", "Tres"]],
+  },
+  {
+    slug: "aigua-verne",
+    titol: "Aigua Verne",
+    nom: "Aigua Verne",
+    accent: "#e8a94e",
+    jugable: true,
+    pixel: true,
+    genere: "Comèdia espacial especulativa",
+    lema: "L'aigua no s'ha acabat. Està guardada.",
+    desc: "Al sistema de Vesper, el Magnat Aurelià Verne bomba l'aigua de tres planetes cap a uns dipòsits en òrbita i la torna a vendre gota a gota, cada dilluns una mica més cara. L'Iri, pilot, i la Vet, enginyera, no volen salvar ningú: volen el pou de la granja del pare. Per tenir-lo, hauran d'obrir els dipòsits el dia que el Magnat s'ho juga tot.",
+    metadesc: "Aigua Verne, una aventura gràfica en català i gratuïta: una pilot i una enginyera contra el Magnat que guarda l'aigua de tres planetes. Es juga al navegador.",
+    captura: { src: "/img/aiguaverne-joc.png", alt: "Aigua Verne: al saló del palau orbital, l'Aurelià Verne presideix la subhasta davant dels inversors; a la pantalla, el preu de l'aigua s'enfila fins a 112 cèntims el litre", w: 640, h: 360 },
+    portada: { src: "/img/aiguaverne-portada.png", alt: "Portada d'Aigua Verne: una etiqueta d'ampolla d'aigua penjada sobre un desert a la posta de sol, amb la Cantimplora aparcada a terra", w: 640, h: 360 },
+    captura2: { src: "/img/aiguaverne-joc2.png", alt: "La galeria del palau orbital del Magnat: piscines buides en filera sota una vidriera que dona a l'espai, i un aquari amb els últims peixos d'Aqua", w: 640, h: 360 },
+    fitxa: [["Tipus", "Aventura gràfica"], ["Durada", "5–7 hores"], ["Edat recomanada", "A partir de 12 anys"], ["Juga a", "Navegador, ordinador"]],
+    fitxaExtra: [],
+  },
+  {
+    slug: "ultima-arrel",
+    titol: "L'Última Arrel",
+    nom: "L'Última Arrel",
+    accent: "#6fd39a",
+    jugable: true,
+    pixel: true,
+    genere: "Misteri i rebel·lia al bosc",
+    lema: "El bosc no té Wi-Fi. Té arrels.",
+    desc: "Al Bosc de la Coma, l'empresa NaturaPlus vol plantar arbres de plàstic amb Wi-Fi i vendre aire pur embotellat a l'entrada. Les excavadores han tallat la Xarxa Miceli, l'internet dels fongs que lliga les arrels. La Iri i la Vet, de nenes, tenen un cap de setmana per tornar-la a encendre, abans que arribi el formigó.",
+    metadesc: "L'Última Arrel, una aventura gràfica en català i gratuïta per a nenes i nens a partir de 8 anys: dues germanes, un bosc i l'internet dels fongs. Es juga al navegador.",
+    captura: { src: "/img/ultimaarrel-joc.png", alt: "L'Última Arrel: la Iri, a la vora del Bosc de la Coma, al costat d'una porteta al peu d'un roure gros; a l'altra banda de la tanca, les excavadores i un cartell de «Bosc 2.0»", w: 640, h: 360 },
+    portada: { src: "/img/ultimaarrel-portada.png", alt: "Portada de L'Última Arrel: un roure vell al capvespre, amb una porteta a la soca i, sota terra, les arrels lligades per fils de llum turquesa", w: 640, h: 360 },
+    captura2: { src: "/img/ultimaarrel-joc2.png", alt: "La Zona Zero: la gent del poble davant de l'escenari de NaturaPlus, amb una pantalla de «Bosc 2.0» i ampolles gegants d'«Aire Pur»", w: 640, h: 360 },
+    fitxa: [["Tipus", "Aventura gràfica"], ["Durada", "1–1,5 hores"], ["Edat recomanada", "A partir de 8 anys"], ["Juga a", "Navegador, ordinador"]],
+    fitxaExtra: [],
+  },
+  {
+    slug: "ni-un-ou",
+    titol: "Ni un ou",
+    nom: "Ni un ou",
+    accent: "#7aaee0",
+    jugable: true,
+    pixel: true,
+    genere: "Thriller amb humor en alta mar",
+    lema: "Enmig de l'Atlàntic, ningú pot baixar del vaixell. Tampoc qui menteix.",
+    desc: "L'Iri és la maquinista de l'Arenga, el vaixell més petit d'una ONG que mesura la salut de l'Atlàntic Nord. La Vet és la metgessa nova, contractada a última hora. Una nit, la biòloga treu del fons un pot de fang gris: la Mostra 7. A partir d'aleshores, el vaixell té «avaries». Algú de bord menteix, i d'aquí no se'n pot anar ningú.",
+    metadesc: "Ni un ou, una aventura gràfica en català i gratuïta: un thriller amb humor en un vaixell enmig de l'Atlàntic, on algú menteix. Es juga al navegador.",
+    captura: { src: "/img/niunou-joc.png", alt: "Partida a Ni un ou: l'Iri, a la sala de màquines del vaixell, entre els motors i el quadre de comandament; dalt d'una canonada, en Diu, el gat", w: 640, h: 360 },
+    portada: { src: "/img/niunou-portada.png", alt: "Portada de Ni un ou: un vaixell petit de nit en alta mar i, a l'horitzó, una plataforma il·luminada", w: 640, h: 360 },
+    captura2: { src: "/img/niunou-joc2.png", alt: "La Vet, al pont, mira pels vidres: «El mar. Gris, de nit i de dia.»", w: 640, h: 360 },
+    fitxa: [["Tipus", "Aventura gràfica"], ["Durada", "3–5 hores"], ["Edat recomanada", "A partir de 12 anys"], ["Juga a", "Navegador, ordinador"]],
+    fitxaExtra: [["Finals", "Tres"]],
+  },
+  {
+    slug: "ferro-9",
+    titol: "Ferro-9",
+    nom: "Ferro-9",
+    accent: "#e0894a",
+    jugable: true,
+    pixel: true,
+    genere: "Ciència-ficció retrofuturista",
+    lema: "Tres dies per escapar. Cent vint anys per preparar-ho.",
+    desc: "L'Iri fa el torn de nit en una fàbrica de ferro-9. La Vet és presonera a La Gavina, una presó en òrbita feta amb les restes d'aquella mateixa fàbrica, i d'aquí a tres dies la «reciclaran». Una finestra de fase les connecta: el que una amaga al passat, l'altra ho troba al present.",
+    metadesc: "Ferro-9, una aventura gràfica en català i gratuïta: dues dones separades per 120 anys es passen objectes per una finestra de fase. Es juga al navegador.",
+    captura: { src: "/img/ferro9-joc.png", alt: "Partida a Ferro-9: l'Iri, a la sala de calderes de la fàbrica, davant de la caldera encesa; al fons, el capatàs Tul dorm a la cadira", w: 640, h: 360 },
+    portada: { src: "/img/ferro9-portada.png", alt: "Portada de Ferro-9: una fàbrica de maó de nit i, a l'altra banda d'una esquerda, una estació en òrbita sobre la Terra", w: 640, h: 360 },
+    captura2: { src: "/img/ferro9-joc2.png", alt: "La Vet, a la cel·la de La Gavina, amb un altre pres a la llitera; per la finestreta es veu la Terra", w: 640, h: 360 },
+    fitxa: [["Tipus", "Aventura gràfica"], ["Durada", "3–4 hores"], ["Edat recomanada", "A partir de 12 anys"], ["Juga a", "Navegador, ordinador"]],
+    fitxaExtra: [["Finals", "Tres"]],
+  },
+  {
+    slug: "conjura-avet",
+    titol: "La Conjura de l'Avet",
+    nom: "La Conjura de l'Avet",
+    accent: "#e5645c",
+    jugable: false,
+    pixel: true,
+    genere: "Misteri medieval amb humor buròcrata",
+    lema: "L'avet ha caigut aquesta nit. L'ordre és d'ahir.",
+    desc: "Sant Joan de les Abadesses, any 1017. Una nit de tramuntana, l'avet que l'abadessa Emma va plantar fa 130 anys cau damunt el mur del monestir. Al matí, el jutge del comte ja té escrita l'ordre contra les monges, i el llenyataire és al celler del batlle. Les seves filles, l'Iri, també llenyataire, i la Vet, escrivana del monestir, saben que l'arbre no l'ha tombat el vent.",
+    metadesc: "La Conjura de l'Avet, una aventura gràfica en català: un avet caigut, un jutge amb massa papers i dues germanes, l'any 1017. Properament, gratis i al navegador.",
+    captura: { src: "/img/conjuraavet-joc.png", alt: "La Conjura de l'Avet: l'avet gegant ajagut damunt el mur del monestir, amb les arrels aixecades; davant l'absis, el jutge del comte al faristol amb l'ordre i la gent del poble sota el plugim", w: 640, h: 360 },
+    portada: { src: "/img/conjuraavet-portada.png", alt: "Portada de La Conjura de l'Avet: el monestir de nit sota la tempesta, amb l'avet caigut damunt el mur i un segell de cera vermella entre les arrels", w: 640, h: 360 },
+    captura2: { src: "/img/conjuraavet-joc2.png", alt: "L'scriptorium a mitjanit: la Vet entre faristols amb pergamins segellats de vermell, a la llum de les espelmes, davant d'una porta ferrada", w: 640, h: 360 },
+    fitxa: [["Tipus", "Aventura gràfica"], ["Durada", "3–4 hores"], ["Edat recomanada", "A partir de 12 anys"], ["Juga a", "Navegador, ordinador"]],
+    fitxaExtra: [["Quan", "Properament"]],
+  },
+  {
+    slug: "verba",
+    titol: "Verba: Ningú enrere",
+    nom: "Verba",
+    accent: "#b79be8",
+    jugable: false,
+    pixel: false,
+    genere: "Utopia feta de paraules",
+    lema: "Al principi era el Verb. Ara et toca a tu.",
+    desc: "Una illa petita enmig del Llim, el mar gris en què s'ha desfet el món, i una ciutat per fer. No col·loques blocs: els demanes, parlant o escrivint, a l'Artífex, una IA que t'ensenya el que farà i ho construeix quan li dius que sí. No hi ha policia ni guerres. Es tracta que tothom hi visqui bé i que ningú quedi enrere.",
+    metadesc: "Verba: Ningú enrere, un joc de construir ciutats on no col·loques blocs: els demanes, parlant o escrivint. En català i al navegador. Properament.",
+    captura: { src: "/img/verba-joc.webp", alt: "Verba: una ciutat de dos milions d'habitants, amb torres piramidals cobertes de jardins, blocs de teulada vermella, un riu i un llac", w: 1280, h: 720 },
+    portada: { src: "/img/verba-portada.webp", alt: "Una ciutat de 50.000 habitants al voltant d'un llac amb passeigs arbrats, i torres fins a la boira", w: 1280, h: 720 },
+    captura2: { src: "/img/verba-joc2.webp", alt: "La ciutat de nit, en l'estil Neó del Vel: finestres enceses i places violetes", w: 1280, h: 720 },
+    fitxa: [["Tipus", "Construcció"], ["Preu", "Gratis si hi connectes la teva IA"], ["Juga a", "Navegador, ordinador"]],
+  },
+]
+
+export function joc(slug: string): Joc {
+  const j = jocs.find((j) => j.slug === slug)
+  if (!j) throw new Error(`No hi ha cap joc «${slug}»`)
+  return j
+}

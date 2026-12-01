@@ -1,0 +1,10 @@
+[
+  {"n": "fades", "s": {"rooms": {"iri": "vora_bosc", "vet": "campament_fades"}, "items": {}, "active": "vet", "estat": {"flags": {}, "vars": {}}}, "espera": 1500},
+  {"n": "centraleta", "s": {"rooms": {"iri": "centraleta", "vet": "campament_fades"}, "items": {}, "active": "iri", "estat": {"flags": {"porta_oberta": true}, "vars": {}}}, "espera": 1500},
+  {"n": "toll", "s": {"rooms": {"iri": "toll_gripaus", "vet": "campament_fades"}, "items": {}, "active": "iri", "estat": {"flags": {}, "vars": {}}}, "espera": 1500},
+  {"n": "caseta", "s": {"rooms": {"iri": "vora_bosc", "vet": "caseta_obra"}, "items": {}, "active": "vet", "estat": {"flags": {}, "vars": {}}}, "espera": 2500},
+  {"n": "mati", "s": {"rooms": {"iri": "vora_bosc", "vet": "zona_mati"}, "items": {}, "active": "vet", "estat": {"flags": {}, "vars": {}}}, "espera": 1500},
+  {"n": "zero", "s": {"rooms": {"iri": "zona_zero", "vet": "zona_zero"}, "items": {}, "active": "iri", "estat": {"flags": {}, "vars": {}}}, "espera": 1500},
+  {"n": "roure", "s": {"rooms": {"iri": "proleg_roure", "vet": "proleg_roure"}, "items": {}, "active": "iri", "estat": {"flags": {}, "vars": {}}}, "espera": 1500},
+  {"n": "vora_bosc", "s": {"rooms": {"iri": "vora_bosc", "vet": "vora_bosc"}, "items": {}, "active": "iri"}, "espera": 1500}
+]
