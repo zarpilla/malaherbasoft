@@ -140,7 +140,7 @@ export const jocs: Joc[] = [
     captura: { src: "/img/verba-joc.webp", alt: "Verba: una ciutat de dos milions d'habitants, amb torres piramidals cobertes de jardins, blocs de teulada vermella, un riu i un llac", w: 1280, h: 720 },
     portada: { src: "/img/verba-portada.webp", alt: "Una ciutat de 50.000 habitants al voltant d'un llac amb passeigs arbrats, i torres fins a la boira", w: 1280, h: 720 },
     captura2: { src: "/img/verba-joc2.webp", alt: "La ciutat de nit, en l'estil Neó del Vel: finestres enceses i places violetes", w: 1280, h: 720 },
-    fitxa: [["Tipus", "Construcció"], ["Preu", "Gratis si hi connectes la teva IA"], ["Juga a", "Navegador, ordinador"]],
+    fitxa: [["Tipus", "Construcció"], ["Preu", "Gratis sense IA o amb la teva"], ["Juga a", "Navegador, ordinador"]],
   },
 ]
 

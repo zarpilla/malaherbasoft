@@ -3,7 +3,7 @@
   <footer class="peu">
     <section class="cafe" aria-label="Dona suport">
       <div class="wrap">
-        <p><strong>Ens convides a un cafè?</strong>Les aventures gràfiques són i seran gratuïtes. Si t'han fet riure, un cafè ens ajuda a fer més jocs.</p>
+        <p><strong>Ens convides a un cafè?</strong>Fem jocs en català, gratuïts i sense anuncis. Si hi has passat una bona estona, un cafè ens ajuda a fer-ne més.</p>
         <a class="convida" href="https://buymeacoffee.com/malaherbasoft" target="_blank" rel="noopener">
           <svg viewBox="0 0 8 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 1h6v1h2v3h-2v1h-1v1h-4v-1h-1zM6 3v1h1v-1z" fill="currentColor" fill-rule="evenodd" /></svg>
           Convida'ns a un cafè
