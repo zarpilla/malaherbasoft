@@ -154,6 +154,9 @@ useHead({ htmlAttrs: { class: 'p-verba' } })
       </dl>
     </div>
   </section>
+
+  <AltresJocs slug="verba" />
+
     <CapturaDialeg />
   </div>
 </template>
@@ -227,6 +230,8 @@ a.zoom { display: block; cursor: zoom-in; }
 
 .styles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
 .styles strong { display: block; color: var(--ink); font: 600 1.1rem/1.3 var(--display); }
+
+.altres { border-top: 2px solid var(--line); }
 
 .llim { background: #15131f linear-gradient(#15131f, #7f6569 60%); padding-bottom: 0; }
 .llim .text { color: #d8d0dc; }

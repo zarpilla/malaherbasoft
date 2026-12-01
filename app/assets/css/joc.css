@@ -128,11 +128,6 @@ a.zoom { display: block; cursor: zoom-in; }
 .meta dd { margin: 0; font-size: 1.1rem; }
 .fi { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
 
-.altres ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
-.altres a { display: block; text-decoration: none; font: 500 1rem/1.25 var(--display); }
-.altres img { border: 2px solid var(--line); margin-bottom: 8px; aspect-ratio: 16/9; object-fit: cover; }
-.altres a:hover img { border-color: var(--ink); }
-.altres h2 { font-size: 1.5rem; }
 
 
 @media (max-width: 760px) {
@@ -147,7 +142,6 @@ a.zoom { display: block; cursor: zoom-in; }
   .js .escena button { --l: 7px; --g: 2px; }
   .js .diu { margin-inline: -16px; border-inline: 0; min-height: 8em; }
   .tabs .tria { grid-template-columns: 1fr 1fr; }
-  .altres ul { grid-template-columns: 1fr 1fr; }
   .copies { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .play { transition: none; } }

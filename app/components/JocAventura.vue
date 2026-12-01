@@ -1,8 +1,7 @@
 <!-- La landing d'una aventura: la portada, el contingut propi (slot), la fitxa i els altres jocs. -->
 <script setup lang="ts">
-import { jocs, type Joc } from '~/data/jocs'
+import type { Joc } from '~/data/jocs'
 const props = withDefaults(defineProps<{ joc: Joc, bandaFinal?: boolean }>(), { bandaFinal: true })
-const altres = jocs.filter((j) => j.slug !== props.joc.slug)
 const fitxa = [...props.joc.fitxa, ...(props.joc.fitxaExtra ?? [])]
 useHead({ htmlAttrs: { class: 'p-joc' }, script: [{ src: '/joc.js', tagPosition: 'bodyClose' }] })
 </script>
@@ -36,14 +35,7 @@ useHead({ htmlAttrs: { class: 'p-joc' }, script: [{ src: '/joc.js', tagPosition:
     </div>
   </section>
 
-  <section class="altres">
-    <div class="wrap">
-      <h2>Els altres jocs</h2>
-      <ul>
-        <li v-for="j in altres" :key="j.slug"><a :href="`/jocs/${j.slug}/`"><img :src="j.portada.src" width="640" height="360" loading="lazy" alt="" :style="j.pixel ? undefined : 'image-rendering:auto'">{{ j.nom }}</a></li>
-      </ul>
-    </div>
-  </section>
+  <AltresJocs :slug="joc.slug" />
 
   <CapturaDialeg />
   </div>
