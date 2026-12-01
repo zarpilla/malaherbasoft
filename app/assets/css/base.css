@@ -15,7 +15,7 @@ body { margin: 0; background: var(--night); color: var(--ink); font: 400 1.0625r
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--sap); outline-offset: 3px; }
 .wrap {
-  max-width: var(--ample, 1080px); margin: 0 auto;
+  max-width: 1180px; margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }

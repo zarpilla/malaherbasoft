@@ -54,10 +54,10 @@ useHead({ htmlAttrs: { class: 'p-legal' } })
 
 <style>
 :where(html.p-legal) {
---ample: 760px;
 body { line-height: 1.65; }
 main a { color: var(--sap); }
 .legal { padding-block: 24px 48px; }
+.legal > * { max-width: 728px; } /* línies curtes, perquè es llegeixi bé */
 h1 { font: 600 clamp(1.9rem, 5vw, 2.6rem)/1.1 var(--display); margin: 0 0 8px; }
 .upd { color: var(--ink-dim); margin: 0 0 32px; }
 h2 { font: 600 1.35rem/1.25 var(--display); margin: 40px 0 10px; padding-top: 24px; border-top: 1px solid var(--line); }

@@ -164,7 +164,7 @@ useHead({ htmlAttrs: { class: 'p-verba' } })
 <style>
 :where(html.p-verba) {
 /* Verba: les captures manen. Mateixa nit i lletres que la home; el lila és el de Verba, i la secció de l'illa agafa el color del Llim. */
---ample: 1180px; --veil: #b79be8;
+--veil: #b79be8;
 body { overflow-x: hidden; }
 img { display: block; width: 100%; height: auto; }
 h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; }

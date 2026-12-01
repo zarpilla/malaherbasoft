@@ -1,6 +1,5 @@
 /* Landings de les aventures: les captures manen. Mateixa nit i lletres que la home; cada pàgina hi posa el color del joc (--accent). */
 :where(html.p-joc) {
---ample: 1180px;
 body { overflow-x: hidden; }
 img { display: block; width: 100%; height: auto; }
 .hero img, dialog img { image-rendering: pixelated; } /* les altres captures són al doble (1280) i es redueixen suaus, que el text es llegeixi */
