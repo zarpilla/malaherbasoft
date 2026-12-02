@@ -65,9 +65,14 @@ img.px { image-rendering: pixelated; display: block; width: 100%; max-width: 100
 .shots .cover { border: 3px solid var(--accent); box-shadow: 8px 8px 0 color-mix(in srgb, var(--accent) 35%, transparent); }
 .shots .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .shots .row img { border: 2px solid var(--line); }
+.shots a { display: block; }
+.shots img { transition: filter .12s; }
+.shots a:hover img { filter: brightness(1.12); }
 .game img.suau { image-rendering: auto; } /* 3D, no és píxel */
 .kind { font: 600 .8rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0; }
 .game h2 { font: 700 clamp(2rem, 4vw, 2.8rem)/1 var(--display); margin: 10px 0 12px; }
+.game h2 a { color: inherit; text-decoration: none; }
+.game h2 a:hover { color: var(--accent); }
 .lema { font-style: italic; font-size: 1.2rem; line-height: 1.45; margin: 0 0 12px; border-left: 3px solid var(--accent); padding-left: 14px; }
 .game p.desc { color: var(--ink-dim); line-height: 1.5; margin: 0 0 16px; max-width: 52ch; }
 .meta { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0 0 22px; font-size: .95rem; }
@@ -103,6 +108,6 @@ img.px { image-rendering: pixelated; display: block; width: 100%; max-width: 100
   .game:nth-child(even) .shots { order: 0; }
   .hero { padding-block: 32px 24px; }
 }
-@media (prefers-reduced-motion: reduce) { .play { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .play, .shots img { transition: none; } }
 }
 </style>
