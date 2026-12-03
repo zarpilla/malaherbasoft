@@ -57,7 +57,8 @@ await send('Runtime.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false });
 for (const { n, s, espera = 1500, max = 9, passos = [] } of escenes) {
   await send('Page.navigate', { url });
-  for (let i = 0; i < 150 && !(await ev('!!window.__aventura')); i++) await wait(200);
+  // Amb Vite en fred, el primer cop pot trigar més d'un minut (el motor importa totes les veus d'entrada)
+  for (let i = 0; i < 600 && !(await ev('!!window.__aventura')); i++) await wait(200);
   await wait(1500);
   let vistes = linies.length;
   await ev(`(() => { const a = window.__aventura, st = a.narrative.snapshot();
