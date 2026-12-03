@@ -1,7 +1,21 @@
 <script setup lang="ts">
 import { jocs } from '~/data/jocs'
 useHead({ title: 'Mala Herba Soft' })
-useSeoMeta({ description: 'Videojocs en català per jugar al navegador: aventures gràfiques gratuïtes i, properament, Verba, un joc de construcció.' })
+useSeoMeta({
+  description: 'Videojocs en català per jugar al navegador: aventures gràfiques gratuïtes i, properament, Verba, un joc de construcció.',
+  // La targeta en compartir l'enllaç (WhatsApp, xarxes); la imatge és el logo i les portades dels jocs
+  ogType: 'website',
+  ogLocale: 'ca_ES',
+  ogSiteName: 'Mala Herba Soft',
+  ogTitle: 'Mala Herba Soft',
+  ogDescription: 'Videojocs en català que creixen on no toca. Es juguen al navegador i són gratuïts.',
+  ogUrl: 'https://malaherbasoft.cat/',
+  ogImage: 'https://malaherbasoft.cat/img/og.jpg',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: 'Mala Herba Soft: videojocs en català, amb les portades dels jocs',
+  twitterCard: 'summary_large_image',
+})
 useHead({ htmlAttrs: { class: 'p-home' } })
 </script>
 

@@ -16,6 +16,8 @@ Feta amb [Nuxt](https://nuxt.com), generada estàtica i sense el JavaScript de V
   ampliades. Els camins sempre comencen per `/` (`/img/…`).
 - `public/img/<joc>/`: les captures de cada landing (1280 d'ample, escapçades on comença el tauler; es fan amb
   `eines/captures.mjs`) i `og.jpg`, la imatge per compartir.
+- `public/img/og.jpg`: la imatge per compartir la portada de la web (1200×630): el logo, el lema i les `og.jpg` dels
+  jocs en mosaic. Feta amb Chrome des d'una pàgina HTML amb les fonts i els colors de la web.
 - L'avís legal (LSSI): les dades del titular no són al repositori. En local, copia `.env.example` a `.env` i omple'l; a
   GitHub són els secrets `LEGAL_TITULAR`, `LEGAL_NIF`, `LEGAL_DOMICILI` i `LEGAL_CORREU`.
 - `public/fonts/`: Pixelify Sans i Atkinson Hyperlegible (subconjunt llatí, OFL), servides des de la web perquè cap visita passi per Google.
