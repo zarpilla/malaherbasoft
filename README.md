@@ -13,7 +13,9 @@ Feta amb [Nuxt](https://nuxt.com), generada estàtica i sense el JavaScript de V
 - `app/assets/css/`: `base.css` (totes les pàgines) i `joc.css` (les landings de les aventures). Els estils de
   cada pàgina van dins de `:where(html.p-…)`, perquè no n'afectin cap altra.
 - `public/`: els fitxers que es publiquen tal com són. `joc.js` i `verba.js` fan l'escena que es toca i les captures
-  ampliades. Els camins sempre comencen per `/` (`/img/…`).
+  ampliades. Els camins sempre comencen per `/` (`/img/…`). En generar la web, a cada `/img/…` de l'HTML s'hi afegeix
+  `?v=` amb el hash de la imatge (`nuxt.config.ts`): quan es refà una captura, el navegador la torna a baixar. Una
+  imatge que no existeix fa fallar la generació.
 - `public/img/<joc>/`: les captures de cada landing (1280 d'ample, escapçades on comença el tauler; es fan amb
   `eines/captures.mjs`) i `og.jpg`, la imatge per compartir.
 - `public/img/og.jpg`: la imatge per compartir la portada de la web (1200×630): el logo, el lema i les `og.jpg` dels

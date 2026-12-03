@@ -1,4 +1,19 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { jocs } from './app/data/jocs'
+
+// Les imatges de public/img no canvien de nom quan es refan: a l'HTML generat se'ls afegeix `?v=` amb un tros del hash
+// del contingut, perquè el navegador (i WhatsApp) les torni a baixar quan canvien. El codi continua escrivint `/img/…`.
+const versions = new Map<string, string>()
+function versio(cami: string) {
+  if (!versions.has(cami)) {
+    // Una imatge que no hi és fa fallar la generació: seria un enllaç trencat a la web
+    const dades = readFileSync(new URL(`./public${cami}`, import.meta.url))
+    versions.set(cami, createHash('sha256').update(dades).digest('hex').slice(0, 10))
+  }
+  return versions.get(cami)!
+}
+const IMATGE = /((?:https:\/\/malaherbasoft\.cat)?)(\/img\/[\w./-]+\.(?:webp|png|jpe?g|gif|svg))(?![\w?])/g
 
 // Dades del titular per a l'avís legal (.env en local, secrets a GitHub Actions). Només es fan servir en generar la web.
 const legal = {
@@ -36,6 +51,13 @@ export default defineNuxtConfig({
       failOnError: true,
       routes: ['/', '/avis-legal', ...jocs.map((j) => `/jocs/${j.slug}`), ...Object.keys(antigues)],
       ignore: ['/200.html', '/404.html'],
+    },
+    hooks: {
+      'prerender:generate'(route) {
+        if (typeof route.contents === 'string' && route.fileName?.endsWith('.html')) {
+          route.contents = route.contents.replace(IMATGE, (_, origen, cami) => `${origen}${cami}?v=${versio(cami)}`)
+        }
+      },
     },
   },
   app: {
