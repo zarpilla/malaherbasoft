@@ -2,7 +2,7 @@
 
 Un servei petit que compta, de forma anònima, quantes partides es comencen, fins a quin acte arriben,
 a quin final i quanta estona es juga. Els jocs hi envien els esdeveniments des de
-`jocs/adapters/benne/runtime/estadistiques.ts`, que és comú a tots els jocs.
+`jocs-benne/adapters/benne/runtime/estadistiques.ts`, que és comú a tots els jocs.
 
 **Què es guarda:** una fila per dia, joc i esdeveniment amb un comptador (`comptadors` a SQLite).
 No es guarda cap IP, identificador, galeta ni hora exacta. Les adreces només es tenen un minut en
@@ -66,5 +66,5 @@ Retorna, per joc: partides noves i continuades, quantes arriben a cada acte i a 
 totals i minuts per sessió. Sense `RESUM_TOKEN` configurat, aquesta ruta no existeix.
 Per a consultes més fines: `sqlite3 ~/malaherbasoft-api/dades/estadistiques.sqlite` al servidor.
 
-Un joc nou: afegeix-lo a `JOCS` a `compose.yaml` (és el nom de la seva carpeta a `jocs/games/`) i torna a aixecar el contenidor.
+Un joc nou: afegeix-lo a `JOCS` a `compose.yaml` (és el nom de la seva carpeta a `jocs-benne/games/`) i torna a aixecar el contenidor.
 Perquè compti els actes, les seves missions s'han de dir `acte1`, `acte2`, `acte3`…

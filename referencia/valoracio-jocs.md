@@ -5,7 +5,7 @@ coherència, de la passada d'humor, de la llibreta de camp i l'avi a L'Última A
 d'Aigua Verne. La Conjura de l'Avet s'hi va afegir el 25 de novembre de 2026, amb el mateix mètode. Només per a
 consulta: la web no les fa servir.
 
-**Com s'ha fet.** Llegint el guió sencer de cada joc (`../jocs/games/<joc>/guio/guio.md`) i les dades del contingut:
+**Com s'ha fet.** Llegint el guió sencer de cada joc (`../jocs-benne/games/<joc>/guio/guio.md`) i les dades del contingut:
 sales, pistes, missions, finals i la partida sencera dels tests. Ningú no ha jugat cap joc per fer-les, així que les
 durades són estimacions.
 

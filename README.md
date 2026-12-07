@@ -26,7 +26,7 @@ Feta amb [Nuxt](https://nuxt.com), generada estàtica i sense el JavaScript de V
 - `public/img/`: la portada de cada joc (la pantalla de títol sense els botons, 640×360, com els jocs) i dues captures de partida
   (`*-joc.png`, `*-joc2.png`), que es fan amb les eines d'[`eines/`](eines/README.md). Es mostren pixelades.
 - `referencia/`: les fitxes de sales de cada joc (`*-sales.png`), només com a referència; la web no les fa servir.
-  Es fan amb `npm run full-sales` des de `../jocs/games/<joc>/`, que les escriu aquí directament.
+  Es fan amb `npm run full-sales` des de `../jocs-benne/games/<joc>/`, que les escriu aquí directament.
   També hi ha la [valoració dels sis jocs](referencia/valoracio-jocs.md): puntuacions de dificultat, durada, humor,
   originalitat, coherència i altres aspectes.
 

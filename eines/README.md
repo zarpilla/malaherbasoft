@@ -2,12 +2,12 @@
 
 Les captures de la web (`public/img/*-joc.png`, `*-joc2.png`) són fotogrames del joc de debò, gravats amb
 `grava.mjs`: una protagonista a la sala, de vegades dient una frase. Abans eren GIF animats; `gif.py` encara
-en fa si mai en tornen a caldre. Es fan des dels projectes Benne de `../jocs`.
+en fa si mai en tornen a caldre. Es fan des dels projectes Benne de `../jocs-benne`.
 
 1. Engega el joc en desenvolupament (cal `provar`, que només hi és amb `npm run dev`), un port per joc:
 
    ```bash
-   cd ../jocs/games/ni-un-ou/ni-un-ou && npx vite --port 5181
+   cd ../jocs-benne/games/ni-un-ou/ni-un-ou && npx vite --port 5181
    ```
 
 2. Grava l'escena (Node 22 o més nou i Google Chrome):
