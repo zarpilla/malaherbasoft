@@ -55,6 +55,6 @@ jobs:
         run: |
           rsync -rlz --delete --checksum --chmod=D755,F644 \
             --exclude=/ni-un-ou/ --exclude=/ferro-9/ --exclude=/suma-zero/ \
-            --exclude=/aigua-verne/ --exclude=/ultima-arrel/ --exclude=/conjura-avet/ \
+            --exclude=/aigua-verne/ --exclude=/ultima-arrel/ --exclude=/conjura-avet/ --exclude=/vesper/ \
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
             .output/public/ "$DEPLOY_TARGET:"
