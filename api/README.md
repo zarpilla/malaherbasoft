@@ -1,5 +1,9 @@
 # Estadístiques dels jocs
 
+> **Es retira.** Des del desembre del 2026 això ho fa el panell de tots els jocs (`../panell/`, secció «How much each
+> game is played» del seu README), amb la mateixa adreça (`/api/e`) i les mateixes regles. Aquest servei corre fins que
+> nginx enviï `/api/e` al panell; després se n'importen les xifres (`src/importstats.ts`) i s'atura.
+
 Un servei petit que compta, de forma anònima, quantes partides es comencen, fins a quin acte arriben,
 a quin final i quanta estona es juga. Els jocs hi envien els esdeveniments des de
 `jocs-benne/adapters/benne/runtime/estadistiques.ts`, que és comú a tots els jocs.
