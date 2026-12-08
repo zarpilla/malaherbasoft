@@ -142,6 +142,22 @@ export const jocs: Joc[] = [
     captura2: { src: "/img/verba-joc2.webp", alt: "La ciutat de nit, en l'estil Neó del Vel: finestres enceses i places violetes", w: 1280, h: 720 },
     fitxa: [["Tipus", "Construcció"], ["Preu", "Gratis sense IA o amb la teva"], ["Juga a", "Navegador, ordinador"]],
   },
+  {
+    slug: "vesper",
+    titol: "Vesper",
+    nom: "Vesper",
+    accent: "#7ef0d0",
+    jugable: false,
+    pixel: false,
+    genere: "Naus, núvols i una pilot nova",
+    lema: "La pilot nova acaba d'arribar. Ets tu.",
+    desc: "Quatre anys després d'Aigua Verne, Kessel S.A. té els drets de l'aire, i amb ells els núvols. La Draga xucla l'aire de les llunes, se'n queda l'aigua i llença la resta. Ets la pilot nova de la Confraria dels Fars, al Moll 7 de Terra-2, i voles amb l'Iri i la Vet d'estació en estació: remolcs, rescats, atracades i sabotatges entre roques. Aquí no disparem mai primer contra ningú.",
+    metadesc: "Vesper, un joc de naus en 3D en català: una pilot nova, l'Iri i la Vet contra la Draga que xucla l'aire de les llunes. Properament, al navegador.",
+    captura: { src: "/img/vesper-joc.webp", alt: "Vesper: una nau surt volant de l'hangar del Moll 7, entre bastides i caixes, cap a la pols daurada de Terra-2", w: 1280, h: 720 },
+    portada: { src: "/img/vesper-portada.webp", alt: "La Draga, una nau vermella de Kessel S.A., xucla un raig blavós d'aire d'una lluna", w: 1280, h: 720 },
+    captura2: { src: "/img/vesper-joc2.webp", alt: "Partida a Vesper: una nau s'acosta a la mànega de la Cantimplora per repostar, sobre Ferrum, amb l'Estació Rovell al fons", w: 1280, h: 720 },
+    fitxa: [["Tipus", "Naus i exploració en 3D"], ["Temporada", "1, «Respira»"], ["Juga a", "Navegador, ordinador"]],
+  },
 ]
 
 export function joc(slug: string): Joc {

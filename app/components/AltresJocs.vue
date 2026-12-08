@@ -18,7 +18,7 @@ const altres = jocs.filter((j) => j.slug !== props.slug)
 
 <style scoped>
 h2 { font-size: 1.5rem; }
-ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
 a { display: block; text-decoration: none; font: 500 1rem/1.25 var(--display); }
 img { border: 2px solid var(--line); margin-bottom: 8px; aspect-ratio: 16/9; object-fit: cover; }
 a:hover img { border-color: var(--ink); }

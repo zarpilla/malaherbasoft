@@ -2,7 +2,7 @@
 import { jocs } from '~/data/jocs'
 useHead({ title: 'Mala Herba Soft' })
 useSeoMeta({
-  description: 'Videojocs en català per jugar al navegador: aventures gràfiques gratuïtes i, properament, Verba, un joc de construcció.',
+  description: 'Videojocs en català per jugar al navegador: aventures gràfiques gratuïtes i, properament, Verba, un joc de construcció, i Vesper, un joc de naus.',
   // La targeta en compartir l'enllaç (WhatsApp, xarxes); la imatge és el logo i les portades dels jocs
   ogType: 'website',
   ogLocale: 'ca_ES',
@@ -26,7 +26,7 @@ useHead({ htmlAttrs: { class: 'p-home' } })
       <h1>Videojocs en català que <em>creixen on no toca</em>.</h1>
       <p>Jocs amb humor, cor i alguna cosa a dir. Es juguen al navegador i són gratuïts.</p>
       <ul class="facts" aria-label="En resum">
-        <li>7 jocs</li>
+        <li>8 jocs</li>
         <li>100% en català</li>
         <li>Gratuïts</li>
         <li>Sense anuncis</li>
