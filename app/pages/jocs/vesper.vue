@@ -36,9 +36,9 @@ const naus = [
   <section>
     <div class="wrap">
       <h2>Quatre anys després</h2>
-      <p class="text">La intro del joc, feta amb Blender. Les persones, a contrallum.</p>
+      <p class="text">Així comença el joc.</p>
       <figure class="cine">
-        <video controls muted playsinline preload="none" poster="/img/vesper/moll.webp" width="1280" height="536" aria-label="La intro de Vesper: el sistema de Vesper, la Draga xuclant l'aire d'una lluna, l'hangar del Moll 7 i tres persones a contrallum">
+        <video controls muted playsinline preload="none" poster="/img/vesper/moll.webp" width="1280" height="536" aria-label="La intro de Vesper: el sistema de Vesper, la Draga xuclant l'aire d'una lluna, l'hangar del Moll 7 i tres persones al moll">
           <source src="/img/vesper/intro.mp4" type="video/mp4">
           <track kind="subtitles" src="/img/vesper/intro.vtt" srclang="ca" label="Català" default>
         </video>
