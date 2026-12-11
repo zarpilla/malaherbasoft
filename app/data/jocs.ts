@@ -155,7 +155,7 @@ export const jocs: Joc[] = [
     metadesc: "Vesper, un joc de naus en 3D en català: una pilot nova, l'Iri i la Vet contra la Draga que xucla l'aire de les llunes. Properament, al navegador.",
     captura: { src: "/img/vesper-joc.webp", alt: "Vesper: una nau surt volant de l'hangar del Moll 7, entre bastides i caixes, cap a la pols daurada de Terra-2", w: 1280, h: 720 },
     portada: { src: "/img/vesper-portada.webp", alt: "La Draga, una nau vermella de Kessel S.A., xucla un raig blavós d'aire d'una lluna", w: 1280, h: 720 },
-    captura2: { src: "/img/vesper-joc2.webp", alt: "Partida a Vesper: una nau s'acosta a la mànega de la Cantimplora per repostar, sobre Ferrum, amb l'Estació Rovell al fons", w: 1280, h: 720 },
+    captura2: { src: "/img/vesper-joc2.webp", alt: "Partida a Vesper: la Bessona, acoblada en ple vol a la mànega de la Cantimplora, sobre Ferrum, amb l'Estació Rovell al fons", w: 1280, h: 720 },
     fitxa: [["Tipus", "Naus i exploració en 3D"], ["Temporada", "1, «Respira»"], ["Juga a", "Navegador, ordinador"]],
   },
 ]

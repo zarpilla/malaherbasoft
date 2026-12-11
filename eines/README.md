@@ -60,3 +60,21 @@ foto per línia de diàleg), es redueixen a 640×360 i s'escapcen a y = 260 amb 
 ```bash
 node eines/captures.mjs "http://127.0.0.1:5181/?voices=off" eines/captures/suma-zero.json /tmp/suma-zero
 ```
+
+## Vesper
+
+Vesper no és de Benne: les imatges de `public/img/vesper/` surten del seu repo (`../vesper`).
+
+- **La intro** (`intro.mp4`): el vídeo del joc amb la música, tallada al final del vídeo:
+  `ffmpeg -i ../vesper/game/intro/intro.mp4 -i ../vesper/game/intro/intro.ogg -map 0:v -map 1:a -c:v copy -c:a aac -b:a 128k -af "afade=t=out:st=36:d=1.5" -t 37.5 -movflags +faststart public/img/vesper/intro.mp4`.
+  Els subtítols (`intro.vtt`) van amb els temps de `INTRO` a `vol/src/intro.ts` sumats als de `game/intro/intro.json`.
+- **Els fotogrames de la intro** (`sistema`, `lluna`, `draga`, `moll`, `dues`, `tres`, `surt`): PNG de
+  `../vesper/intro/blender/sortida/<pla>/` (el `moll` és el fotograma 30, `dues` el 190 i `tres` el 330 del pla `moll`).
+- **La flota** (`nau-*.webp`): `../vesper/models/<nau>-render.jpg` reduïts a 640×360.
+- **Les partides** (`sistema-joc`, `manega`, `anells`, i `vesper-joc2` = `manega`): captures del joc a 1280×720 amb
+  `vesper/proves/nv.sh` (el navegador de l'skill revisa-joc), qualitat alta (`localStorage['vesper.quality'] =
+  {"mode":"high","level":"high"}`) i la gràfica de debò (Chrome amb `--use-gl=angle --use-angle=gl-egl` i, en un
+  portàtil amb dues gràfiques, `__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia`). A `?mission=rovell`, el
+  pilot automàtic (`proves/autopilot.js`) passa pels anells i s'acobla a la mànega; per a la mànega s'amaguen els
+  panells (`#obj, #crew, #stats, #radar, #radio, #prompt, #banner, #crosshair`) i es deixen les marques. El sistema:
+  `player.place((-200,400,3500), (2000,-300,-5000))`, amb tot el `#hud` amagat.
