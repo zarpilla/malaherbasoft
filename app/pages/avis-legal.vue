@@ -9,7 +9,7 @@ useHead({ htmlAttrs: { class: 'p-legal' } })
 <template>
   <div class="wrap legal">
   <h1>Avís legal i privacitat</h1>
-  <p class="upd">Darrera actualització: 22 de novembre de 2026</p>
+  <p class="upd">Darrera actualització: 12 de desembre de 2026</p>
 
   <h2>Qui hi ha darrere</h2>
   <p>En compliment de l'article 10 de la Llei 34/2002, de serveis de la societat de la informació i de comerç electrònic (LSSI), aquestes són les dades del titular de malaherbasoft.cat:</p>
@@ -23,7 +23,6 @@ useHead({ htmlAttrs: { class: 'p-legal' } })
 
   <h2>Condicions d'ús</h2>
   <p>Mala Herba Soft publica aventures gràfiques en català per jugar al navegador. Els jocs són gratuïts, no tenen anuncis i no cal registrar-se per jugar-hi.</p>
-  <p>Si vols donar suport al projecte, ho pots fer a través de Buy Me a Coffee. Les aportacions són voluntàries i no donen accés a cap contingut extra. Buy Me a Coffee és un servei extern, amb les seves pròpies condicions i política de privacitat: les dades que hi facis servir les tracta Buy Me a Coffee, no aquesta web.</p>
   <p>La web i els jocs s'ofereixen tal com són. Es fa el possible perquè funcionin bé, però no es pot garantir que estiguin sempre disponibles ni lliures d'errors.</p>
 
   <h2>Propietat intel·lectual</h2>
