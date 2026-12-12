@@ -30,7 +30,7 @@ useHead({ htmlAttrs: { class: 'p-legal' } })
   <p>Les tipografies Pixelify Sans i Atkinson Hyperlegible es fan servir sota la llicència SIL Open Font License 1.1.</p>
 
   <h2>Privacitat</h2>
-  <p>La responsable del tractament de les dades és la persona titular indicada a dalt. En resum: aquesta web no fa servir galetes, no té anuncis, no et segueix i no guarda cap dada que t'identifiqui.</p>
+  <p>La responsable del tractament de les dades és la persona titular indicada a dalt. En resum: aquesta web no fa servir galetes, no té anuncis i no et segueix. Només guardem dades que t'identifiquin si tu ens les dones: quan ens escrius o quan crees un compte.</p>
 
   <h3>Estadístiques de joc</h3>
   <p>Els jocs envien avisos anònims quan comences una partida, arribes a un acte nou o veus un final, i quanta estona hi has jugat. Al servidor només es guarda un comptador per dia, joc i esdeveniment. No es guarda cap adreça IP, identificador, galeta ni hora exacta, i amb aquestes dades no se't pot identificar.</p>
@@ -41,7 +41,11 @@ useHead({ htmlAttrs: { class: 'p-legal' } })
   <p>El servidor web que allotja aquesta web no guarda registres d'accés: ni adreces IP, ni pàgines visitades, ni dades del navegador.</p>
 
   <h3>Partides desades</h3>
-  <p>Les partides i les preferències del joc es desen al teu navegador, al teu dispositiu. No s'envien enlloc i les pots esborrar quan vulguis netejant les dades del lloc al navegador. És un emmagatzematge necessari perquè el joc funcioni, i per això no requereix consentiment (article 22.2 de la LSSI).</p>
+  <p>Les partides i les preferències del joc es desen al teu navegador, al teu dispositiu. Si no tens compte, no s'envien enlloc, i les pots esborrar quan vulguis netejant les dades del lloc al navegador. És un emmagatzematge necessari perquè el joc funcioni, i per això no requereix consentiment (article 22.2 de la LSSI).</p>
+
+  <h3>El compte, si en vols tenir</h3>
+  <p>A Vesper pots desar la partida al teu compte de Mala Herba Soft, per continuar-la des d'un altre navegador. És opcional. Guardem la teva adreça de correu, la partida i quan es va desar, i el dia que es va crear i es va fer servir per última vegada cada sessió. Només ho fem servir perquè puguis recuperar la partida i entrar-hi amb un codi que t'enviem per correu. No t'enviarem publicitat. La base legal és prestar-te el servei que demanes (article 6.1.b del RGPD).</p>
+  <p>Ho guardem fins que esborres el compte. Des del mateix joc pots baixar les teves dades i esborrar el compte, que és el mateix per a tots els nostres jocs. En esborrar-lo se'n va tot el que hi tens. Les còpies de seguretat s'esborren soles al cap de 14 dies. Per evitar abusos, durant un dia es guarda quants codis s'han demanat des de cada connexió, sense desar-ne l'adreça IP en clar.</p>
 
   <h3>Si ens escrius</h3>
   <p>Si escrius a <a :href="`mailto:${legal.correu}`">{{ legal.correu }}</a>, es farà servir la teva adreça i el teu missatge només per respondre't, i no es guardaran més temps del necessari.</p>

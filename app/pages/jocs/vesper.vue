@@ -44,7 +44,7 @@ const kessel = [
         <p class="lema">La pilot nova acaba d'arribar. Ets tu.</p>
         <p>Un joc de naus en 3D al sistema de Vesper, quatre anys després d'Aigua Verne. Kessel S.A. té els drets de l'aire, i amb ells els núvols. Voles per la Confraria dels Fars, amb l'Iri i la Vet.</p>
         <JocBoto :joc="j" />
-        <p class="nota">Gratis i al navegador, millor en un ordinador. Sense registre i sense anuncis. La partida es desa al navegador on jugues.</p>
+        <p class="nota">Gratis i al navegador, millor en un ordinador. Sense anuncis i sense haver de registrar-te. La partida es desa al navegador i, si vols, al teu compte.</p>
       </div>
     </div>
     <img src="/img/vesper/surt.webp" width="1280" height="536" fetchpriority="high" alt="Una nau surt volant de l'hangar del Moll 7 amb els motors encesos, entre bastides, caixes i la pols daurada de Terra-2, i l'Iri i la Vet la segueixen amb la mirada">
