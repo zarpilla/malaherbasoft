@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { joc } from '~/data/jocs'
-useJoc(joc('vesper'), 'Un joc de naus en 3D: la Draga xucla l\'aire de les llunes, i la pilot nova ets tu.')
+const j = joc('vesper')
+useJoc(j, 'Un joc de naus en 3D: la Draga xucla l\'aire de les llunes, i la pilot nova ets tu.')
 useHead({ script: [{ src: '/vesper.js', tagPosition: 'bodyClose' }] })
 useHead({ htmlAttrs: { class: 'p-vesper' } })
 
@@ -42,7 +43,8 @@ const kessel = [
       <div>
         <p class="lema">La pilot nova acaba d'arribar. Ets tu.</p>
         <p>Un joc de naus en 3D al sistema de Vesper, quatre anys després d'Aigua Verne. Kessel S.A. té els drets de l'aire, i amb ells els núvols. Voles per la Confraria dels Fars, amb l'Iri i la Vet.</p>
-        <span class="soon">Properament</span>
+        <JocBoto :joc="j" />
+        <p class="nota">Gratis i al navegador, millor en un ordinador. Sense registre i sense anuncis. La partida es desa al navegador on jugues.</p>
       </div>
     </div>
     <img src="/img/vesper/surt.webp" width="1280" height="536" fetchpriority="high" alt="Una nau surt volant de l'hangar del Moll 7 amb els motors encesos, entre bastides, caixes i la pols daurada de Terra-2, i l'Iri i la Vet la segueixen amb la mirada">
@@ -122,9 +124,11 @@ const kessel = [
       <dl class="meta">
         <div><dt>Tipus</dt><dd>Naus i exploració en 3D</dd></div>
         <div><dt>Temporada</dt><dd>1, «Respira»</dd></div>
-        <div><dt>Juga a</dt><dd>Navegador, ordinador</dd></div>
-        <div><dt>Quan</dt><dd>Properament</dd></div>
+        <div><dt>Juga a</dt><dd>Navegador, millor a l'ordinador</dd></div>
+        <div><dt>Idiomes</dt><dd>Català i anglès</dd></div>
+        <div><dt>Preu</dt><dd>Gratis</dd></div>
       </dl>
+      <div class="peu-joc"><JocBoto :joc="j" /></div>
     </div>
   </section>
 
@@ -156,7 +160,19 @@ a.zoom { display: block; cursor: zoom-in; }
 .hero h1 small { display: block; font-weight: 500; font-size: .25em; line-height: 1.2; letter-spacing: .02em; color: var(--menta); margin-top: .5em; }
 .hero p { margin: 0; max-width: 48ch; font-size: 1.15rem; line-height: 1.5; }
 .hero .lema { font-style: italic; font-size: 1.3rem; margin-bottom: 8px; }
-.soon { display: inline-block; font: 700 1rem/1 var(--display); color: var(--menta); border: 2px dashed var(--menta); padding: 10px 16px; margin-top: 16px; }
+.play {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 20px;
+  font: 700 1.15rem/1 var(--display); letter-spacing: .03em;
+  background: var(--menta); color: var(--night); text-decoration: none;
+  padding: 16px 24px; box-shadow: 4px 4px 0 var(--ink);
+  transition: transform .08s, box-shadow .08s;
+}
+.play:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.play:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+.play svg { width: 12px; height: 14px; }
+@media (prefers-reduced-motion: reduce) { .play { transition: none; } }
+.hero .nota { color: var(--ink-dim); font-size: .95rem; margin-top: 16px; }
+.peu-joc { margin-top: 24px; }
 .hero > img { margin-top: -24px; aspect-ratio: 1280/536; object-fit: cover; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
 
 /* intro */
