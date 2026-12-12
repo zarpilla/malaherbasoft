@@ -16,6 +16,21 @@ const naus = [
   { id: 'corb', nom: 'Corb marí', que: "L'arrossegador de la Vet, amb torn i mànega." },
   { id: 'vespa', nom: 'Vespa', que: 'La que pica: apaga els motors, no destrueix.' },
   { id: 'tortuga', nom: 'Tortuga', que: "La nau gran: no cap a les plataformes, s'amarra a fora." },
+  { id: 'cantimplora', nom: 'Cantimplora', que: "La cisterna vella de l'Iri i la Vet, amb nou dipòsits al llom." },
+  { id: 'rorqual', nom: 'Rorqual', que: 'Un buc vell ple de pedaços, que arrossega un tren de contenidors.', t2: true },
+]
+
+// Les de la Kessel: les quatre guardes, les que xuclen i les altres (models/blender/ de Vesper)
+const kessel = [
+  { id: 'draga', nom: 'Draga', que: "La més grossa: 480 metres, vuit dipòsits i un hangar ple de guardes. Xucla l'aire de les llunes." },
+  { id: 'xucladora-mare', nom: 'Xucladora mare', que: "La que es beu l'aire de la Lluna Tèbia. Hi viu gent, a dins." },
+  { id: 'xucladora', nom: 'Xucladora', que: "Grossa, lenta i amb un embut al davant. S'atura tapant-li la boca." },
+  { id: 'guarda', nom: 'Sentinella', que: 'La guarda de cada dia: un dron sense cabina, amb un ull que et mira.' },
+  { id: 'guarda-escarabat', nom: 'Escarabat de la Kessel', que: "Ràpida i fràgil. És la guarda que t'encalça." },
+  { id: 'guarda-martell', nom: 'Martell', que: 'El cap de patrulla: un ull a cada punta. Hi veu de més lluny i aguanta més.' },
+  { id: 'guarda-ariet', nom: 'Ariet', que: "La guarda pesant, amb pala de punxes i torreta. És lenta, però no s'aparta." },
+  { id: 'trencalos', nom: 'Trencalòs', que: "Puja per sobre dels núvols i en xucla l'aigua des de dalt." },
+  { id: 'tresorer', nom: 'Tresorer', que: 'El supercarguer blindat: porta els peatges que cobra la Kessel.', t2: true },
 ]
 </script>
 
@@ -62,6 +77,12 @@ const naus = [
         <figure class="big"><a class="zoom" href="/img/vesper/sistema-joc.webp"><img src="/img/vesper/sistema-joc.webp" width="1280" height="720" loading="lazy" alt="Partida a Vesper: la Bessona vola pel cinturó de roques entre Ferrum, un planeta vermell amb l'Estació Rovell, i l'Hèlix, un planeta ratllat amb anells i la Lluna Tèbia al davant"></a><figcaption>De viatge pel cinturó de Ferrum.</figcaption></figure>
         <figure><a class="zoom" href="/img/vesper/manega.webp"><img src="/img/vesper/manega.webp" width="1280" height="720" loading="lazy" alt="La Bessona, acoblada en ple vol a la mànega de repostatge de la Cantimplora, sobre Ferrum, amb l'Estació Rovell al fons"></a><figcaption>A la Cantimplora no s'hi entra: s'hi reposta, amb la mànega.</figcaption></figure>
         <figure><a class="zoom" href="/img/vesper/anells.webp"><img src="/img/vesper/anells.webp" width="1280" height="720" loading="lazy" alt="La nau passa pel passadís d'anells de llum cap a la boca del moll de l'Estació Rovell, entre boies verdes i vermelles, amb Ferrum al fons"></a><figcaption>El moll de Rovell, pel passadís d'anells.</figcaption></figure>
+        <figure><a class="zoom" href="/img/vesper/far.webp"><img src="/img/vesper/far.webp" width="1280" height="720" loading="lazy" alt="La Bessona s'acosta al far de Ferrum, encès de color menta, entre Ferrum i l'Hèlix; l'Iri parla per la ràdio"></a><figcaption>La primera missió: aterrar al far de Ferrum.</figcaption></figure>
+        <figure><a class="zoom" href="/img/vesper/sis.webp"><img src="/img/vesper/sis.webp" width="1280" height="720" loading="lazy" alt="La Bessona, aturada davant d'en Sis, un dron avariat, amb l'Estació Rovell i Ferrum al fons. En Sis diu: «Hola. Sóc Sis. Abans era D-6. M'han donat de baixa.»"></a><figcaption>En Sis, un dron de la Draga que demana ajuda. Tu decideixes què en fas.</figcaption></figure>
+        <figure><a class="zoom" href="/img/vesper/tebia.webp"><img src="/img/vesper/tebia.webp" width="1280" height="720" loading="lazy" alt="La Mula, carregada, baixa cap a la Lluna Tèbia mentre la xucladora mare en xucla l'aire amb un raig vermell; al darrere, l'Hèlix amb els anells"></a><figcaption>Amb la Mula plena d'aigua, cap a la Lluna Tèbia.</figcaption></figure>
+        <figure><a class="zoom" href="/img/vesper/guardes.webp"><img src="/img/vesper/guardes.webp" width="1280" height="720" loading="lazy" alt="Una Sentinella de la Kessel, un dron vermell amb quatre motors i un ull encès, il·lumina una roca amb la llanterna; al darrere, una altra guarda i la Draga"></a><figcaption>Les guardes busquen amb llanterna. Darrere d'una roca, no et veuen.</figcaption></figure>
+        <figure><a class="zoom" href="/img/vesper/draga-joc.webp"><img src="/img/vesper/draga-joc.webp" width="1280" height="720" loading="lazy" alt="La Bessona vola arran de la Draga: els dipòsits blaus amb les vàlvules grogues, l'hangar obert i la boca, que es beu la Lluna Gris"></a><figcaption>Arran de la Draga, amb vuit vàlvules per obrir.</figcaption></figure>
+        <figure><a class="zoom" href="/img/vesper/drassana.webp"><img src="/img/vesper/drassana.webp" width="1280" height="720" loading="lazy" alt="La Bessona entra per la boca de la drassana de la Kessel, un túnel amb llums a les arestes, amb una guarda a sobre i les roques de l'Hèlix al costat"></a><figcaption>L'entrada de la drassana, on la Kessel fa les guardes.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -71,6 +92,7 @@ const naus = [
       <h2>D'estació en estació</h2>
       <p class="text">La temporada és un viatge. A cada estació de la Confraria hi ha un hangar, un tauler d'encàrrecs, un simulador i la ràdio, on l'Iri, la Vet i la gent de l'estació et diuen el que passa. La nau es queda on l'aterres.</p>
       <div class="hangars">
+        <figure class="big"><a class="zoom" href="/img/vesper/tauler.webp"><img src="/img/vesper/tauler.webp" width="1280" height="720" loading="lazy" alt="L'hangar de l'Estació Rovell dins del joc: la Bessona damunt de la plataforma, el tauler amb els encàrrecs «Aire en caixes» i «Respiradors», i la ràdio de l'estació"></a><figcaption>El tauler d'encàrrecs de l'Estació Rovell.</figcaption></figure>
         <figure><a class="zoom" href="/img/vesper/hangar-moll7.webp"><img src="/img/vesper/hangar-moll7.webp" width="1280" height="720" loading="lazy" alt="L'hangar del Moll 7, amb la porta oberta a la pols de Terra-2, la Cantimplora a l'esquerra i dues persones lluny"></a><figcaption>Moll 7, a Terra-2. La base.</figcaption></figure>
         <figure><a class="zoom" href="/img/vesper/hangar-rovell.webp"><img src="/img/vesper/hangar-rovell.webp" width="1280" height="720" loading="lazy" alt="El moll de l'Estació Rovell: plataformes amb llums, contenidors penjats i Ferrum per la finestra"></a><figcaption>L'Estació Rovell, a Ferrum.</figcaption></figure>
         <figure><a class="zoom" href="/img/vesper/hangar-beacon.webp"><img src="/img/vesper/hangar-beacon.webp" width="1280" height="720" loading="lazy" alt="La sala rodona del far de Ferrum: finestrals, una làmpada gran, plantes i una escala de cargol"></a><figcaption>El far de Ferrum.</figcaption></figure>
@@ -81,10 +103,16 @@ const naus = [
 
   <section class="flota">
     <div class="wrap">
-      <h2>La flota</h2>
+      <h2>Totes les naus</h2>
+      <h3>La Confraria dels Fars</h3>
       <p class="text">No hi ha botiga. Les naus de cada estació són teves quan te'n guanyes la llicència al simulador, i els mòduls, fent missions. Cada mòdul es veu a la nau.</p>
       <ul>
-        <li v-for="n in naus" :key="n.id"><img :src="`/img/vesper/nau-${n.id}.webp`" width="640" height="360" loading="lazy" :alt="`La ${n.nom}`"><strong>{{ n.nom }}</strong><span>{{ n.que }}</span></li>
+        <li v-for="n in naus" :key="n.id"><a class="zoom" :href="`/img/vesper/nau-${n.id}.webp`"><img :src="`/img/vesper/nau-${n.id}.webp`" width="1280" height="720" loading="lazy" :alt="n.nom"></a><strong>{{ n.nom }} <small v-if="n.t2">Temporada 2</small></strong><span>{{ n.que }}</span></li>
+      </ul>
+      <h3 class="k">Kessel S.A.</h3>
+      <p class="text">Granat, acer i un ull vermell. Les que et busquen, les que xuclen i les que fan diners.</p>
+      <ul class="kessel">
+        <li v-for="n in kessel" :key="n.id"><a class="zoom" :href="`/img/vesper/nau-${n.id}.webp`"><img :src="`/img/vesper/nau-${n.id}.webp`" width="1280" height="720" loading="lazy" :alt="n.nom"></a><strong>{{ n.nom }} <small v-if="n.t2">Temporada 2</small></strong><span>{{ n.que }}</span></li>
       </ul>
     </div>
   </section>
@@ -142,7 +170,7 @@ a.zoom { display: block; cursor: zoom-in; }
 /* vol */
 .vol { background: var(--night-2); border-block: 2px solid var(--line); }
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
-.shots .big { grid-column: 1 / -1; }
+.shots .big, .hangars .big { grid-column: 1 / -1; }
 .shots img, .hangars img { border: 2px solid var(--line); aspect-ratio: 16/9; object-fit: cover; }
 
 /* estacions */
@@ -150,9 +178,13 @@ a.zoom { display: block; cursor: zoom-in; }
 
 /* flota */
 .flota { background: #07051a; border-block: 2px solid var(--line); }
-.flota ul { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px 16px; }
-.flota img { aspect-ratio: 16/9; object-fit: cover; transform: scale(1.25); margin-bottom: 14px; }
-.flota li { overflow: hidden; }
+.flota ul { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 16px; }
+.flota ul.kessel { grid-template-columns: repeat(3, 1fr); }
+.flota h3 { font: 600 1.6rem/1.2 var(--display); color: var(--menta); margin: 36px 0 0; }
+.flota h3.k { color: #ff7a63; margin-top: 72px; }
+.flota .kessel strong { color: #ff7a63; }
+.flota small { display: inline-block; font: 500 .75rem/1 var(--display); color: var(--ink); border: 1px solid var(--ink-dim); padding: 4px 6px; margin-left: 6px; vertical-align: 2px; }
+.flota img { aspect-ratio: 16/9; object-fit: cover; margin-bottom: 12px; }
 .flota strong { display: block; font: 600 1.15rem/1.2 var(--display); color: var(--menta); }
 .flota span { display: block; color: var(--ink-dim); font-size: .92rem; line-height: 1.4; margin-top: 4px; }
 
@@ -171,7 +203,7 @@ a.zoom { display: block; cursor: zoom-in; }
   .hero { padding-block: 12px 0; }
   .hero .wrap, .shots, .hangars, .story { grid-template-columns: 1fr; }
   .hero > img { aspect-ratio: 4/3; }
-  .flota ul { grid-template-columns: 1fr 1fr; }
+  .flota ul, .flota ul.kessel { grid-template-columns: 1fr 1fr; }
 }
 }
 </style>

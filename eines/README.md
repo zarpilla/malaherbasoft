@@ -70,7 +70,9 @@ Vesper no és de Benne: les imatges de `public/img/vesper/` surten del seu repo 
   Els subtítols (`intro.vtt`) van amb els temps de `INTRO` a `vol/src/intro.ts` sumats als de `game/intro/intro.json`.
 - **Els fotogrames de la intro** (`sistema`, `lluna`, `draga`, `moll`, `dues`, `tres`, `surt`): PNG de
   `../vesper/intro/blender/sortida/<pla>/` (el `moll` és el fotograma 30, `dues` el 190 i `tres` el 330 del pla `moll`).
-- **La flota** (`nau-*.webp`): `../vesper/models/<nau>-render.jpg` reduïts a 640×360.
+- **Les naus** (`nau-*.webp`, 1280×720; els `_` del model passen a `-`): el render de cada model (`blender -b -P
+  models/blender/<nau>.py -- --render`), fet en una còpia de `models/blender/` on la càmera de `finish` (comu.py)
+  s'ajusta a la nau amb `camera_fit_coords` i un marge del 14 %. Els `*-render.jpg` del repo tallen les guardes.
 - **Les partides** (`sistema-joc`, `manega`, `anells`, i `vesper-joc2` = `manega`): captures del joc a 1280×720 amb
   `vesper/proves/nv.sh` (el navegador de l'skill revisa-joc), qualitat alta (`localStorage['vesper.quality'] =
   {"mode":"high","level":"high"}`) i la gràfica de debò (Chrome amb `--use-gl=angle --use-angle=gl-egl` i, en un
@@ -78,3 +80,6 @@ Vesper no és de Benne: les imatges de `public/img/vesper/` surten del seu repo 
   pilot automàtic (`proves/autopilot.js`) passa pels anells i s'acobla a la mànega; per a la mànega s'amaguen els
   panells (`#obj, #crew, #stats, #radar, #radio, #prompt, #banner, #crosshair`) i es deixen les marques. El sistema:
   `player.place((-200,400,3500), (2000,-300,-5000))`, amb tot el `#hud` amagat.
+- **Les altres partides** (`far`, `sis`, `tebia`, `drassana`): fotogrames del pilot automàtic a `?mission=four-years`,
+  `sis`, `village-water` i `shipyard`, amb els panells. `draga-joc` (`draga`) i `guardes` (`pass`), amb la càmera posada
+  a mà al costat de la nau i el `#hud` amagat. `tauler`: l'hangar de Rovell (`__vesper.openHangar('rovell')`).
