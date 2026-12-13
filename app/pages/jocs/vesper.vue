@@ -39,7 +39,7 @@ const kessel = [
   <div>
   <section class="hero">
     <div class="wrap">
-      <h1>Vesper <small>Temporada 1 · Respira</small></h1>
+      <h1>Vesper <small>Dues temporades: Respira i El peatge</small></h1>
       <div>
         <p class="lema">La pilot nova acaba d'arribar. Ets tu.</p>
         <p>Un joc de naus en 3D al sistema de Vesper, quatre anys després d'Aigua Verne. Kessel S.A. té els drets de l'aire, i amb ells els núvols. Voles per la Confraria dels Fars, amb l'Iri i la Vet.</p>
@@ -92,7 +92,7 @@ const kessel = [
   <section>
     <div class="wrap">
       <h2>D'estació en estació</h2>
-      <p class="text">La temporada és un viatge. A cada estació de la Confraria hi ha un hangar, un tauler d'encàrrecs, un simulador i la ràdio, on l'Iri, la Vet i la gent de l'estació et diuen el que passa. La nau es queda on l'aterres.</p>
+      <p class="text">Cada temporada és un viatge. A cada estació de la Confraria hi ha un hangar, un tauler d'encàrrecs, un simulador i la ràdio, on l'Iri, la Vet i la gent de l'estació et diuen el que passa. La nau es queda on l'aterres.</p>
       <div class="hangars">
         <figure class="big"><a class="zoom" href="/img/vesper/tauler.webp"><img src="/img/vesper/tauler.webp" width="1280" height="720" loading="lazy" alt="L'hangar de l'Estació Rovell dins del joc: la Bessona damunt de la plataforma, el tauler amb els encàrrecs «Aire en caixes» i «Respiradors», i la ràdio de l'estació"></a><figcaption>El tauler d'encàrrecs de l'Estació Rovell.</figcaption></figure>
         <figure><a class="zoom" href="/img/vesper/hangar-moll7.webp"><img src="/img/vesper/hangar-moll7.webp" width="1280" height="720" loading="lazy" alt="L'hangar del Moll 7, amb la porta oberta a la pols de Terra-2, la Cantimplora a l'esquerra i dues persones lluny"></a><figcaption>Moll 7, a Terra-2. La base.</figcaption></figure>
@@ -123,7 +123,7 @@ const kessel = [
     <div class="wrap">
       <dl class="meta">
         <div><dt>Tipus</dt><dd>Naus i exploració en 3D</dd></div>
-        <div><dt>Temporada</dt><dd>1, «Respira»</dd></div>
+        <div><dt>Temporades</dt><dd>2, «Respira» i «El peatge»</dd></div>
         <div><dt>Juga a</dt><dd>Navegador, millor a l'ordinador</dd></div>
         <div><dt>Idiomes</dt><dd>Català i anglès</dd></div>
         <div><dt>Preu</dt><dd>Gratis</dd></div>

@@ -83,3 +83,16 @@ Vesper no és de Benne: les imatges de `public/img/vesper/` surten del seu repo 
 - **Les altres partides** (`far`, `sis`, `tebia`, `drassana`): fotogrames del pilot automàtic a `?mission=four-years`,
   `sis`, `village-water` i `shipyard`, amb els panells. `draga-joc` (`draga`) i `guardes` (`pass`), amb la càmera posada
   a mà al costat de la nau i el `#hud` amagat. `tauler`: l'hangar de Rovell (`__vesper.openHangar('rovell')`).
+- **La targeta per compartir** (`og.jpg`, 1200×630): `og-vesper/og.html`, amb el fons i la nau del material d'itch. El
+  text va entre x = 285 i x = 915, perquè WhatsApp retalla els costats. Chrome pinta menys alçada que la finestra, i per
+  això es fa més alta i es retalla:
+
+```bash
+google-chrome --headless --allow-file-access-from-files --hide-scrollbars --window-size=1200,800 --screenshot=/tmp/og.png "file://$PWD/eines/og-vesper/og.html"
+magick /tmp/og.png -crop 1200x630+0+0 +repage -quality 88 public/img/vesper/og.jpg
+```
+
+## La targeta de la portada
+
+`public/img/og.jpg` surt d'`og-portada/og.html`, amb les `og.jpg` dels jocs en mosaic: si se'n refà una, o hi ha un joc
+nou, s'ha de refer. Es fa igual que la de Vesper, amb `eines/og-portada/og.html` i `public/img/og.jpg`.

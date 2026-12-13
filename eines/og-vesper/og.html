@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- La targeta per compartir de Vesper (public/img/vesper/og.jpg, 1200×630). Com es fa: eines/README.md.
+     WhatsApp en retalla els costats: el text ha de quedar entre x=285 i x=915 (el quadrat del mig).
+     El fons i la nau surten del material d'itch, al repositori vesper/, al costat d'aquest. -->
+<html lang="ca"><head><meta charset="utf-8"><style>
+@font-face{font-family:Saira;font-weight:700;src:url(../../../vesper/vol/src/fonts/saira-condensed-latin-700-normal.woff2)}
+@font-face{font-family:Plex;font-weight:400;src:url(../../../vesper/vol/src/fonts/ibm-plex-sans-latin-400-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;position:relative;background:#050316;text-align:center}
+.fons{position:absolute;left:0;top:-14px;width:1200px;filter:brightness(1.55)}
+.nau{position:absolute;left:800px;top:255px;width:370px;height:235px;mix-blend-mode:lighten;
+  background:url(../../../vesper/itch/devlog-cover.png) -848px -395px;
+  -webkit-mask:radial-gradient(closest-side,#000 82%,transparent)}
+.ombra{position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(5,3,22,.88) 80%)}
+.text{position:absolute;left:285px;width:630px;bottom:34px;color:#ece8f6}
+h1{font:700 190px/.86 Saira;text-shadow:0 4px 30px rgba(5,3,22,.7)}
+h2{font:700 42px/1.1 Saira;color:#7ef0d0;margin-top:26px}
+p{font:400 25px/1.2 Plex;margin-top:12px}
+</style></head><body>
+<img class="fons" src="../../../vesper/itch/theme/embed-bg.png" alt="">
+<div class="ombra"></div><div class="nau"></div>
+<div class="text"><h1>Vesper</h1><h2>Dues temporades: Respira i El peatge</h2><p>Mala Herba Soft · gratis al navegador</p></div>
+</body></html>

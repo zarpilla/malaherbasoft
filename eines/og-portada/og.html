@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- La targeta per compartir de la portada (public/img/og.jpg, 1200×630). Com es fa: eines/README.md.
+     WhatsApp en retalla els costats: el logo i el text han de quedar entre x=285 i x=915 (el quadrat del mig).
+     El mosaic són les og.jpg dels jocs; si se'n refà una, també s'ha de refer aquesta. -->
+<html lang="ca"><head><meta charset="utf-8"><link rel="stylesheet" href="../../public/fonts/fonts.css"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;background:#15131f;color:#ece7dc;text-align:center}
+.dalt{width:630px;height:315px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.logo{display:flex;align-items:center;gap:20px}
+.logo svg{width:72px;height:72px}
+.logo b{font:700 58px/1 "Pixelify Sans";letter-spacing:.02em;white-space:nowrap}
+.logo span{color:#9cc46a}
+p{font:700 28px/1.3 "Atkinson Hyperlegible";color:#a9a3b8;margin-top:24px}
+p em{font-style:normal;color:#ece7dc}
+p.g{font:600 28px/1.2 "Pixelify Sans";color:#9cc46a;margin-top:14px}
+.jocs{display:grid;grid-template-columns:repeat(4,300px);grid-auto-rows:157.5px}
+.jocs img{width:300px;height:157.5px;display:block}
+</style></head><body>
+<div class="dalt">
+  <div class="logo">
+    <svg viewBox="0 0 12 12" shape-rendering="crispEdges"><g fill="#9cc46a"><rect x="5" y="4" width="2" height="8"/><rect x="2" y="2" width="3" height="2"/><rect x="3" y="4" width="2" height="1"/><rect x="7" y="0" width="3" height="2"/><rect x="7" y="2" width="2" height="1"/></g><g fill="#5c5670"><rect x="0" y="11" width="4" height="1"/><rect x="8" y="11" width="4" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/></g></svg>
+    <b>Mala Herba <span>Soft</span></b>
+  </div>
+  <p>Videojocs en català que <em>creixen on no toca</em>.</p>
+  <p class="g">Gratuïts i al navegador</p>
+</div>
+<div class="jocs">
+  <img src="../../public/img/suma-zero/og.jpg" alt=""><img src="../../public/img/vesper/og.jpg" alt=""><img src="../../public/img/aigua-verne/og.jpg" alt=""><img src="../../public/img/ni-un-ou/og.jpg" alt="">
+  <img src="../../public/img/ferro-9/og.jpg" alt=""><img src="../../public/img/conjura-avet/og.jpg" alt=""><img src="../../public/img/verba/og.jpg" alt=""><img src="../../public/img/ultima-arrel/og.jpg" alt="">
+</div>
+</body></html>
