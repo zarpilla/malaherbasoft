@@ -20,8 +20,8 @@ memòria, per limitar a 60 crides per minut cadascuna.
 | `final` | id del final | comença l'escena d'un final |
 | `temps` | segons | en amagar o tancar la pestanya: temps visible i amb alguna acció en els darrers 2 minuts |
 
-El joc no envia res si el navegador té Global Privacy Control o Do Not Track, ni des de localhost
-(`npm run dev` o un build provat en local).
+Si el navegador té Global Privacy Control o Do Not Track, el joc només envia `nova` i `continua`. Des de localhost
+(`npm run dev` o un build provat en local) no envia res.
 
 ## Requisits
 
