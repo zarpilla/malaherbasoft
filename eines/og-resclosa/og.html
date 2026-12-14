@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<!-- La targeta per compartir de Resclosa 90 (public/img/resclosa-90/og.jpg, 1200×630). Com es fa: eines/README.md.
+     WhatsApp en retalla els costats: el text ha de quedar entre x=285 i x=915 (el quadrat del mig).
+     El fons (fons.jpg) és la portada del joc sense el títol; les lletres surten del repositori resclosa/, al costat d'aquest. -->
+<html lang="ca"><head><meta charset="utf-8"><style>
+@font-face{font-family:Stencil;src:url(../../../resclosa/src/fonts/saira-stencil-one-latin-400-normal.woff2)}
+@font-face{font-family:Saira;font-weight:700;src:url(../../../resclosa/src/fonts/saira-condensed-latin-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;position:relative;background:#0b1626;text-align:center}
+.fons{position:absolute;left:-120px;top:-84px;width:1320px;filter:brightness(1.25)}
+.ombra{position:absolute;inset:0;background:linear-gradient(transparent 42%,rgba(6,18,24,.92) 78%)}
+.text{position:absolute;left:285px;width:630px;bottom:34px;color:#efe4cd}
+h1{font:400 100px/1 Stencil;white-space:nowrap;text-shadow:0 4px 24px rgba(6,18,24,.8)}
+h2{font:700 42px/1.1 Saira;color:#f0c27a;margin-top:10px}
+p{font:700 26px/1.2 Saira;margin-top:12px}
+</style></head><body>
+<img class="fons" src="fons.jpg" alt="">
+<div class="ombra"></div>
+<div class="text"><h1>RESCLOSA 90</h1><h2>Una història de Vesper</h2><p>Mala Herba Soft · properament</p></div>
+</body></html>

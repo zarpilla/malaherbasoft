@@ -161,6 +161,23 @@ export const jocs: Joc[] = [
     captura2: { src: "/img/verba-joc2.webp", alt: "La ciutat de nit, en l'estil Neó del Vel: finestres enceses i places violetes", w: 1280, h: 720 },
     fitxa: [["Tipus", "Construcció de ciutats"], ["Arquitectures", "9, de la mediterrània a la submarina"], ["Juga a", "Navegador, millor a l'ordinador"]],
   },
+  {
+    slug: "resclosa-90",
+    titol: "Resclosa 90",
+    nom: "Resclosa 90",
+    accent: "#e4cf9f",
+    jugable: false,
+    pixel: false,
+    genere: "Trencaclosques en una presa",
+    lema: "Entrem, agafem els plànols de la Draga i sortim. Dit així sembla fàcil.",
+    desc: "La Resclosa 90 és una presa de Kessel S.A. amb un poble sencer sota l'aigua. La Kessel jura que l'embassament és buit. L'Iri hi entra per la claveguera i la Vet, pel moll, a endur-se els plànols de la Draga. Cada sala és un trencaclosques amb caixes, aigua, corrent i càmeres, i de vegades el que fa l'una obre pas a l'altra.",
+    metadesc: "Resclosa 90, un joc de trencaclosques en 3D en català: l'Iri i la Vet entren en una presa de la Kessel, una per cada costat. Properament, al navegador.",
+    captura: { src: "/img/resclosa90-joc.webp", alt: "Partida a Resclosa 90: l'Iri, penjada d'una canonada sobre un dipòsit d'aigua que fa passar el corrent, i la Vet, al pis de sota, al costat de les caixes de fusibles", w: 1280, h: 720 },
+    portada: { src: "/img/resclosa90-portada.webp", alt: "Portada de Resclosa 90: una presa tallada pel mig, de vespre, amb un poble sota l'aigua a l'esquerra, la Vet al moll de dalt i l'Iri a la claveguera de baix", w: 1280, h: 720 },
+    captura2: { src: "/img/resclosa90-joc2.webp", alt: "Partida a Resclosa 90: l'Iri en una cisterna de pedra que s'omple d'aigua, amb les caixes que comencen a surar", w: 1280, h: 720 },
+    fitxa: [["Tipus", "Trencaclosques en 3D"], ["Sales", "90, en nou capítols"], ["Juga a", "Navegador"]],
+    fitxaExtra: [["Idiomes", "Català i anglès"]],
+  },
 ]
 
 export function joc(slug: string): Joc {

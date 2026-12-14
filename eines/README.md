@@ -92,6 +92,19 @@ google-chrome --headless --allow-file-access-from-files --hide-scrollbars --wind
 magick /tmp/og.png -crop 1200x630+0+0 +repage -quality 88 public/img/vesper/og.jpg
 ```
 
+## Resclosa 90
+
+Tampoc no és de Benne: les imatges surten del seu repo (`../resclosa`, `npm run dev`, port 5195), a 1280×720 i amb la
+gràfica de debò (Chrome amb `--use-gl=angle --use-angle=gl-egl`).
+
+- **Les partides**: `?demo&sala=1-09` juga la sala sola amb la solució del comprovador; es captura a mig fer. Només de
+  sales dels tres primers capítols, per no revelar res: 1-01 (`claveguera`), 1-02 (`moll`), 1-09 (`resclosa90-joc2`),
+  2-04 (`vagoneta`), 2-05 (`paraigues`), 3-06 (`cami`) i 3-08 (`resclosa90-joc`).
+- **La portada** (`resclosa90-portada`, `vespre`): amb tot el que no és el `<canvas>` amagat i
+  `joc.vista.portada.cel.hora` a 20 i a 18.7.
+- **La targeta per compartir** (`og.jpg`): `og-resclosa/og.html`, igual que la de Vesper. `fons.jpg` és la portada
+  sense el títol. Quan es pugui jugar, s'hi ha de treure «properament».
+
 ## La targeta de la portada
 
 `public/img/og.jpg` surt d'`og-portada/og.html`, amb les `og.jpg` dels jocs en mosaic: si se'n refà una, o hi ha un joc
