@@ -100,7 +100,7 @@ useHead({ htmlAttrs: { class: 'p-verba' } })
   <section class="grow estils">
     <div class="wrap">
       <h2>Nou arquitectures</h2>
-      <p class="text">La mateixa ciutat, des del mateix lloc, feta de nou maneres. La tries a les opcions i la pots canviar quan vulguis: no toca ni les regles ni els habitants.</p>
+      <p class="text">La mateixa ciutat, des del mateix lloc, feta de nou maneres. La tries quan fundes la ciutat i la pots canviar quan vulguis: no toca ni les regles ni els habitants.</p>
       <fieldset>
         <legend>Arquitectura de la ciutat</legend>
         <input type="radio" name="a" id="a1"><input type="radio" name="a" id="a2"><input type="radio" name="a" id="a3"><input type="radio" name="a" id="a4" checked><input type="radio" name="a" id="a5"><input type="radio" name="a" id="a6"><input type="radio" name="a" id="a7"><input type="radio" name="a" id="a8"><input type="radio" name="a" id="a9">
