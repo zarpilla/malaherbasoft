@@ -9,7 +9,7 @@ useHead({ htmlAttrs: { class: 'p-legal' } })
 <template>
   <div class="wrap legal">
   <h1>Avís legal i privacitat</h1>
-  <p class="upd">Darrera actualització: 13 de desembre de 2026</p>
+  <p class="upd">Darrera actualització: 14 de desembre de 2026</p>
 
   <h2>Qui hi ha darrere</h2>
   <p>En compliment de l'article 10 de la Llei 34/2002, de serveis de la societat de la informació i de comerç electrònic (LSSI), aquestes són les dades del titular de malaherbasoft.cat:</p>
@@ -41,7 +41,11 @@ useHead({ htmlAttrs: { class: 'p-legal' } })
   <p>El servidor web que allotja aquesta web no guarda registres d'accés: ni adreces IP, ni pàgines visitades, ni dades del navegador.</p>
 
   <h3>Partides desades</h3>
-  <p>Les partides i les preferències del joc es desen al teu navegador, al teu dispositiu. Si no tens compte, no s'envien enlloc, i les pots esborrar quan vulguis netejant les dades del lloc al navegador. És un emmagatzematge necessari perquè el joc funcioni, i per això no requereix consentiment (article 22.2 de la LSSI).</p>
+  <p>Les partides i les preferències del joc es desen al teu navegador, al teu dispositiu. Si no tens compte, no s'envien enlloc (tret de Verba, que ho explica més avall), i les pots esborrar quan vulguis netejant les dades del lloc al navegador. És un emmagatzematge necessari perquè el joc funcioni, i per això no requereix consentiment (article 22.2 de la LSSI).</p>
+
+  <h3>Verba</h3>
+  <p>A Verba les ciutats no es desen al navegador, sinó al nostre servidor, a la Unió Europea. Sense correu, guardem les teves ciutats i un nom inventat, lligats al navegador des d'on jugues, i s'esborren soles al cap d'un temps sense jugar-hi. Si hi poses el correu, el guardem perquè puguis entrar-hi des d'altres dispositius.</p>
+  <p>El que dius o escrius a l'Artífex s'envia a proveïdors d'intel·ligència artificial perquè et pugui respondre (Anthropic i, si falla, Z.ai; per a la veu, ElevenLabs), que el poden tractar fora de la Unió Europea. Guardem les teves ordres 30 dies. També comptem quins dies hi jugues i quanta estona, per saber com es juga. La base legal és prestar-te el servei que demanes (article 6.1.b del RGPD) i, per al recompte, l'interès legítim de millorar el joc (article 6.1.f). L'avís de privadesa sencer és a les Opcions del joc.</p>
 
   <h3>El compte, si en vols tenir</h3>
   <p>A Vesper pots desar la partida al teu compte de Mala Herba Soft, per continuar-la des d'un altre navegador. És opcional. Guardem la teva adreça de correu, la partida i quan es va desar, i el dia que es va crear i es va fer servir per última vegada cada sessió. Només ho fem servir perquè puguis recuperar la partida i entrar-hi amb un codi que t'enviem per correu. No t'enviarem publicitat. La base legal és prestar-te el servei que demanes (article 6.1.b del RGPD).</p>

@@ -2,8 +2,10 @@
 // el contingut propi de cada landing és a app/pages/jocs/<slug>.vue.
 export interface Imatge { src: string; alt: string; w: number; h: number }
 export interface Joc {
-  /** La landing és a /jocs/<slug>/ i el joc, a /<slug>/ */
+  /** La landing és a /jocs/<slug>/ i el joc, a /<slug>/ (o a `url`) */
   slug: string
+  /** On es juga, si no és a /<slug>/ */
+  url?: string
   titol: string
   /** Curt, per als enllaços */
   nom: string
@@ -144,19 +146,20 @@ export const jocs: Joc[] = [
   },
   {
     slug: "verba",
+    url: "https://verba.malaherbasoft.cat/?lang=ca",
     titol: "Verba: Ningú enrere",
     nom: "Verba",
     accent: "#b79be8",
-    jugable: false,
+    jugable: true,
     pixel: false,
     genere: "Utopia feta de paraules",
     lema: "Al principi era el Verb. Ara et toca a tu.",
     desc: "Una illa petita enmig del Llim, el mar gris en què s'ha desfet el món, i una ciutat per fer. No col·loques blocs: els demanes, parlant o escrivint, a l'Artífex, una IA que t'ensenya el que farà i ho construeix quan li dius que sí. No hi ha policia ni guerres. Es tracta que tothom hi visqui bé i que ningú quedi enrere.",
-    metadesc: "Verba: Ningú enrere, un joc de construir ciutats on no col·loques blocs: els demanes, parlant o escrivint. En català i al navegador. Properament.",
+    metadesc: "Verba: Ningú enrere, un joc de construir ciutats on no col·loques blocs: els demanes, parlant o escrivint. Nou arquitectures, en català i al navegador.",
     captura: { src: "/img/verba-joc.webp", alt: "Verba: una ciutat de dos milions d'habitants, amb torres piramidals cobertes de jardins, blocs de teulada vermella, un riu i un llac", w: 1280, h: 720 },
     portada: { src: "/img/verba-portada.webp", alt: "Una ciutat de 50.000 habitants al voltant d'un llac amb passeigs arbrats, i torres fins a la boira", w: 1280, h: 720 },
     captura2: { src: "/img/verba-joc2.webp", alt: "La ciutat de nit, en l'estil Neó del Vel: finestres enceses i places violetes", w: 1280, h: 720 },
-    fitxa: [["Tipus", "Construcció"], ["Preu", "Gratis sense IA o amb la teva"], ["Juga a", "Navegador, ordinador"]],
+    fitxa: [["Tipus", "Construcció de ciutats"], ["Arquitectures", "9, de la mediterrània a la submarina"], ["Juga a", "Navegador, millor a l'ordinador"]],
   },
 ]
 

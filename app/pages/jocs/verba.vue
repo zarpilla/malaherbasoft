@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { joc } from '~/data/jocs'
-useJoc(joc('verba'), 'Un joc de construir ciutats on no col·loques blocs: els demanes.')
+const j = joc('verba')
+useJoc(j, 'Un joc de construir ciutats on no col·loques blocs: els demanes.')
 useHead({ script: [{ src: '/verba.js', tagPosition: 'bodyClose' }] })
 useHead({ htmlAttrs: { class: 'p-verba' } })
 </script>
@@ -13,7 +14,8 @@ useHead({ htmlAttrs: { class: 'p-verba' } })
       <div>
         <p class="lema">Al principi era el Verb. Ara et toca a tu.</p>
         <p>Un joc de construir ciutats on no col·loques blocs: els demanes, parlant o escrivint. Hi ha una illa petita enmig del Llim, el mar gris en què s'ha desfet el món, i una ciutat per fer.</p>
-        <span class="soon">Properament</span>
+        <JocBoto :joc="j" />
+        <p class="nota">Gratis i al navegador, millor en un ordinador. Sense anuncis i sense haver de registrar-te.</p>
       </div>
     </div>
     <img src="/img/verba/llac.webp" srcset="/img/verba/llac-960.webp 960w, /img/verba/llac.webp 1920w" sizes="100vw" width="1920" height="1080" fetchpriority="high" alt="Una ciutat de vòxels al voltant d'un llac, amb arbres a la riba, barques i un passeig arbrat que el travessa; al fons, torres entre la boira">
@@ -22,7 +24,7 @@ useHead({ htmlAttrs: { class: 'p-verba' } })
   <section>
     <div class="wrap">
       <h2>Ho dius, i es construeix</h2>
-      <p class="text">L'Artífex és una IA constructora més vella que el Llim. T'escolta, t'ensenya a l'illa què farà i què costa, i no toca res fins que li dius que sí. Si demanes una cosa que no és al catàleg, la dibuixa.</p>
+      <p class="text">L'Artífex és una IA constructora més vella que el Llim. T'escolta, t'ensenya a l'illa què farà i què costa, i no toca res fins que li dius que sí. Si demanes una cosa que no és al catàleg, la dibuixa. Cada feina li gasta inspiracions: comences amb unes quantes i, si hi poses el correu, en tens més. Quan s'acaben, la ciutat continua i tot es pot fer amb clics.</p>
       <div class="pair">
         <figure>
           <a class="zoom" href="/img/verba/ordre.webp"><img src="/img/verba/ordre-960.webp" srcset="/img/verba/ordre-960.webp 960w, /img/verba/ordre.webp 1600w" sizes="(max-width: 760px) 100vw, 570px" width="1600" height="900" loading="lazy" alt="Partida a Verba: al xat, l'ordre «fes una escultura de un drac al costat de la plaça»; a l'illa, l'edifici en filferro taronja, i a la dreta el pla amb el cost i els botons Confirma, Modifica i Cancel·la"></a>
@@ -95,6 +97,67 @@ useHead({ htmlAttrs: { class: 'p-verba' } })
     </div>
   </section>
 
+  <section class="grow estils">
+    <div class="wrap">
+      <h2>Nou arquitectures</h2>
+      <p class="text">La mateixa ciutat, des del mateix lloc, feta de nou maneres. La tries a les opcions i la pots canviar quan vulguis: no toca ni les regles ni els habitants.</p>
+      <fieldset>
+        <legend>Arquitectura de la ciutat</legend>
+        <input type="radio" name="a" id="a1"><input type="radio" name="a" id="a2"><input type="radio" name="a" id="a3"><input type="radio" name="a" id="a4" checked><input type="radio" name="a" id="a5"><input type="radio" name="a" id="a6"><input type="radio" name="a" id="a7"><input type="radio" name="a" id="a8"><input type="radio" name="a" id="a9">
+        <div class="stage">
+          <img src="/img/verba/estil-mediterrania.webp" srcset="/img/verba/estil-mediterrania-960.webp 960w, /img/verba/estil-mediterrania.webp 1920w" sizes="(max-width: 1180px) 100vw, 1150px" width="1920" height="1080" loading="lazy" alt="Mediterrània: la ciutat del llac amb cases blanques de teulada vermella i una Casa de la Vila amb torre del rellotge">
+          <img src="/img/verba/estil-xinesa.webp" srcset="/img/verba/estil-xinesa-960.webp 960w, /img/verba/estil-xinesa.webp 1920w" sizes="(max-width: 1180px) 100vw, 1150px" width="1920" height="1080" loading="lazy" alt="Xinesa clàssica: la ciutat del llac amb pagodes vermelles i negres i un palau de teulada daurada">
+          <img src="/img/verba/estil-futurista.webp" srcset="/img/verba/estil-futurista-960.webp 960w, /img/verba/estil-futurista.webp 1920w" sizes="(max-width: 1180px) 100vw, 1150px" width="1920" height="1080" loading="lazy" alt="Futurista: la ciutat del llac amb torres rodones blanques i verdes i cúpules lluminoses">
+          <img src="/img/verba/estil-elfs.webp" srcset="/img/verba/estil-elfs-960.webp 960w, /img/verba/estil-elfs.webp 1920w" sizes="(max-width: 1180px) 100vw, 1150px" width="1920" height="1080" loading="lazy" alt="D'elfs: la ciutat del llac amb cases de teulades blaves, roses i verdes entre arbres daurats i liles">
+          <img src="/img/verba/estil-trolls.webp" srcset="/img/verba/estil-trolls-960.webp 960w, /img/verba/estil-trolls.webp 1920w" sizes="(max-width: 1180px) 100vw, 1150px" width="1920" height="1080" loading="lazy" alt="De trolls: la ciutat del llac amb torres de pedra amb molsa i bolets vermells al lloc de les teulades">
+          <img src="/img/verba/estil-humans.webp" srcset="/img/verba/estil-humans-960.webp 960w, /img/verba/estil-humans.webp 1920w" sizes="(max-width: 1180px) 100vw, 1150px" width="1920" height="1080" loading="lazy" alt="Medieval: la ciutat del llac amb cases d'entramat de fusta, teulades vermelles i torres de pedra">
+          <img src="/img/verba/estil-selva.webp" srcset="/img/verba/estil-selva-960.webp 960w, /img/verba/estil-selva.webp 1920w" sizes="(max-width: 1180px) 100vw, 1150px" width="1920" height="1080" loading="lazy" alt="Selva lluminosa: la ciutat del llac amb cases que són flors i arbres de colors sobre un terra verd fosc">
+          <img src="/img/verba/estil-india.webp" srcset="/img/verba/estil-india-960.webp 960w, /img/verba/estil-india.webp 1920w" sizes="(max-width: 1180px) 100vw, 1150px" width="1920" height="1080" loading="lazy" alt="Índia clàssica: la ciutat del llac amb palaus d'arenisca i marbre amb cúpules, i estels de paper al cel">
+          <img src="/img/verba/estil-submarina.webp" srcset="/img/verba/estil-submarina-960.webp 960w, /img/verba/estil-submarina.webp 1920w" sizes="(max-width: 1180px) 100vw, 1150px" width="1920" height="1080" loading="lazy" alt="Submarina: la ciutat del llac amb torres de corall i cúpules de vidre sota una llum blava, amb bancs de peixos">
+        </div>
+        <div class="steps">
+          <label for="a1">Mediterrània <small>Calç, terracota i tendals.</small></label>
+          <label for="a2">Xinesa clàssica <small>Pagodes i teulades corbes.</small></label>
+          <label for="a3">Futurista <small>Cúpules i torres de vidre.</small></label>
+          <label for="a4">D'elfs <small>Cases arbre i agulles.</small></label>
+          <label for="a5">De trolls <small>Pedra, molsa i bolets.</small></label>
+          <label for="a6">Medieval <small>Entramat de fusta i muralles.</small></label>
+          <label for="a7">Selva lluminosa <small>Les cases són les plantes.</small></label>
+          <label for="a8">Índia clàssica <small>Marbre, arenisca i cúpules.</small></label>
+          <label for="a9">Submarina <small>Corall, coure i vidre.</small></label>
+        </div>
+      </fieldset>
+      <h3>L'energia del vent, a cada lloc</h3>
+      <p class="text">No només canvien les teulades. Cada arquitectura té la seva manera de fer les coses, i el seu nom.</p>
+      <ul class="vents">
+        <li><img src="/img/verba/vent-mediterrania.webp" width="300" height="300" loading="lazy" alt=""><strong>Aerogenerador</strong><small>Mediterrània</small></li>
+        <li><img src="/img/verba/vent-xinesa.webp" width="300" height="300" loading="lazy" alt=""><strong>Molí de vent</strong><small>Xinesa clàssica</small></li>
+        <li><img src="/img/verba/vent-futurista.webp" width="300" height="300" loading="lazy" alt=""><strong>Anell de vent</strong><small>Futurista</small></li>
+        <li><img src="/img/verba/vent-elfs.webp" width="300" height="300" loading="lazy" alt=""><strong>Flor de vent</strong><small>D'elfs</small></li>
+        <li><img src="/img/verba/vent-trolls.webp" width="300" height="300" loading="lazy" alt=""><strong>Molí de pells</strong><small>De trolls</small></li>
+        <li><img src="/img/verba/vent-humans.webp" width="300" height="300" loading="lazy" alt=""><strong>Molí d'aspes</strong><small>Medieval</small></li>
+        <li><img src="/img/verba/vent-selva.webp" width="300" height="300" loading="lazy" alt=""><strong>Sàmara de vent</strong><small>Selva lluminosa</small></li>
+        <li><img src="/img/verba/vent-india.webp" width="300" height="300" loading="lazy" alt=""><strong>Molinet de fira</strong><small>Índia clàssica</small></li>
+        <li><img src="/img/verba/vent-submarina.webp" width="300" height="300" loading="lazy" alt=""><strong>Estrella de corrent</strong><small>Submarina</small></li>
+      </ul>
+      <h3>Dues ciutats pensades per a la seva arquitectura</h3>
+      <div class="pair">
+        <figure>
+          <video controls muted playsinline preload="none" poster="/img/verba/timelapse-bosc.webp" width="1280" height="720" aria-label="Una illa buida que creix fins a ser una ciutat d'elfs: barris rodons dins d'un bosc, units per camins corbats, amb un riu i torres liles; al final es fa de nit i s'encenen les finestres">
+            <source src="/img/verba/timelapse-bosc.mp4" type="video/mp4">
+          </video>
+          <figcaption>La ciutat del bosc, d'elfs: 450 dies i gairebé 6.000 habitants en clars dins del bosc.</figcaption>
+        </figure>
+        <figure>
+          <video controls muted playsinline preload="none" poster="/img/verba/timelapse-llacs.webp" width="1280" height="720" aria-label="Una illa buida que creix fins a ser una ciutat de l'Índia clàssica al voltant de llacs i canals, amb palaus i cúpules; al final es fa de nit">
+            <source src="/img/verba/timelapse-llacs.mp4" type="video/mp4">
+          </video>
+          <figcaption>La ciutat dels llacs, de l'Índia clàssica: 401 dies i més de 6.200 habitants vora l'aigua.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <h2>Que ningú quedi enrere</h2>
@@ -129,7 +192,7 @@ useHead({ htmlAttrs: { class: 'p-verba' } })
       <h2>Tres mirades</h2>
       <p class="text">La mateixa ciutat es pot veure de tres maneres.</p>
       <div class="styles">
-        <figure><a class="zoom" href="/img/verba/dia.webp"><img src="/img/verba/dia-960.webp" width="960" height="540" loading="lazy" alt="La ciutat a la llum de la tarda, amb colors càlids"></a><figcaption><strong>Diorama mediterrani</strong>Calç, terracota i llum de tarda.</figcaption></figure>
+        <figure><a class="zoom" href="/img/verba/dia.webp"><img src="/img/verba/dia-960.webp" width="960" height="540" loading="lazy" alt="La ciutat a la llum de la tarda, amb colors càlids"></a><figcaption><strong>Diorama de tarda</strong>Colors càlids i llum de tarda.</figcaption></figure>
         <figure><a class="zoom" href="/img/verba/planol.webp"><img src="/img/verba/planol-960.webp" width="960" height="540" loading="lazy" alt="La ciutat dibuixada en blau, com un plànol"></a><figcaption><strong>Plànol viu</strong>La ciutat com un plànol blau.</figcaption></figure>
         <figure><a class="zoom" href="/img/verba/neo.webp"><img src="/img/verba/neo-960.webp" width="960" height="540" loading="lazy" alt="La ciutat de nit, amb les finestres enceses i llums violetes"></a><figcaption><strong>Neó del Vel</strong>De nit, amb les finestres enceses.</figcaption></figure>
       </div>
@@ -148,9 +211,9 @@ useHead({ htmlAttrs: { class: 'p-verba' } })
     <div class="wrap">
       <dl class="meta">
         <div><dt>Tipus</dt><dd>Construcció de ciutats</dd></div>
-        <div><dt>Juga a</dt><dd>Navegador, ordinador</dd></div>
+        <div><dt>Juga a</dt><dd>Navegador, millor a l'ordinador</dd></div>
+        <div><dt>Preu</dt><dd>Gratis</dd></div>
         <div><dt>Llengües</dt><dd>Català, castellà i anglès</dd></div>
-        <div><dt>Quan</dt><dd>Properament</dd></div>
       </dl>
     </div>
   </section>
@@ -181,7 +244,19 @@ section { padding-block: 72px; }
 .hero h1 small { display: block; font-weight: 500; font-size: .27em; line-height: 1.2; letter-spacing: .02em; color: var(--veil); margin-top: .5em; }
 .hero p { margin: 0; max-width: 46ch; font-size: 1.15rem; line-height: 1.5; }
 .hero .lema { font-style: italic; font-size: 1.3rem; margin-bottom: 8px; }
-.soon { display: inline-block; font: 700 1rem/1 var(--display); color: var(--veil); border: 2px dashed var(--veil); padding: 10px 16px; margin-top: 16px; }
+.play {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 20px;
+  font: 700 1.15rem/1 var(--display); letter-spacing: .03em;
+  background: var(--veil); color: var(--night); text-decoration: none;
+  padding: 16px 24px; box-shadow: 4px 4px 0 var(--ink);
+  transition: transform .08s, box-shadow .08s;
+}
+.play:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.play:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+.play svg { width: 12px; height: 14px; }
+@media (prefers-reduced-motion: reduce) { .play { transition: none; } }
+.hero .play { margin-top: 16px; }
+.hero .nota { margin-top: 12px; font-size: .95rem; color: var(--ink-dim); }
 .hero > img { margin-top: -24px; aspect-ratio: 16/8; object-fit: cover; object-position: 50% 70%; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
 
 /* ordre i resultat */
@@ -218,6 +293,18 @@ q { quotes: "«" "»"; color: var(--ink); font-style: italic; }
 .wide { margin-top: 32px; }
 .wide video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border: 2px solid var(--line); background: var(--night); }
 
+/* arquitectures */
+.grow + .estils { border-top: 0; }
+.estils .steps { grid-template-columns: repeat(3, 1fr); }
+#a1:checked ~ .stage img:nth-child(1), #a2:checked ~ .stage img:nth-child(2), #a3:checked ~ .stage img:nth-child(3), #a4:checked ~ .stage img:nth-child(4), #a5:checked ~ .stage img:nth-child(5), #a6:checked ~ .stage img:nth-child(6), #a7:checked ~ .stage img:nth-child(7), #a8:checked ~ .stage img:nth-child(8), #a9:checked ~ .stage img:nth-child(9) { opacity: 1; }
+#a1:checked ~ .steps [for=a1], #a2:checked ~ .steps [for=a2], #a3:checked ~ .steps [for=a3], #a4:checked ~ .steps [for=a4], #a5:checked ~ .steps [for=a5], #a6:checked ~ .steps [for=a6], #a7:checked ~ .steps [for=a7], #a8:checked ~ .steps [for=a8], #a9:checked ~ .steps [for=a9] { background: var(--veil); border-color: var(--veil); color: var(--night); }
+#a1:checked ~ .steps [for=a1] small, #a2:checked ~ .steps [for=a2] small, #a3:checked ~ .steps [for=a3] small, #a4:checked ~ .steps [for=a4] small, #a5:checked ~ .steps [for=a5] small, #a6:checked ~ .steps [for=a6] small, #a7:checked ~ .steps [for=a7] small, #a8:checked ~ .steps [for=a8] small, #a9:checked ~ .steps [for=a9] small { color: var(--night); }
+.vents { list-style: none; display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; margin: 24px 0 0; padding: 0; text-align: center; }
+.vents strong { display: block; font: 700 1rem/1.25 var(--body); margin-top: 4px; }
+.vents small { display: block; color: var(--ink-dim); font-size: .85rem; line-height: 1.3; margin-top: 3px; }
+.estils .pair { margin-top: 20px; }
+.pair video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border: 2px solid var(--line); background: var(--night); }
+
 /* galeria */
 .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 32px; padding-inline: max(10px, env(safe-area-inset-left, 0px)); max-width: 1800px; margin-inline: auto; }
 .gallery figure { grid-column: span 2; }
@@ -252,6 +339,10 @@ a.zoom { display: block; cursor: zoom-in; }
   .gallery .full img { aspect-ratio: 16/9; }
   .steps { display: flex; overflow-x: auto; padding-bottom: 8px; }
   .steps label { flex: 0 0 112px; }
+  .estils .steps { display: grid; padding-bottom: 0; }
+  .estils .steps label { display: grid; place-content: center; font-size: .95rem; }
+  .estils .steps small { display: none; }
+  .vents { grid-template-columns: repeat(3, 1fr); }
   .films .steps { display: grid; padding-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .stage img { transition: none; } }
