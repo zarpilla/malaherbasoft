@@ -176,7 +176,7 @@ export const jocs: Joc[] = [
     portada: { src: "/img/resclosa90-portada.webp", alt: "Portada de Resclosa 90: una presa tallada pel mig, de vespre, amb un poble sota l'aigua a l'esquerra, la Vet al moll de dalt i l'Iri a la claveguera de baix", w: 1280, h: 720 },
     captura2: { src: "/img/resclosa90-joc2.webp", alt: "Partida a Resclosa 90: l'Iri en una cisterna de pedra que s'omple d'aigua, amb les caixes que comencen a surar", w: 1280, h: 720 },
     fitxa: [["Tipus", "Trencaclosques en 3D"], ["Sales", "90, en nou capítols"], ["Juga a", "Navegador"]],
-    fitxaExtra: [["Idiomes", "Català i anglès"]],
+    fitxaExtra: [],
   },
 ]
 
