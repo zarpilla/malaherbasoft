@@ -2,7 +2,7 @@
 import { jocs } from '~/data/jocs'
 useHead({ title: 'Mala Herba Soft' })
 useSeoMeta({
-  description: 'Videojocs en català per jugar al navegador: aventures gràfiques gratuïtes, Vesper, un joc de naus, Verba, un joc de construir ciutats, i, properament, Resclosa 90, un joc de trencaclosques.',
+  description: 'Videojocs en català per jugar al navegador: aventures gràfiques gratuïtes, Vesper, un joc de naus, Verba, un joc de construir ciutats, i Resclosa 90, un joc de trencaclosques.',
   // La targeta en compartir l'enllaç (WhatsApp, xarxes); la imatge és el logo i les portades dels jocs
   ogType: 'website',
   ogLocale: 'ca_ES',

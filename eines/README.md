@@ -103,7 +103,7 @@ gràfica de debò (Chrome amb `--use-gl=angle --use-angle=gl-egl`).
 - **La portada** (`resclosa90-portada`, `vespre`): amb tot el que no és el `<canvas>` amagat i
   `joc.vista.portada.cel.hora` a 20 i a 18.7.
 - **La targeta per compartir** (`og.jpg`): `og-resclosa/og.html`, igual que la de Vesper. `fons.jpg` és la portada
-  sense el títol. Quan es pugui jugar, s'hi ha de treure «properament».
+  sense el títol.
 
 ## La targeta de la portada
 

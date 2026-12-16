@@ -2,7 +2,7 @@
 import '~/assets/css/joc.css'
 import { joc } from '~/data/jocs'
 const j = joc('resclosa-90')
-useJoc(j, 'L\'Iri i la Vet entren en una presa de la Kessel, una per cada costat. Un joc de trencaclosques, properament.')
+useJoc(j, 'L\'Iri i la Vet entren en una presa de la Kessel, una per cada costat. Un joc de trencaclosques, gratis i al navegador.')
 useHead({ htmlAttrs: { class: 'p-resclosa' } })
 </script>
 
