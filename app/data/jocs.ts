@@ -169,7 +169,7 @@ export const jocs: Joc[] = [
     jugable: true,
     pixel: false,
     genere: "Trencaclosques en una presa",
-    lema: "Entrem, agafem els plànols de la Draga i sortim. Dit així sembla fàcil.",
+    lema: "Dos-cents catorze dies sense incidents. Fins avui.",
     desc: "La Resclosa 90 és una presa de Kessel S.A. amb un poble sencer sota l'aigua. La Kessel jura que l'embassament és buit. L'Iri hi entra per la claveguera i la Vet, pel moll, a endur-se els plànols de la Draga. Cada sala és un trencaclosques amb caixes, aigua, corrent i càmeres, i de vegades el que fa l'una obre pas a l'altra.",
     metadesc: "Resclosa 90, un joc de trencaclosques en 3D en català: l'Iri i la Vet entren en una presa de la Kessel, una per cada costat. Gratis i al navegador.",
     captura: { src: "/img/resclosa90-joc.webp", alt: "Partida a Resclosa 90: l'Iri, penjada d'una canonada sobre un dipòsit d'aigua que fa passar el corrent, i la Vet, al pis de sota, al costat de les caixes de fusibles", w: 1280, h: 720 },

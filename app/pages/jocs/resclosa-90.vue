@@ -14,10 +14,8 @@ useHead({ htmlAttrs: { class: 'p-resclosa' } })
         <div>
         <h2>Una per cada costat</h2>
         <dl class="conversa">
-          <dt>Vet</dt><dd>Soc al moll. No hi ha ningú.</dd>
-          <dt>Iri</dt><dd>A la claveguera tampoc. M'estranya, amb la pudor que fa.</dd>
-          <dt>Vet</dt><dd>Entrem, agafem els plànols de la Draga i sortim.</dd>
-          <dt>Iri</dt><dd>Dit així sembla fàcil.</dd>
+          <dt>Iri</dt><dd>Dos-cents catorze dies sense incidents.</dd>
+          <dt>Vet</dt><dd>Fins avui.</dd>
         </dl>
         </div>
         <figure><a class="zoom" href="/img/resclosa-90/vespre.webp"><img src="/img/resclosa-90/vespre.webp" width="1280" height="720" loading="lazy" alt="La presa al capvespre, tallada pel mig: la Vet és al moll, a dalt, i l'Iri, a baix, al costat del rierol de la claveguera"></a><figcaption>Passa entre Aigua Verne i Vesper.</figcaption></figure>
