@@ -24,6 +24,7 @@ useHead({ htmlAttrs: { class: 'p-orbital' } })
     <div class="wrap">
       <h2>Una estació sencera</h2>
       <p class="text">Les 91 sales són totes al mateix mapa, a escala, i es passa de l'una a l'altra caminant. Si t'equivoques, vas enrere en el temps fins on vulguis. I si t'encalles, hi ha pistes.</p>
+      <figure class="estacio"><a class="zoom" href="/img/orbital-aqua/estacio.webp"><img src="/img/orbital-aqua/estacio.webp" width="1920" height="1080" loading="lazy" alt="L'estació sencera, tallada pel mig, davant del planeta sec: dues ales i una tija de sales enceses i, a dalt, una part rodona que encara és a les fosques"></a><figcaption>L'estació sencera, amb la partida a la sala 41. El que encara no has fet surt apagat.</figcaption></figure>
       <div class="gallery">
         <figure><a class="zoom" href="/img/orbital-aqua/cau-amunt.webp"><img src="/img/orbital-aqua/cau-amunt.webp" width="1280" height="720" loading="lazy" alt="Amb la gravetat girada, la Vet és cap per avall i una plataforma rovellada ha caigut fins al sostre"></a><figcaption>8. Cau amunt. <q>Ja no torna. Però cap on cau, això sí que ho triem.</q></figcaption></figure>
         <figure><a class="zoom" href="/img/orbitalaqua-joc.webp"><img src="/img/orbitalaqua-joc.webp" width="1280" height="720" loading="lazy" alt="La Vet camina pel sostre i empeny una caixa; per la finestra es veu el planeta sec"></a><figcaption>11. Pel sostre. <q>La caixa no passa la paret. Per dalt, potser sí.</q></figcaption></figure>
@@ -54,4 +55,5 @@ useHead({ htmlAttrs: { class: 'p-orbital' } })
 <style>
 /* 3D: les imatges no són de píxels */
 html.p-orbital .hero img, html.p-orbital dialog img { image-rendering: auto; }
+.p-orbital .estacio { margin: 28px 0 0; }
 </style>

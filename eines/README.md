@@ -114,6 +114,7 @@ Les imatges surten de `../resclosa/orbita-aqua` (`npm run dev`), a 1280×720, am
   joc). Entre parèntesis, quina part de la solució: 8 (`cau-amunt`, 70%), 11 (`orbitalaqua-joc`, 40%), 32 (`barres`,
   70%, amb la sala sencera), 39 (`paret`, 45%, i `orbitalaqua-joc2`, 60%), 54 (`diposit`, 60%) i 66 (`poc-pes`, 50%).
   Res de les últimes parts, per no revelar el final.
+- **L'estació sencera** (`estacio`, 1920×1080): el mapa del joc (tecla V), amb la partida a la sala 41.
 - **La portada** (`orbitalaqua-portada`): la del joc, sense el menú.
 - **La targeta per compartir** (`og.jpg`): `og-orbital/og.html`, igual que la de Vesper. `fons.jpg` és la portada
   amb el rètol del formigó esborrat. Diu «properament»: quan es pugui jugar, s'ha de refer.
