@@ -178,6 +178,23 @@ export const jocs: Joc[] = [
     fitxa: [["Tipus", "Trencaclosques en 3D"], ["Sales", "90, en nou capítols"], ["Juga a", "Navegador"]],
     fitxaExtra: [],
   },
+  {
+    slug: "orbital-aqua",
+    titol: "Orbital Aqua",
+    nom: "Orbital Aqua",
+    accent: "#d9a866",
+    jugable: false,
+    pixel: false,
+    genere: "Trencaclosques de gravetat",
+    lema: "Cap on cau, això sí que ho triem.",
+    desc: "A Aqua ja no hi ha mar. Al voltant hi gira una estació de Kessel S.A., vella i buida, segons la Kessel. La Vet hi entra sola i l'Iri l'atrapa més endavant. A dins, la gravetat va amb palanca: el sostre fa de terra, la paret fa de terra i les caixes cauen cap on tu dius.",
+    metadesc: "Orbital Aqua, un joc de trencaclosques en 3D en català: l'Iri i la Vet, en una estació en òrbita on la gravetat es gira amb una palanca. Properament, gratis i al navegador.",
+    captura: { src: "/img/orbitalaqua-joc.webp", alt: "Partida a Orbital Aqua: la Vet camina cap per avall pel sostre d'una sala de formigó i empeny una caixa; per la finestra es veu el planeta sec", w: 1280, h: 720 },
+    portada: { src: "/img/orbitalaqua-portada.webp", alt: "Portada d'Orbital Aqua: una estació tallada pel mig, amb la Vet a l'entrada, i a sota, entre estrelles, el planeta Aqua sense mar", w: 1280, h: 720 },
+    captura2: { src: "/img/orbitalaqua-joc2.webp", alt: "Partida a Orbital Aqua: l'Iri empeny una caixa cap a tres raigs vermells que tallen el pas, amb la Vet al darrere", w: 1280, h: 720 },
+    fitxa: [["Tipus", "Trencaclosques en 3D"], ["Sales", "91, en un sol mapa"], ["Juga a", "Navegador"]],
+    fitxaExtra: [],
+  },
 ]
 
 export function joc(slug: string): Joc {

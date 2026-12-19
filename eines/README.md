@@ -105,6 +105,19 @@ gràfica de debò (Chrome amb `--use-gl=angle --use-angle=gl-egl`).
 - **La targeta per compartir** (`og.jpg`): `og-resclosa/og.html`, igual que la de Vesper. `fons.jpg` és la portada
   sense el títol.
 
+## Orbital Aqua
+
+Les imatges surten de `../resclosa/orbita-aqua` (`npm run dev`), a 1280×720, amb la gràfica de debò i tot el que no és el
+`<canvas>` amagat.
+
+- **Les partides**: es porta la sala a mig fer amb les primeres accions de la solució desada (`eines/solucions.json` del
+  joc). Entre parèntesis, quina part de la solució: 8 (`cau-amunt`, 70%), 11 (`orbitalaqua-joc`, 40%), 32 (`barres`,
+  70%, amb la sala sencera), 39 (`paret`, 45%, i `orbitalaqua-joc2`, 60%), 54 (`diposit`, 60%) i 66 (`poc-pes`, 50%).
+  Res de les últimes parts, per no revelar el final.
+- **La portada** (`orbitalaqua-portada`): la del joc, sense el menú.
+- **La targeta per compartir** (`og.jpg`): `og-orbital/og.html`, igual que la de Vesper. `fons.jpg` és la portada
+  amb el rètol del formigó esborrat. Diu «properament»: quan es pugui jugar, s'ha de refer.
+
 ## La targeta de la portada
 
 `public/img/og.jpg` surt d'`og-portada/og.html`, amb les `og.jpg` dels jocs en mosaic: si se'n refà una, o hi ha un joc
