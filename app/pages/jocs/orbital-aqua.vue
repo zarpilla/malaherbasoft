@@ -46,7 +46,7 @@ useHead({ htmlAttrs: { class: 'p-orbital' } })
         </dl>
         </div>
       </div>
-      <p class="text">Orbital Aqua és una història de <a href="/jocs/vesper/">Vesper</a>, com <a href="/jocs/resclosa-90/">Resclosa 90</a>. No cal haver-hi jugat.</p>
+      <p class="text">Orbital Aqua és una història de <a href="/jocs/vesper/">Vesper</a>, com <a href="/jocs/cota-90/">Cota 90</a>. No cal haver-hi jugat.</p>
     </div>
   </section>
   </JocAventura>

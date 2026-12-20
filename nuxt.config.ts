@@ -32,6 +32,10 @@ const antigues = Object.fromEntries([
   ['/avis-legal.html', '/avis-legal/'],
   ...jocs.map((j) => [`/${j.slug}.html`, `/jocs/${j.slug}/`]),
   ['/jocs', '/#jocs'],
+  // Cota 90 es deia Resclosa 90 fins al 2026-12-20: la carpeta del joc d'abans ara només hi porta
+  ['/resclosa-90', '/cota-90/'],
+  ['/resclosa-90.html', '/jocs/cota-90/'],
+  ['/jocs/resclosa-90', '/jocs/cota-90/'],
 ].map(([de, a]) => [de, { redirect: a }]))
 
 export default defineNuxtConfig({
