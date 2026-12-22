@@ -2,7 +2,7 @@
 import { jocs } from '~/data/jocs'
 useHead({ title: 'Mala Herba Soft' })
 useSeoMeta({
-  description: 'Videojocs en català per jugar al navegador: aventures gràfiques gratuïtes, Vesper, un joc de naus, Verba, un joc de construir ciutats, Cota 90, un joc de trencaclosques, i, properament, Orbital Aqua.',
+  description: 'Videojocs en català per jugar al navegador: aventures gràfiques gratuïtes, Vesper, un joc de naus, Verba, un joc de construir ciutats, i Cota 90 i Orbital Aqua, dos jocs de trencaclosques.',
   // La targeta en compartir l'enllaç (WhatsApp, xarxes); la imatge és el logo i les portades dels jocs
   ogType: 'website',
   ogLocale: 'ca_ES',

@@ -2,7 +2,7 @@
 import '~/assets/css/joc.css'
 import { joc } from '~/data/jocs'
 const j = joc('orbital-aqua')
-useJoc(j, 'L\'Iri i la Vet, en una estació on la gravetat es gira amb una palanca. Un joc de trencaclosques, properament al navegador.')
+useJoc(j, 'L\'Iri i la Vet, en una estació on la gravetat es gira amb una palanca. Un joc de trencaclosques gratuït, al navegador.')
 useHead({ htmlAttrs: { class: 'p-orbital' } })
 </script>
 
