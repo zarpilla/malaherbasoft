@@ -119,6 +119,19 @@ Les imatges surten de `../resclosa/orbita-aqua` (`npm run dev`), a 1280×720, am
 - **La targeta per compartir** (`og.jpg`): `og-orbital/og.html`, igual que la de Vesper. `fons.jpg` és la portada
   amb el rètol del formigó esborrat.
 
+## Lluna Grisa
+
+Les imatges surten de `../lluna-grisa` (`npm run dev`, port 5210), a 1280×720, amb el Chrome del sistema i la NVIDIA, i tot el
+que no és el `<canvas>` amagat. Només de les parts 1 i 2, per no revelar res.
+
+- **Les partides**: `?inici=poble` (`llunagrisa-joc`, després de caminar endavant) i `?inici=cabina` (`cabina`, aclarida
+  amb una gamma de 0,75). La barca (`barca`): `?inici=moll`, i des de la consola, amb `__gris`, la barca a l'aigua a 110 m
+  de la presa (`barca.posa`, `bruna.teletransporta`, `barca.puja`) i `vista(GIR_PRESA, -0.06, 7)`. La nau (`guarda`):
+  `?inici=vol` i 2,5 s endavant (W). La bici (`bici`): `?inici=poble&bici`, `__gris.bici.puja()` i uns segons endavant.
+  La cuina (`cuina`): `?inici=cuina`. L'escola (`aula`): `?inici=aula`, retallada per treure la porta. Totes, a 1920×1080 i reduïdes a 1280.
+- **La portada** (`llunagrisa-portada`, i `vall`/`vall-960` a dalt de la landing, a tot l'ample): `lluna-grisa/public/portada.webp`, a 1280×720, 1920×1080 i 960×540.
+- **La targeta per compartir** (`og.jpg`): `og-lluna-grisa/og.html`, igual que la de Vesper. `fons.jpg` és la portada.
+
 ## La targeta de la portada
 
 `public/img/og.jpg` surt d'`og-portada/og.html`, amb les `og.jpg` dels jocs en mosaic: si se'n refà una, o hi ha un joc

@@ -195,6 +195,23 @@ export const jocs: Joc[] = [
     fitxa: [["Tipus", "Trencaclosques en 3D"], ["Sales", "91, en un sol mapa"], ["Juga a", "Navegador"]],
     fitxaExtra: [],
   },
+  {
+    slug: "lluna-grisa",
+    titol: "Lluna Grisa",
+    nom: "Lluna Grisa",
+    accent: "#b8c4cc",
+    jugable: false,
+    pixel: false,
+    genere: "Exploració en una lluna que no surt als mapes",
+    lema: "Aquí no hi ha aigua. Això diu la Kessel.",
+    desc: "L'Iri cau a la Lluna Gris, on segons la Kessel no hi ha res. Hi troba un poble buit, una presa i un raig de llum que aboca aigua al llac. No l'ha de veure ningú. Des de dalt, la Vet l'escolta per la ràdio, fins que la perd i ha de baixar ella.",
+    metadesc: "Lluna Grisa, un joc d'exploració en 3D en català: l'Iri i la Vet, per torns, en una lluna on la Kessel amaga aigua robada. Properament, gratis i al navegador.",
+    captura: { src: "/img/llunagrisa-joc.webp", alt: "Partida a Lluna Grisa: l'Iri, sola a la plaça d'un poble buit de cases de colors, davant d'un cartell de Kessel S.A. que diu «Trasllat voluntari»; al fons, les muntanyes grises i el raig vermell", w: 1280, h: 720 },
+    portada: { src: "/img/llunagrisa-portada.webp", alt: "Portada de Lluna Grisa: l'Iri, amb el vestit i el casc, entre l'herba d'una vall grisa, al costat de la seva nau estavellada; al fons, un poble, un llac i un raig de llum que hi cau del cel", w: 1280, h: 720 },
+    captura2: { src: "/img/lluna-grisa/barca-1280.webp", alt: "Partida a Lluna Grisa: l'Iri rema en una barca vella enmig del llac, davant de la presa, que porta KESSEL pintat en lletres vermelles", w: 1280, h: 720 },
+    fitxa: [["Tipus", "Exploració i trencaclosques en 3D"], ["Protagonistes", "L'Iri i la Vet, per torns"], ["Juga a", "Navegador, ordinador"]],
+    fitxaExtra: [],
+  },
 ]
 
 export function joc(slug: string): Joc {

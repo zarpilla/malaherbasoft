@@ -20,6 +20,14 @@ section { padding-block: 64px; }
 .hero { padding-block: 8px 64px; }
 .hero h1 { width: min(100%, max(560px, calc((100svh - 330px) * 16 / 9))); margin: 0 auto; }
 .hero h1 img { border: 3px solid var(--accent); }
+/* La portada a tot l'ample (JocAventura amb `ample`), com a Verba i Vesper */
+.hero.ample { padding-block: 28px 0; position: relative; }
+.hero.ample .wrap { display: grid; grid-template-columns: auto 1fr; gap: 12px 56px; align-items: end; position: relative; z-index: 1; }
+.hero.ample h1 { width: auto; margin: 0; font-weight: 700; font-size: clamp(4rem, 10vw, 7.5rem); line-height: .85; letter-spacing: .04em; }
+.hero.ample h1 small { display: block; font-weight: 500; font-size: .27em; line-height: 1.2; letter-spacing: .02em; color: var(--accent); margin-top: .5em; }
+.hero.ample .lema { font-size: clamp(1.3rem, 2.2vw, 1.6rem); margin-bottom: 10px; }
+.hero.ample p.desc { margin-bottom: 18px; }
+.hero.ample > img { margin-top: -24px; aspect-ratio: 16/8; object-fit: cover; object-position: 50% 62%; image-rendering: auto; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
 .hero .intro { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px 56px; margin-top: 32px; align-items: start; }
 .hero .lema { font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.2 var(--display); color: var(--accent); margin: 0; text-wrap: balance; }
 .hero .accio { margin-top: 24px; }
@@ -133,6 +141,10 @@ a.zoom { display: block; cursor: zoom-in; }
   section { padding-block: 48px; }
   .hero { padding-block: 0 48px; }
   .hero h1 { width: auto; margin-inline: -16px; }
+  .hero.ample { padding-block: 12px 0; }
+  .hero.ample .wrap { grid-template-columns: 1fr; }
+  .hero.ample h1 { margin-inline: 0; }
+  .hero.ample > img { aspect-ratio: 4/3; }
   .hero h1 img { border-inline: 0; }
   .hero .intro, .pair, .passos, .costat, .costat.gira, .fitxes, .gallery { grid-template-columns: 1fr; }
   .hero .intro { margin-top: 22px; }

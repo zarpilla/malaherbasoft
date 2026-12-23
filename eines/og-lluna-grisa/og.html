@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<!-- La targeta per compartir de Lluna Grisa (public/img/lluna-grisa/og.jpg, 1200×630). Com es fa: eines/README.md.
+     WhatsApp en retalla els costats: el text ha de quedar entre x=285 i x=915 (el quadrat del mig).
+     El fons (fons.jpg) és la portada del joc (lluna-grisa/public/portada.webp); la lletra surt del repositori vesper/, al costat d'aquest. -->
+<html lang="ca"><head><meta charset="utf-8"><style>
+@font-face{font-family:Plex;font-weight:400;src:url(../../../vesper/vol/src/fonts/ibm-plex-sans-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:600;src:url(../../../vesper/vol/src/fonts/ibm-plex-sans-latin-600-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;position:relative;background:#0b0d10;text-align:center}
+.fons{position:absolute;left:0;top:-20px;width:1200px}
+.ombra{position:absolute;inset:0;background:linear-gradient(rgba(11,13,16,.35),transparent 30%,transparent 50%,rgba(11,13,16,.9) 82%)}
+.text{position:absolute;left:285px;width:630px;bottom:40px;color:#eef0f1}
+h1{font:400 70px/1 Plex;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;text-shadow:0 4px 24px rgba(11,13,16,.8)}
+h2{font:400 24px/1.1 Plex;letter-spacing:.32em;text-transform:uppercase;margin-top:16px;opacity:.85}
+p{font:600 24px/1.2 Plex;margin-top:18px;color:#c9ced3}
+</style></head><body>
+<img class="fons" src="fons.jpg" alt="">
+<div class="ombra"></div>
+<div class="text"><h1>Lluna Grisa</h1><h2>Una història de Vesper</h2><p>Mala Herba Soft</p></div>
+</body></html>
