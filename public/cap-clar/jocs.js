@@ -1,11 +1,11 @@
 // Els jocs. Cadascun: munta(caixa, nivell, k), on k = { diu, acaba, espera, llegeix }.
-import * as L from './logica.js?v=17';
-import * as G from './figures.js?v=17';
-import { CONVERSES } from './dades.js?v=17';
-import { MES_CONVERSES } from './cultura.js?v=17';
-import { MATES, perNivell } from './mates.js?v=17';
-import { LLENGUA, ENGINY } from './llengua.js?v=17';
-import './mes.js?v=17'; // hi afegeix més exercicis, abans de fer la llista de jocs
+import * as L from './logica.js?v=18';
+import * as G from './figures.js?v=18';
+import { CONVERSES } from './dades.js?v=18';
+import { MES_CONVERSES } from './cultura.js?v=18';
+import { MATES, perNivell } from './mates.js?v=18';
+import { LLENGUA, ENGINY } from './llengua.js?v=18';
+import './mes.js?v=18'; // hi afegeix més exercicis, abans de fer la llista de jocs
 export function h(tag, a = {}, ...fills) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(a)) if (k.startsWith('on')) e[k] = v; else if (k == 'html') e.innerHTML = v; else if (k == 'style') e.style.cssText = v; else if (v !== null && v !== false && v !== undefined) e.setAttribute(k, v === true ? '' : v);
@@ -46,13 +46,13 @@ function ordena(caixa, k, { cap, fitxes, extres = [], sep, llegeix, fi }) {
     pool.replaceChildren(...totes.map(f => h('button', { disabled: fet.includes(f), onclick: () => posa(f) }, f.t)));
   };
   const posa = f => {
-    if (fet.length == fitxes.length) return; fet.push(f); nota.className = 'nota'; nota.textContent = ''; pinta();
+    if (fet.length == fitxes.length) { nota.className = 'nota mal'; nota.textContent = '✗ Ja és ple. Esborra alguna cosa per continuar, o demana una pista.'; return } fet.push(f); nota.className = 'nota'; nota.textContent = ''; pinta();
     if (fet.length < fitxes.length) return;
     if (fet.map(f => f.t).join(' ') == fitxes.join(' ')) { pool.replaceChildren(); eines.remove(); nota.className = 'nota be'; nota.textContent = '✓ ' + fitxes.join(sep) + '. Molt bé!'; k.parla(nota.textContent); caixa.append(h('button', { class: 'gran', onclick: () => fi(pistes) }, 'Continua')) }
     else { nota.className = 'nota mal'; nota.textContent = '✗ Encara no. Esborra i torna-ho a provar, o demana una pista.'; k.parla(nota.textContent) }
   };
   const eines = h('div', { class: 'fila', 'data-grup': true },
-    h('button', { onclick: () => { fet.pop(); pinta() } }, 'Esborra l\'última'),
+    h('button', { onclick: () => { fet.pop(); pinta() }, 'data-rapid': '1' }, 'Esborra l\'última'),
     h('button', { onclick: () => { fet = []; pinta() } }, 'Esborra-ho tot'),
     h('button', { onclick: () => { pistes++; let i = 0; while (i < fet.length && fet[i].t == fitxes[i]) i++; if (i == fitxes.length) return; fet = fet.slice(0, i); posa(totes.find(f => f.t == fitxes[i] && !fet.includes(f))) } }, 'Una pista'));
   caixa.replaceChildren(...cap, linia, pool, nota, eines); pinta(); k.llegeix(llegeix);
@@ -138,9 +138,9 @@ function monedes(caixa, n, k) {
       if (d) { errors++; nota.className = 'nota mal'; nota.textContent = d > 0 ? '✗ És massa. Treu-ne alguna.' : '✗ Encara falten diners.'; return k.parla(nota.textContent) }
       nota.className = 'nota be'; nota.textContent = `✓ Exacte: ${L.euros(c.deu)}!`; k.parla(nota.textContent); eines.remove(); caixa.append(h('button', { class: 'gran', onclick: () => seg(errors) }, 'Continua'));
     } }, 'Ja està');
-    const eines = h('div', { class: 'fila', 'data-grup': true }, ja, h('button', { onclick: () => { posat.pop(); pinta() } }, 'Treu l\'última'), h('button', { onclick: () => { posat = []; pinta() } }, 'Treu-ho tot'));
+    const eines = h('div', { class: 'fila', 'data-grup': true }, ja, h('button', { onclick: () => { posat.pop(); pinta() }, 'data-rapid': '1' }, 'Treu l\'última'), h('button', { onclick: () => { posat = []; pinta() } }, 'Treu-ho tot'));
     caixa.replaceChildren(h('p', {}, `Compra ${i} de 3`), c.text ? h('p', { class: 'enunciat' }, c.text) : c.parts ? h('p', { class: 'enunciat' }, c.parts.length > 1 ? `Compres coses de ${c.parts.map(L.euros).join(', ')}.` : `Compres una cosa de ${L.euros(c.preu)}.`) : '', enunciat(q),
-      h('div', { class: 'fila', style: 'margin-bottom:1rem', 'data-grup': true }, c.v.map(v => h('button', { class: 'moneda ' + (v >= 500 ? 'bitllet' : v >= 100 ? 'bi' : v < 10 ? 'coure' : ''), 'aria-label': 'Afegeix ' + nom(v), onclick: () => { if (posat.length < 40) posat.push(v); pinta() } }, v < 100 ? v + ' cts' : v / 100 + ' €'))), taula, nota, eines);
+      h('div', { class: 'fila', style: 'margin-bottom:1rem', 'data-grup': true }, c.v.map(v => h('button', { class: 'moneda ' + (v >= 500 ? 'bitllet' : v >= 100 ? 'bi' : v < 10 ? 'coure' : ''), 'data-rapid': '1', 'aria-label': 'Afegeix ' + nom(v), onclick: () => { if (posat.length < 40) posat.push(v); pinta() } }, v < 100 ? v + ' cts' : v / 100 + ' €'))), taula, nota, eines);
     pinta(); k.llegeix((c.text ? c.text + ' ' : c.parts ? `Compres coses que valen ${c.parts.map(L.euros).join(', i ')}. ` : '') + q);
   }, e => k.acaba(e ? 'Al final t\'ha quadrat tot.' : 'Tot exacte a la primera!', undefined, L.nota(e, 0, 3)));
 }
@@ -242,7 +242,7 @@ function codi(caixa, n, k) {
   };
   const pista = () => { const l = [...Array(c.k).keys()].filter(i => !fixes.has(i)); if (!l.length) return; fixes.add(tria(l)); buida(); nota.textContent = 'T\'he posat un dibuix al seu lloc.' };
   nota.textContent = `El codi té ${c.k} dibuixos${c.rep ? ', i es poden repetir' : ', tots diferents'}. Prova'n un.`;
-  caixa.replaceChildren(hist, nota, linia, h('div', { class: 'll', 'data-grup': true }, S.slice(0, c.s).map((x, i) => h('button', { 'aria-label': 'Dibuix ' + x, onclick: () => posa(i) }, x))),
+  caixa.replaceChildren(hist, nota, linia, h('div', { class: 'll', 'data-grup': true }, S.slice(0, c.s).map((x, i) => h('button', { 'data-rapid': '1', 'aria-label': 'Dibuix ' + x, onclick: () => posa(i) }, x))),
     h('div', { class: 'fila', 'data-grup': true }, h('button', { class: 'gran', onclick: prova }, 'Prova-ho'), h('button', { onclick: () => { const i = p.findLastIndex((x, i) => x !== null && !fixes.has(i)); if (i >= 0) p[i] = null; pinta() } }, 'Esborra l\'últim'), h('button', { onclick: pista }, 'Una pista')),
     h('p', { style: 'margin-top:1rem' }, '✓ vol dir al seu lloc. ↔ vol dir que hi és, però en un altre lloc.')); pinta(); k.llegeix(nota.textContent);
 }
@@ -282,18 +282,20 @@ function llums(caixa, n, k) {
 }
 
 function quadres(caixa, n, k) {
-  const { N, sol, F, C } = L.quadres(n), t = Array(N * N).fill(0); let fi = false, pistes = 0;
-  const nota = h('p', { class: 'nota info' }, 'Els números diuen quants quadres seguits es pinten a cada fila i a cada columna.');
+  const { N, sol, F, C } = L.quadres(n), t = Array(N * N).fill(0); let fi = false, pistes = 0, posa = 1; const cal = sol.filter(Boolean).length;
+  const nota = h('p', { class: 'nota info' }, `Pintats: 0 de ${cal}.`);
   const cF = F.map(p => h('span', {}, p.join(' '))), cC = C.map(p => h('span', {}, p.map(x => h('b', {}, String(x)))));
   const pinta = () => { bs.forEach((b, i) => { b.className = t[i] == 1 ? 'ple' : ''; b.textContent = t[i] == 2 ? '×' : ''; b.setAttribute('aria-label', `Fila ${Math.floor(i / N) + 1}, columna ${i % N + 1}: ${['buit', 'pintat', 'marcat que no'][t[i]]}`) });
     const p = t.map(x => +(x == 1)); F.forEach((q, y) => cF[y].classList.toggle('fet', L.pistes(p.slice(y * N, y * N + N)).join() == q.join())); C.forEach((q, x) => cC[x].classList.toggle('fet', L.pistes(p.filter((_, i) => i % N == x)).join() == q.join()));
-    if (!fi && sol.every((v, i) => v == p[i])) { fi = true; bs.forEach(b => b.disabled = true); k.acaba('Has pintat tots els quadres que tocava.', undefined, L.nota(pistes / N, .1, .8)) } };
-  const bs = sol.map((_, i) => h('button', { onclick: () => { t[i] = (t[i] + 1) % 3; pinta() } }));
+    if (!fi && sol.every((v, i) => v == p[i])) { fi = true; bs.forEach(b => b.disabled = true); nota.className = 'nota be'; nota.textContent = '✓ Ja està!'; k.acaba('Has pintat tots els quadres que tocava.', undefined, L.nota(pistes / N, .1, .8)) } };
+  const compta = () => { if (fi) return; const q = t.filter(x => x == 1).length, ple = q >= cal; nota.className = 'nota ' + (ple ? 'mal' : 'info'); nota.textContent = ple ? `Ja n'hi ha ${q} de pintats i se'n pinten ${cal}, però n'hi ha algun que no va bé. Prem «Comprova» o toca'l per esborrar-lo.` : `Pintats: ${q} de ${cal}.` };
+  const bs = sol.map((_, i) => h('button', { onclick: () => { t[i] = t[i] == posa ? 0 : posa; pinta(); compta() } }));
+  const eines = ['■ Pintar', '× Aquí no'].map((x, i) => h('button', { 'aria-pressed': String(!i), onclick: () => { posa = i + 1; eines.forEach((b, j) => prem(b, i == j)) } }, x));
   const files = [h('div', {}, h('span'), cC)]; for (let y = 0; y < N; y++) files.push(h('div', { 'data-grup': true }, cF[y], bs.slice(y * N, y * N + N)));
-  caixa.replaceChildren(nota, h('div', { class: 'files quadres', style: `--c:${N};--p:${N < 5 ? 1.2 : N < 8 ? 1.9 : 2.7};--pf:${N < 5 ? 1.2 : N < 8 ? 1.9 : 2.7}fr;--max:${Math.min(660, (N + 2) * 85)}px` }, files), h('div', { class: 'fila', 'data-grup': true },
-    h('button', { onclick: () => { const l = sol.map((v, i) => (t[i] == 1) == !!v ? -1 : i).filter(i => i >= 0); if (l.length) { pistes++; const i = tria(l); t[i] = sol[i] ? 1 : 2; pinta() } } }, 'Una pista'),
+  caixa.replaceChildren(nota, h('div', { class: 'files quadres', style: `--c:${N};--p:${N < 5 ? 1.2 : N < 8 ? 1.9 : 2.7};--pf:${N < 5 ? 1.2 : N < 8 ? 1.9 : 2.7}fr;--max:${Math.min(660, (N + 2) * 85)}px` }, files), h('div', { class: 'fila', 'data-grup': true, style: 'margin-bottom:.8rem' }, eines), h('div', { class: 'fila', 'data-grup': true },
+    h('button', { onclick: () => { const l = sol.map((v, i) => (t[i] == 1) == !!v ? -1 : i).filter(i => i >= 0); if (l.length) { pistes++; const i = tria(l); t[i] = sol[i] ? 1 : 2; pinta(); compta() } } }, 'Una pista'),
     h('button', { onclick: () => { const m = t.filter((x, i) => x == 1 && !sol[i] || x == 2 && sol[i]).length; nota.className = 'nota ' + (m ? 'mal' : 'be'); nota.textContent = m ? `✗ ${m == 1 ? 'Hi ha un quadre que no va bé' : `Hi ha ${m} quadres que no van bé`}.` : '✓ De moment, tot bé.' } }, 'Comprova')),
-    h('p', { style: 'margin-top:1rem' }, 'Un toc pinta. Dos tocs hi posen una × (aquí no). Tres tocs ho esborren.')); pinta(); k.llegeix(nota.textContent);
+    h('p', { style: 'margin-top:1rem' }, 'Toca un quadre per pintar-lo, i torna\'l a tocar per esborrar-lo. Amb «× Aquí no» marques els que saps segur que no es pinten.')); pinta(); k.llegeix('Els números diuen quants quadres seguits es pinten a cada fila i a cada columna.');
 }
 
 function margarida(caixa, n, k) {
@@ -341,7 +343,7 @@ const EIX = { v: 'La ratlla gruixuda és un mirall. Pinta l\'altra banda.', h: '
 function simetria(caixa, n, k) {
   const { N, tipus, fix, dona, sol } = G.simetria(n), t = sol.map((_, i) => +dona.has(i)), falten = sol.filter((v, i) => v && !fix[i]).length; let pistes = 0, errors = 0; const nota = h('p', { class: 'nota info' }, EIX[tipus]);
   const M = N / 2, v = 'v creu volta'.includes(tipus), hz = 'h creu'.includes(tipus);
-  const bs = sol.map((_, i) => { const x = i % N, y = Math.floor(i / N); return h('button', { disabled: fix[i], class: [fix[i] && 'fix', v && x == M - 1 && 'vd', hz && y == M - 1 && 'vb', tipus == 'diag' && x == y && 'eix'].filter(Boolean).join(' '), onclick: () => { t[i] = 1 - t[i]; if (t[i] && !sol[i]) errors++; pinta() } }) });
+  const bs = sol.map((_, i) => { const x = i % N, y = Math.floor(i / N); return h('button', { disabled: fix[i], class: [fix[i] && 'fix', v && x == M - 1 && 'vd', hz && y == M - 1 && 'vb', tipus == 'diag' && x == y && 'eix'].filter(Boolean).join(' '), onclick: () => { t[i] = 1 - t[i]; if (t[i] && !sol[i]) errors++; pinta(); if (t.filter(Boolean).length >= sol.filter(Boolean).length && mal().length) { nota.className = 'nota mal'; nota.textContent = 'Ja hi ha prou quadrets pintats, però algun no és al seu lloc. Prem «Comprova» o toca\'l per esborrar-lo.' } else { nota.className = 'nota info'; nota.textContent = EIX[tipus] } } }) });
   const pinta = () => { bs.forEach((b, i) => { b.classList.toggle('ple', !!t[i]); b.setAttribute('aria-label', `Fila ${Math.floor(i / N) + 1}, columna ${i % N + 1}: ${t[i] ? 'pintat' : 'buit'}`) }); if (sol.every((v, i) => v == t[i])) { bs.forEach(b => b.disabled = true); k.acaba('Simetria perfecta.', undefined, L.nota((pistes + errors) / falten, .1, .5)) } };
   const files = []; for (let y = 0; y < N; y++) files.push(h('div', { 'data-grup': true }, bs.slice(y * N, y * N + N)));
   const mal = () => sol.map((v, i) => v == t[i] ? -1 : i).filter(i => i >= 0);
@@ -352,7 +354,7 @@ function simetria(caixa, n, k) {
 function quiesqui(caixa, n, k) {
   const x = G.quiesqui(n), t = x.files.map(f => f.map(() => -1)), fixes = new Set(); let ajuda = 0, fi = false; const nota = h('p', { class: 'nota info' }, 'Toca les caselles de la taula fins que digui el que toca.');
   const pistes = h('ol', { class: 'pistes' }, x.pistes.map(p => { const b = h('button', { 'aria-pressed': 'false', onclick: () => { const s = b.getAttribute('aria-pressed') != 'true'; prem(b, s) } }, p); return h('li', { 'data-grup': true }, b) }));
-  const bs = t.map((f, y) => f.map((_, c) => h('button', { onclick: () => { t[y][c] = t[y][c] + 1 >= x.m ? -1 : t[y][c] + 1; pinta() } })));
+  const bs = t.map((f, y) => f.map((_, c) => h('button', { onclick: () => { t[y][c] = t[y][c] + 1 >= x.m ? -1 : t[y][c] + 1; pinta(); if (!fi && t.flat().every(v => v >= 0)) { nota.className = 'nota info'; nota.textContent = 'Ja és tot ple, però encara hi ha alguna casella que no va bé. Prem «Comprova».' } } })));
   const pinta = () => { bs.forEach((f, y) => f.forEach((b, c) => { const v = t[y][c]; b.textContent = v < 0 ? '?' : G.CATS[c].v[v]; b.disabled = fi || fixes.has(`${y},${c}`); b.classList.toggle('be', fixes.has(`${y},${c}`)); b.classList.toggle('repe', v >= 0 && t.filter(f => f[c] == v).length > 1); b.setAttribute('aria-label', `Seient ${y + 1}, ${G.CATS[c].nom}: ${v < 0 ? 'per omplir' : G.CATS[c].v[v]}`) }));
     if (!fi && t.every((f, y) => f.every((v, c) => v == x.files[y][c]))) { fi = true; pinta(); k.acaba('Has descobert qui és qui.', undefined, L.nota(ajuda, 0, x.k * x.m / 3)) } };
   const comprova = () => { const p = t.flat().filter(v => v >= 0).length, m = t.reduce((s, f, y) => s + f.filter((v, c) => v >= 0 && v != x.files[y][c]).length, 0); if (m) ajuda += .5; nota.className = 'nota ' + (m ? 'mal' : 'be'); nota.textContent = m ? `✗ ${m == 1 ? 'Hi ha una casella que no va bé' : `Hi ha ${m} caselles que no van bé`}.` : p ? '✓ De moment, tot bé.' : 'Encara no has omplert res.' };

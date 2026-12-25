@@ -1,9 +1,9 @@
 // Portada, opcions, mida de lletra, lectura en veu alta i maneres de fer servir la web amb dificultats de mobilitat.
-import { h, JOCS, GRUPS } from './jocs.js?v=17';
-import { adapta, DIF, MAX, deQuinze } from './logica.js?v=17';
-import * as P from './premis.js?v=17';
-import { crea, CARES, GRUPS_CARES } from './gent.js?v=17';
-import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=17';
+import { h, JOCS, GRUPS } from './jocs.js?v=18';
+import { adapta, DIF, MAX, deQuinze } from './logica.js?v=18';
+import * as P from './premis.js?v=18';
+import { crea, CARES, GRUPS_CARES } from './gent.js?v=18';
+import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=18';
 // Jugar amb algú: apagat fins que el servidor (cap-clar-servidor/) sigui en marxa i nginx hi arribi
 const SALA = false;
 const MIDES = [18, 22, 27, 33, 40], $ = i => document.getElementById(i), arrel = document.documentElement;
@@ -202,9 +202,17 @@ function ruta() {
   document.title = j || g ? `${j?.nom || g} · Cap clar` : 'Cap clar'; $('main').querySelector('h1').focus({ preventScroll: true }); scrollTo(0, id == 'tots' && llistaY || 0); if (!j && id != 'opcions') llistaY = null; escombra.reinicia();
 }
 
-// --- Tocs repetits: s'ignora el clic que arriba massa aviat
-let ultim = -1e9;
-addEventListener('click', e => { if (!e.isTrusted || D.escombra) return; if (e.timeStamp - ultim < D.repetits) { e.preventDefault(); e.stopImmediatePropagation(); return } ultim = e.timeStamp }, true);
+// --- Tocs repetits: s'ignora el clic que arriba massa aviat. Normalment només si és al mateix botó o al mateix lloc (la pantalla pot haver
+// canviat a sota del dit): tocar de pressa botons diferents ha de comptar. Qui ha triat esperar més, espera a tot arreu.
+let ultim = { t: -1e9 };
+addEventListener('click', e => { if (!e.isTrusted || D.escombra) return; const b = e.target.closest?.('button'), t = e.timeStamp - ultim.t, teclat = !e.detail, lloc = teclat || Math.hypot(e.clientX - ultim.x, e.clientY - ultim.y) < 12;
+  if (D.repetits > 300 ? t < D.repetits : (b && b == ultim.b || lloc) && t < (b?.dataset.rapid ? 120 : D.repetits)) { e.preventDefault(); e.stopImmediatePropagation(); return } ultim = { t: e.timeStamp, x: e.clientX, y: e.clientY, b } }, true);
+
+// --- Que el tauler no es mogui sota el dit: els avisos no s'encongeixen, i si algun creix es desplaça la pàgina el mateix
+let quiet = null;
+addEventListener('click', e => { const b = e.target.closest?.('.joc button'); quiet = null; if (!b) return; for (const x of b.closest('.joc').querySelectorAll('.nota')) if (x.offsetHeight) x.style.minHeight = x.getBoundingClientRect().height + 'px';
+  quiet = { b, dalt: b.getBoundingClientRect().top, y: scrollY } }, true);
+addEventListener('click', () => { if (!quiet?.b.isConnected || scrollY != quiet.y) return; const d = quiet.b.getBoundingClientRect().top - quiet.dalt; if (Math.abs(d) > .5) scrollBy(0, d) });
 
 // --- Prémer sense clicar (ratolí aturat sobre un botó)
 let tParat, bParat; const deixa = () => { clearTimeout(tParat); bParat?.classList.remove('parat'); bParat = null };

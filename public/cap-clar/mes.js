@@ -1,8 +1,8 @@
 // Més exercicis, sobretot dels nivells que anaven més curts: el primer i els últims. S'afegeixen als temes de mates.js i llengua.js.
-import { ent, tria, barreja } from './logica.js?v=17';
-import { S, N, T, rep, quants, MATES } from './mates.js?v=17';
-import { LLENGUA, ENGINY } from './llengua.js?v=17';
-import { DIBUIXOS, NOM } from './dades.js?v=17';
+import { ent, tria, barreja } from './logica.js?v=18';
+import { S, N, T, rep, quants, MATES } from './mates.js?v=18';
+import { LLENGUA, ENGINY } from './llengua.js?v=18';
+import { DIBUIXOS, NOM } from './dades.js?v=18';
 const parells = s => s.trim().split(/\s*;\s*/).filter(Boolean).map(x => x.split('|').map(y => y.trim()));
 const svg = (v, d, nom) => `<svg viewBox="${v}" role="img" aria-label="${nom}">${d}</svg>`;
 const COSES = [['🍎', 'pomes'], ['🍋', 'llimones'], ['🌹', 'roses'], ['🍪', 'galetes'], ['🥚', 'ous'], ['⚽', 'pilotes'], ['🍒', 'cireres'], ['🐟', 'peixos']];
