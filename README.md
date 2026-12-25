@@ -38,6 +38,9 @@ npm run build     # la genera a .output/public
 npm run preview
 ```
 
+`public/tot-quadra/` és un joc sencer en un sol fitxer («Tot quadra», puzle de sumes, prototip): és a `/tot-quadra/`, amb `noindex` i
+sense enllaçar-lo enlloc. Els nivells surten d'unes llavors (`SEEDS`) triades perquè tinguin una sola solució.
+
 Les adreces antigues (`/verba.html`…) redirigeixen a les noves: es generen a `nuxt.config.ts`.
 
 ## Desplegament
