@@ -1,9 +1,9 @@
 // Els jocs. Cadascun: munta(caixa, nivell, k), on k = { diu, acaba, espera, llegeix }.
-import * as L from './logica.js?v=10';
-import * as G from './figures.js?v=10';
-import { CONVERSES } from './dades.js?v=10';
-import { MATES, perNivell } from './mates.js?v=10';
-import { LLENGUA, ENGINY } from './llengua.js?v=10';
+import * as L from './logica.js?v=11';
+import * as G from './figures.js?v=11';
+import { CONVERSES } from './dades.js?v=11';
+import { MATES, perNivell } from './mates.js?v=11';
+import { LLENGUA, ENGINY } from './llengua.js?v=11';
 export function h(tag, a = {}, ...fills) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(a)) if (k.startsWith('on')) e[k] = v; else if (k == 'html') e.innerHTML = v; else if (k == 'style') e.style.cssText = v; else if (v !== null && v !== false && v !== undefined) e.setAttribute(k, v === true ? '' : v);
