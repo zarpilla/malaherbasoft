@@ -1,5 +1,5 @@
 // Lògica pura (sense pantalla): es pot provar amb Node (eines/cap-clar/prova.mjs).
-import { DIBUIXOS, PARAULES, NOM, PROPERES, DITES, CULTURA, CAPITALS } from './dades.js?v=11';
+import { DIBUIXOS, PARAULES, NOM, PROPERES, DITES, CULTURA, CAPITALS } from './dades.js?v=12';
 export const MAX = 15;
 export const ent = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 export const tria = l => l[ent(0, l.length - 1)];

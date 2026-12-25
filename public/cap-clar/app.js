@@ -1,9 +1,9 @@
 // Portada, opcions, mida de lletra, lectura en veu alta i maneres de fer servir la web amb dificultats de mobilitat.
-import { h, JOCS, GRUPS } from './jocs.js?v=11';
-import { adapta } from './logica.js?v=11';
-import * as P from './premis.js?v=11';
-import { crea, CARES } from './gent.js?v=11';
-import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=11';
+import { h, JOCS, GRUPS } from './jocs.js?v=12';
+import { adapta } from './logica.js?v=12';
+import * as P from './premis.js?v=12';
+import { crea, CARES, GRUPS_CARES } from './gent.js?v=12';
+import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=12';
 // Jugar amb algú: apagat fins que el servidor (cap-clar-servidor/) sigui en marxa i nginx hi arribi
 const SALA = false;
 const MIDES = [18, 22, 27, 33, 40], $ = i => document.getElementById(i), arrel = document.documentElement;
@@ -68,12 +68,14 @@ function premi(q) {
 }
 
 // --- Qui juga
+// El dibuix de cadascú: un emoji o una samarreta («#fons-#ratlles»)
+const dibuix = ic => { if (ic[0] != '#') return ic; const [a, b] = ic.split('-'), F = 'M13 5L3 11l4 9 4-2v18h18V18l4 2 4-9L27 5c-1 4-4 5-7 5s-6-1-7-5z'; return h('span', { class: 'samarreta', html: `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="${F}" fill="${a}"/>${a == b ? '' : `<path d="M12.5 8h3v28h-3zM18.5 9h3v27h-3zM24.5 8h3v28h-3z" fill="${b}"/>`}<path d="${F}" fill="none" stroke="#10262e" stroke-width="2" stroke-linejoin="round"/></svg>` }) };
 let edita = null; // id de qui es canvia, o null si és algú de nou
 const entra = () => { D = carrega(); gent.toca(); aplica(); location.hash == '' ? ruta() : location.hash = '' };
 function qui() {
   frase = `Qui juga? ${gent.llista.map(x => x.nom).join(', ')}.`; edita = null;
   $('main').replaceChildren(h('h1', { tabindex: -1 }, 'Qui juga?'), h('p', { class: 'com' }, 'Toca el teu nom. Cadascú té els seus punts, el seu nivell i la seva mida de lletra.'),
-    h('div', { class: 'targetes', 'data-grup': true }, gent.llista.map(x => { const p = gent.dades(x.id).punts || 0, r = P.rang(p); return h('button', { class: 'targeta', 'aria-pressed': String(x == gent.ara), onclick: () => { gent.tria(x.id); entra() } }, h('span', { class: 'ic', 'aria-hidden': 'true' }, x.ic), h('b', {}, x.nom), h('span', {}, `${r.ic} ${r.nom} · ${punts(p)}`)) })),
+    h('div', { class: 'targetes', 'data-grup': true }, gent.llista.map(x => { const p = gent.dades(x.id).punts || 0, r = P.rang(p); return h('button', { class: 'targeta', 'aria-pressed': String(x == gent.ara), onclick: () => { gent.tria(x.id); entra() } }, h('span', { class: 'ic', 'aria-hidden': 'true' }, dibuix(x.ic)), h('b', {}, x.nom), h('span', {}, `${r.ic} ${r.nom} · ${punts(p)}`)) })),
     h('div', { class: 'fila', 'data-grup': true, style: 'margin-top:1.2rem' }, h('button', { class: 'gran', onclick: () => location.hash = '#nom' }, '+ Afegeix un nom'), gent.llista.length && h('button', { onclick: () => location.hash = '#noms' }, 'Canvia o esborra noms')));
 }
 function nom() {
@@ -81,15 +83,16 @@ function nom() {
   frase = `${e ? 'Canvia el nom' : 'Com et dius?'}. Escriu el nom i tria un dibuix.`;
   const camp = h('input', { type: 'text', maxlength: 20, autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', 'aria-label': 'El teu nom', value: e?.nom, onkeydown: x => { if (x.key == 'Enter') fet() } }), nota = h('p', { class: 'nota', role: 'status' });
   const fet = () => { const t = camp.value.trim().replace(/\s+/g, ' ') || cara[1]; if (gent.repetit(t, e?.id)) { nota.className = 'nota mal'; nota.textContent = `Ja hi ha algú que es diu «${t}». Afegeix-hi una lletra o el cognom.`; parla(nota.textContent); return } if (e) { gent.canvia(e.id, t, cara[0]); edita = null; location.hash = '#noms' } else { desa(); gent.afegeix(t, cara[0], D); entra() } };
-  const bs = (lliures.length ? lliures : CARES).map(c => h('button', { 'aria-label': c[1], 'aria-pressed': String(c == cara), onclick: x => { cara = c; bs.forEach(b => b.setAttribute('aria-pressed', String(b == x.currentTarget))) } }, h('span', { class: 'em' }, c[0])));
-  $('main').replaceChildren(h('h1', { tabindex: -1 }, e ? 'Canvia el nom' : 'Com et dius?'), h('section', { class: 'joc' }, camp, nota, h('p', { class: 'com' }, 'Tria un dibuix, per trobar-te de seguida:'), h('div', { class: 'opcions', style: '--ample:4.6rem', 'data-grup': true }, bs), h('button', { class: 'gran', onclick: fet }, e ? 'Desa-ho' : 'Ja està, a jugar!')),
+  const triat = h('span', { class: 'ic' }, dibuix(cara[0])), bs = [], llista = lliures.length ? lliures : CARES;
+  const boto = c => { const b = h('button', { 'aria-label': c[1], 'aria-pressed': String(c == cara), onclick: () => { cara = c; triat.replaceChildren(dibuix(c[0])); bs.forEach(x => x.setAttribute('aria-pressed', String(x == b))) } }, h('span', { class: 'em' }, dibuix(c[0]))); bs.push(b); return b }, fi = () => h('button', { class: 'gran', onclick: fet }, e ? 'Desa-ho' : 'Ja està, a jugar!');
+  $('main').replaceChildren(h('h1', { tabindex: -1 }, e ? 'Canvia el nom' : 'Com et dius?'), h('section', { class: 'joc' }, camp, nota, h('div', { class: 'triat' }, triat, fi()), h('p', { class: 'com' }, 'Tria el dibuix que més t\'agradi:'), ...GRUPS_CARES.map(([t, l]) => [t, l.filter(c => llista.includes(c))]).filter(x => x[1].length).flatMap(([t, l]) => [h('h3', {}, t), h('div', { class: 'opcions cares', 'data-grup': true }, l.map(boto))]), fi()),
     h('p', {}, 'El nom es queda en aquest aparell: no s\'envia enlloc.'));
 }
 function noms() {
   frase = 'Canvia o esborra noms.';
-  $('main').replaceChildren(h('h1', { tabindex: -1 }, 'Canvia o esborra noms'), ...gent.llista.map(x => { const fila = h('div', { class: 'fila', 'data-grup': true }), normal = () => fila.replaceChildren(h('button', { onclick: () => { edita = x.id; location.hash = '#nom' } }, 'Canvia el nom'), h('button', { onclick: segur }, 'Esborra')),
+  $('main').replaceChildren(h('h1', { tabindex: -1 }, 'Canvia o esborra noms'), ...gent.llista.map(x => { const fila = h('div', { class: 'fila', 'data-grup': true }), normal = () => fila.replaceChildren(h('button', { onclick: () => { edita = x.id; location.hash = '#nom' } }, 'Canvia el nom o el dibuix'), h('button', { onclick: segur }, 'Esborra')),
     segur = () => { fila.replaceChildren(h('p', { class: 'nota mal', style: 'width:100%' }, `Segur? Es perdran els punts i les medalles de ${x.nom}, i no es poden recuperar.`), h('button', { class: 'gran', onclick: normal }, 'No, deixa-ho'), h('button', { onclick: () => { gent.esborra(x.id); D = carrega(); aplica(); gent.llista.length ? noms() : location.hash = '' } }, `Sí, esborra ${x.nom}`)); fila.firstElementChild.nextElementSibling.focus() }; normal();
-    return h('section', { class: 'opc' }, h('h2', {}, `${x.ic} ${x.nom}`), fila) }), h('button', { class: 'gran', onclick: () => location.hash = gent.llista.length ? '#qui' : '' }, 'Ja està'));
+    return h('section', { class: 'opc' }, h('h2', {}, dibuix(x.ic), ' ' + x.nom), fila) }), h('button', { class: 'gran', onclick: () => location.hash = gent.llista.length ? '#qui' : '' }, 'Ja està'));
 }
 
 function portada() {
@@ -98,7 +101,7 @@ function portada() {
   const f = D.fets[avui()] || 0;
   const jo = gent.ara; frase = `${hora < 13 && hora > 5 ? 'Bon dia' : hora < 20 && hora > 5 ? 'Bona tarda' : 'Bona nit'}${jo ? ', ' + jo.nom : ''}! Avui és ${data}.`;
   $('main').replaceChildren(h('h1', { tabindex: -1 }, 'Cap clar'), h('p', { class: 'com' }, frase, f ? ` Avui ja has acabat ${f} ${f == 1 ? 'joc' : 'jocs'}.` : ' Tria un joc i fes-lo sense pressa.'),
-    h('button', { class: 'targeta ampla', onclick: () => location.hash = jo ? '#qui' : '#nom' }, h('span', { class: 'ic', 'aria-hidden': 'true' }, jo ? jo.ic : '👤'), h('b', {}, jo ? `Jugues com a ${jo.nom}` : 'Posa el teu nom'), h('span', {}, jo ? 'No ets tu? Toca aquí per canviar.' : 'Així cadascú té els seus punts i medalles.')),
+    h('button', { class: 'targeta ampla', onclick: () => location.hash = jo ? '#qui' : '#nom' }, h('span', { class: 'ic', 'aria-hidden': 'true' }, jo ? dibuix(jo.ic) : '👤'), h('b', {}, jo ? `Jugues com a ${jo.nom}` : 'Posa el teu nom'), h('span', {}, jo ? 'No ets tu? Toca aquí per canviar.' : 'Així cadascú té els seus punts i medalles.')),
     D.premis ? resum() : '', h('div', { id: 'amb' }), h('h2', {}, 'Per avui'), h('div', { class: 'targetes', 'data-grup': true }, proposta.map(j => targeta(j, D.premis && fetsAvui.includes(j.id)))),
     h('h2', {}, 'Tots els jocs'), h('div', { class: 'targetes', 'data-grup': true }, grups.map(g => { const q = JOCS.filter(j => j.grup == g); return h('button', { class: 'targeta', onclick: () => location.hash = q.length > 1 ? pagina(g) : '#' + q[0].id }, h('span', { class: 'ic', 'aria-hidden': 'true' }, GRUPS[g][0]), h('b', {}, g), h('span', {}, q.length > 1 ? `${q.length} jocs. ${GRUPS[g][1]}` : GRUPS[g][1])) })),
     h('button', { class: 'targeta ampla', onclick: () => location.hash = '#tots' }, h('span', { class: 'ic', 'aria-hidden': 'true' }, '📋'), h('b', {}, 'La llista sencera'), h('span', {}, 'Tots els jocs i exercicis, un darrere l\'altre')),
