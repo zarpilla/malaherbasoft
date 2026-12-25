@@ -41,8 +41,9 @@ npm run preview
 `public/tot-quadra/` és un joc sencer en un sol fitxer («Tot quadra», puzle de sumes, prototip): és a `/tot-quadra/`, amb `noindex` i
 sense enllaçar-lo enlloc. Els nivells surten d'unes llavors (`SEEDS`) triades perquè tinguin una sola solució.
 
-`public/qui-tha-vist/` és «Qui t'ha vist», un joc de lògica (qui menteix, sobre un plànol) i la seva proposta, en un sol fitxer: és a `/qui-tha-vist/`, amb
-`noindex` i sense enllaçar-lo enlloc. No s'edita a mà: surt dels esbossos (`_esbossos/qui-tha-vist/`, fora d'aquest repositori).
+`public/qui-tha-vist/` és «Qui t'ha vist», un joc de lògica (qui menteix, sobre un plànol), prova de concepte en un sol fitxer: és a
+`/qui-tha-vist/`, amb `noindex` i sense enllaçar-lo enlloc. No s'edita a mà: el fa `node eines/qui-tha-vist/munta.mjs`. La proposta sencera
+(regles, com pot créixer, on portar-lo i què falta) és a [`eines/qui-tha-vist/README.md`](eines/qui-tha-vist/README.md).
 
 `public/cap-clar/` és «Cap clar», jocs per exercitar la memòria pensats per a gent gran (lletra que creix, sense temps ni arrossegar,
 manera d'un sol botó): és a `/cap-clar/`, amb `noindex` i sense enllaçar-lo enlloc. Les paraules i les dites són a `dades.js`, els generadors a
