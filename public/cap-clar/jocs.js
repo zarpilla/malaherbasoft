@@ -1,9 +1,9 @@
 // Els jocs. Cadascun: munta(caixa, nivell, k), on k = { diu, acaba, espera, llegeix }.
-import * as L from './logica.js?v=9';
-import * as G from './figures.js?v=9';
-import { CONVERSES } from './dades.js?v=9';
-import { MATES, perNivell } from './mates.js?v=9';
-import { LLENGUA, ENGINY } from './llengua.js?v=9';
+import * as L from './logica.js?v=10';
+import * as G from './figures.js?v=10';
+import { CONVERSES } from './dades.js?v=10';
+import { MATES, perNivell } from './mates.js?v=10';
+import { LLENGUA, ENGINY } from './llengua.js?v=10';
 export function h(tag, a = {}, ...fills) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(a)) if (k.startsWith('on')) e[k] = v; else if (k == 'html') e.innerHTML = v; else if (k == 'style') e.style.cssText = v; else if (v !== null && v !== false && v !== undefined) e.setAttribute(k, v === true ? '' : v);
@@ -209,9 +209,9 @@ function ratlla(caixa, n, k) {
 }
 
 function converses(caixa, n, k) {
-  let l = [];
+  let l = [], q = 0;
   const p = h('p', { class: 'conversa', 'aria-live': 'polite' }), una = () => { if (!l.length) l = barreja(CONVERSES); p.textContent = l.pop(); k.llegeix(p.textContent) };
-  caixa.replaceChildren(p, h('button', { class: 'gran', onclick: una }, 'Una altra pregunta')); una();
+  caixa.replaceChildren(p, h('button', { class: 'gran', onclick: () => { una(); if (++q == 4) k.acaba('Ja heu vist cinc preguntes. Podeu continuar tanta estona com vulgueu.', 'Quina bona conversa!') } }, 'Una altra pregunta')); una();
 }
 
 function cultura(c, n, k) { const fetes = new Set(); preguntes(c, k, 5, () => { let x; do x = L.cultura(n); while (fetes.has(x.q)); fetes.add(x.q); return { cap: [enunciat(x.q)], llegeix: `${x.q} ${x.ops.join(', ')}`, ops: text(x.ops), bona: x.bona, estil: '--ample:12rem' } }) }

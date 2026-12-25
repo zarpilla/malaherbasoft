@@ -1,5 +1,5 @@
 // Generadors dels jocs de geometria i de lògica (sense pantalla). Es proven amb eines/cap-clar/prova-figures.mjs
-import { ent, tria, barreja, vora, SIMBOLS } from './logica.js?v=9';
+import { ent, tria, barreja, vora, SIMBOLS } from './logica.js?v=10';
 const rang = n => Array.from({ length: n }, (_, i) => i);
 // --- Figures fetes de quadrets
 export const norma = p => { const x = Math.min(...p.map(c => c[0])), y = Math.min(...p.map(c => c[1])); return p.map(c => [c[0] - x, c[1] - y]).sort((a, b) => a[1] - b[1] || a[0] - b[0]) };

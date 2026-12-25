@@ -1,8 +1,8 @@
 // Portada, opcions, mida de lletra, lectura en veu alta i maneres de fer servir la web amb dificultats de mobilitat.
-import { h, JOCS, GRUPS } from './jocs.js?v=9';
-import { adapta } from './logica.js?v=9';
-import * as P from './premis.js?v=9';
-import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=9';
+import { h, JOCS, GRUPS } from './jocs.js?v=10';
+import { adapta } from './logica.js?v=10';
+import * as P from './premis.js?v=10';
+import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=10';
 // Jugar amb algú: apagat fins que el servidor (cap-clar-servidor/) sigui en marxa i nginx hi arribi
 const SALA = false;
 const KEY = 'cap-clar-v1', MIDES = [18, 22, 27, 33, 40], $ = i => document.getElementById(i), arrel = document.documentElement;
@@ -51,7 +51,8 @@ function paginaPunts() {
     bloc(`${r.ic} ${r.nom}`, h('p', { class: 'com' }, h('strong', {}, `${punts(D.punts)}. `), t || 'Has arribat a dalt de tot!'), r.seguent ? progres(D.punts - r.des, r.seguent[0] - r.des, t) : ''),
     bloc('Avui', h('p', { class: 'com' }, x.text), progres(x.a, x.o.cal, x.text), record ? h('p', {}, `El teu millor dia: ${punts(record)}.`) : ''),
     bloc('Aquesta setmana', setmana(dia), h('p', {}, 'Cada dia nou que jugues dins la setmana dona més punts que l\'anterior. Si un dia no pots, no perds res.')),
-    bloc(`Medalles: ${fets} de ${P.MEDALLES.length}`, h('ul', { class: 'medalles' }, P.MEDALLES.map(m => h('li', { class: D.medalles[m[0]] ? 'ok' : '' }, h('span', { class: 'ic', 'aria-hidden': 'true' }, D.medalles[m[0]] ? m[1] : '🔒'), h('span', {}, h('b', {}, m[2]), m[3] + (D.medalles[m[0]] ? ' ✓' : '')))))),
+    bloc(`Medalles: ${fets} de ${P.MEDALLES.length}`, ...[...P.TEMES, ['D\'abans', P.ANTIGUES.filter(m => D.medalles[m[0]])]].filter(t => t[1].length).map(([nom, l]) => [h('h3', {}, nom), h('ul', { class: 'medalles' }, l.map(m => { const te = D.medalles[m[0]], [a, b] = te || !m[4] ? [1, 1] : m[4](D, { set: P.setmana(D, dia).filter(Boolean).length });
+      return h('li', { class: te ? 'ok' : '' }, h('span', { class: 'ic', 'aria-hidden': 'true' }, m[1]), h('span', {}, h('b', {}, m[2]), te ? '✓ ' + (m[3] || 'Ja la tens') : m[3], b > 1 && !te ? h('small', {}, `En portes ${Math.min(a, b)} de ${b}`) : '')) }))]).flat()),
     bloc('Com es guanyen els punts', h('ul', {}, ['10 punts per cada joc acabat, encara que t\'equivoquis.', '2 punts més per cada nivell de dificultat.', '5 o 10 punts més si surt bé.', '10 punts més per cada joc de «Per avui», i 20 més si els fas tots tres.', 'El primer joc del dia: 10 punts per cada dia que has jugat aquesta setmana.', 'Els punts no baixen mai.'].map(q => h('li', {}, q)))),
     h('button', { class: 'gran', onclick: () => location.hash = '' }, 'A jugar!'));
 }
@@ -114,7 +115,7 @@ function juga(j) {
       acabat = true; let seguent = n;
       if (D.auto && !j.senseNivell) { const a = adapta(n, D.ritme[j.id], nota); seguent = a.n; D.nivells[j.id] = a.n; D.ritme[j.id] = a.e }
       D.fets = { [avui()]: (D.fets[avui()] || 0) + 1 };
-      const guany = D.premis && premi(P.suma(D, { id: j.id, grup: j.grup, nivell: n, nota }, P.diaDe(new Date()), perAvui().map(x => x.id)));
+      const guany = D.premis && premi(P.suma(D, { id: j.id, grup: j.grup, nivell: n, nota }, P.diaDe(new Date()), perAvui().map(x => x.id), { data: new Date(), tipus }));
       desa(); frase = `${titol} ${t}${guany ? ' ' + guany.diu : ''}`; parla(frase);
       const sua = seguent > n ? `Et va molt bé! El següent serà una mica més difícil: nivell ${seguent}.` : seguent < n ? `El següent serà una mica més fàcil, per agafar-hi el ritme: nivell ${seguent}.` : '';
       if (sua) parla(`${frase} ${sua}`);

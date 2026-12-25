@@ -1,5 +1,5 @@
 // Jugar amb algú: la sala i les partides de dos. El servidor (cap-clar-servidor/) mana; aquí només es pinta el que diu.
-import { h } from './jocs.js?v=9';
+import { h } from './jocs.js?v=10';
 const URL_ = '/api/taula', NOMS = { ratlla: ['🔴', 'Quatre en ratlla'], parelles: ['🃏', 'Parelles'] };
 const FRASES = ['Hola!', 'Bona jugada!', 'Ui, per poc!', 'Ara torno', 'Gràcies per jugar!', 'Fins aviat!'];
 let k, t = null, estat = null, tic = 0, caixa = null, pintat = '', tauler = null, enviant = false, errors = 0, vistaFrase = '', torn = '', pantalla = null;
