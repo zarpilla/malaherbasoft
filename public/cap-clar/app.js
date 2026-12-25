@@ -1,10 +1,14 @@
 // Portada, opcions, mida de lletra, lectura en veu alta i maneres de fer servir la web amb dificultats de mobilitat.
-import { h, JOCS } from './jocs.js';
+import { h, JOCS } from './jocs.js?v=2';
+import { adapta } from './logica.js?v=2';
+import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=2';
+// Jugar amb algú: apagat fins que el servidor (cap-clar-servidor/) sigui en marxa i nginx hi arribi
+const SALA = false;
 const KEY = 'cap-clar-v1', MIDES = [18, 22, 27, 33, 40], $ = i => document.getElementById(i), arrel = document.documentElement;
-let D = { mida: 1, tema: 'clar', repetits: 300, escombra: 0, parat: 0, veu: false, nivells: {}, fets: {} };
+let D = { mida: 1, tema: 'clar', repetits: 300, escombra: 0, parat: 0, veu: false, nivells: {}, fets: {}, auto: true, ritme: {} };
 try { D = { ...D, ...JSON.parse(localStorage.getItem(KEY) || '{}') } } catch { }
 const desa = () => { try { localStorage.setItem(KEY, JSON.stringify(D)) } catch { } };
-const NOMS = ['Molt fàcil', 'Molt fàcil', 'Fàcil', 'Fàcil', 'Mitjà', 'Mitjà', 'Difícil', 'Difícil', 'Molt difícil', 'Molt difícil'];
+const NOMS = ['Molt fàcil', 'Molt fàcil', 'Fàcil', 'Fàcil', 'Mitjà', 'Mitjà', 'Difícil', 'Difícil', 'Molt difícil', 'Molt difícil', 'Expert', 'Expert', 'Expert', 'Geni', 'Geni'], MAX = NOMS.length;
 const avui = () => { const d = new Date(); return d.getFullYear() * 1e4 + d.getMonth() * 100 + d.getDate() };
 let temps = [], frase = '', generacio = 0;
 
@@ -32,30 +36,47 @@ function portada() {
   const f = D.fets[avui()] || 0;
   frase = `${hora < 13 && hora > 5 ? 'Bon dia' : hora < 20 && hora > 5 ? 'Bona tarda' : 'Bona nit'}! Avui és ${data}.`;
   $('main').replaceChildren(h('h1', { tabindex: -1 }, 'Cap clar'), h('p', { class: 'com' }, frase, f ? ` Avui ja has acabat ${f} ${f == 1 ? 'joc' : 'jocs'}.` : ' Tria un joc i fes-lo sense pressa.'),
-    h('h2', {}, 'Per avui'), h('div', { class: 'targetes', 'data-grup': true }, proposta.map(targeta)),
+    h('div', { id: 'amb' }), h('h2', {}, 'Per avui'), h('div', { class: 'targetes', 'data-grup': true }, proposta.map(targeta)),
     ...grups.flatMap(g => [h('h2', {}, g), h('div', { class: 'targetes', 'data-grup': true }, JOCS.filter(j => j.grup == g).map(targeta))]),
     h('footer', {}, h('p', {}, 'Els nivells i les opcions es guarden només en aquest aparell.')));
 }
 
+// La targeta de la sala només surt si el servidor respon
+let tAmb; async function ambAlgu() {
+  clearTimeout(tAmb); let n; try { n = await esperen() } catch { return }
+  const c = $('amb'); if (!c) return; const text = n ? `Ara hi ha ${n == 1 ? 'una persona' : n + ' persones'} esperant algú` : 'Mira qui hi ha connectat i apunta-t\'hi';
+  if (c.textContent.includes(text)) ; else c.replaceChildren(h('button', { class: 'targeta gran ampla', onclick: () => location.hash = '#sala' }, h('span', { class: 'ic', 'aria-hidden': 'true' }, '👥'), h('b', {}, 'Jugar amb algú'), h('span', {}, text)));
+  tAmb = setTimeout(() => $('amb') && ambAlgu(), 15000);
+}
+
 function juga(j) {
   const n = j.senseNivell ? 1 : D.nivells[j.id] || 1, g = ++generacio; temps.forEach(clearTimeout); temps = [];
-  const canvia = d => { D.nivells[j.id] = Math.max(1, Math.min(10, n + d)); desa(); juga(j); $('main').querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0) };
+  const inici = Date.now(); let acabat = false;
+  const canvia = d => { if (d) delete D.ritme[j.id]; D.nivells[j.id] = Math.max(1, Math.min(MAX, n + d)); desa(); juga(j); $('main').querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0) };
   const caixa = h('section', { class: 'joc' }), final = h('div');
   const boto = (t, f, c) => h('button', { class: c, onclick: f }, t);
   const k = {
     parla, llegeix: t => { frase = t; parla(t) }, espera: (f, ms) => temps.push(setTimeout(() => g == generacio && f(), ms)),
-    acaba: (t, titol = 'Molt ben fet!') => {
+    acaba: (t, titol = 'Molt ben fet!', nota = 0) => {
+      acabat = true; let seguent = n;
+      if (D.auto && !j.senseNivell) { const a = adapta(n, D.ritme[j.id], nota); seguent = a.n; D.nivells[j.id] = a.n; D.ritme[j.id] = a.e }
       D.fets = { [avui()]: (D.fets[avui()] || 0) + 1 }; desa(); frase = `${titol} ${t}`; parla(frase);
-      const altre = boto('Un altre d\'igual', () => canvia(0), 'gran');
-      final.replaceChildren(h('section', { class: 'joc', style: 'border:5px solid var(--be)' }, h('h2', { style: 'margin-top:0' }, titol), h('p', { class: 'com' }, t),
-        h('div', { class: 'fila', 'data-grup': true }, altre, n < 10 && boto('Més difícil', () => canvia(1)), n > 1 && boto('Més fàcil', () => canvia(-1)), boto('Un altre joc', () => location.hash = ''))));
+      const sua = seguent > n ? `Et va molt bé! El següent serà una mica més difícil: nivell ${seguent}.` : seguent < n ? `El següent serà una mica més fàcil, per agafar-hi el ritme: nivell ${seguent}.` : '';
+      if (sua) parla(`${frase} ${sua}`);
+      const ves = x => { if (x != seguent) delete D.ritme[j.id]; D.nivells[j.id] = x; desa(); canvia(x - n) }, altre = boto(seguent > n ? 'Som-hi, el següent' : 'Un altre', () => juga2(seguent), 'gran');
+      function juga2(x) { const e = D.ritme[j.id]; canvia(x - n); if (e) D.ritme[j.id] = e; desa() }
+      final.replaceChildren(h('section', { class: 'joc', style: 'border:5px solid var(--be)' }, h('h2', { style: 'margin-top:0' }, titol), h('p', { class: 'com' }, t), sua && h('p', { class: 'com' }, h('strong', {}, sua)),
+        h('div', { class: 'fila', 'data-grup': true }, altre, seguent != n && boto(`Queda't al nivell ${n}`, () => ves(n)), !j.senseNivell && seguent <= n && n < MAX && boto('Més difícil', () => ves(n + 1)), seguent >= n && n > 1 && boto('Més fàcil', () => ves(n - 1)), boto('Un altre joc', () => location.hash = ''))));
       altre.focus({ preventScroll: true }); final.scrollIntoView({ block: 'center' }); escombra.reinicia();
     },
   };
   const com = typeof j.com == 'function' ? j.com(n) : j.com;
-  $('main').replaceChildren(h('h1', { tabindex: -1 }, `${j.ic} ${j.nom}`), h('p', { class: 'com' }, com), caixa, final,
-    j.senseNivell ? '' : h('div', { class: 'nivell', 'data-grup': true }, boto('− Més fàcil', () => canvia(-1)), h('strong', {}, `Nivell ${n} de 10 · ${NOMS[n - 1]}`), boto('+ Més difícil', () => canvia(1)), boto('Canvia\'l per un de nou', () => canvia(0))));
-  const nv = $('main').querySelectorAll('.nivell button'); if (nv[0]) { nv[0].disabled = n == 1; nv[1].disabled = n == 10 }
+  // Triar el nivell: − i +, o obrir la llista i anar de dret al que es vulgui
+  const llista = h('div', { class: 'nivells', hidden: true }, [...new Set(NOMS)].map(nom => h('div', { 'data-grup': true }, h('strong', {}, nom), NOMS.map((x, i) => x == nom && h('button', { 'aria-pressed': String(i + 1 == n), 'aria-label': `Nivell ${i + 1}, ${nom}`, onclick: () => canvia(i + 1 - n) }, String(i + 1))))));
+  const obre = h('button', { class: 'tria-nivell', 'aria-expanded': 'false', onclick: () => { llista.hidden = !llista.hidden; obre.setAttribute('aria-expanded', String(!llista.hidden)) } }, `Nivell ${n} de ${MAX} ▾`, h('span', {}, NOMS[n - 1]));
+  const menys = h('button', { 'aria-label': 'Més fàcil', disabled: n == 1, onclick: () => canvia(-1) }, '−'), mes = h('button', { 'aria-label': 'Més difícil', disabled: n == MAX, onclick: () => canvia(1) }, '+');
+  $('main').replaceChildren(h('h1', { tabindex: -1 }, `${j.ic} ${j.nom}`), h('p', { class: 'com' }, com), ...(j.senseNivell ? [] : [h('div', { class: 'nivell', 'data-grup': true }, menys, obre, mes), llista]), caixa, final,
+    j.senseNivell ? '' : boto('Canvia\'l per un de nou', () => { if (D.auto && !acabat && Date.now() - inici > 60000) { const a = adapta(n, D.ritme[j.id], -1); canvia(a.n - n); D.ritme[j.id] = a.e; desa(); if (a.n < n) avisa('Te n\'he posat un de més fàcil.') } else canvia(0) }));
   j.munta(caixa, n, k); escombra.reinicia();
 }
 
@@ -67,6 +88,7 @@ function opcions() {
     bloc('Mida de la lletra', '', 'mida', [['Petita', 0], ['Normal', 1], ['Gran', 2], ['Molt gran', 3], ['Enorme', 4]]),
     bloc('Colors', '', 'tema', [['Clars', 'clar'], ['Foscos', 'fosc'], ['Molt contrast', 'contrast']]),
     bloc('Llegir en veu alta', 'Llegeix les preguntes i les respostes sense haver de prémer «Llegeix».', 'veu', [['No', false], ['Sí', true]]),
+    bloc('Nivell automàtic', 'Si et va bé, el següent joc puja una mica. Si et costa, baixa. També pots triar el nivell tu, a dalt de cada joc.', 'auto', [['Sí', true], ['No, el trio jo', false]]),
     bloc('Tocs repetits', 'Si et tremola la mà, no fa cas dels tocs que venen de seguida després d\'un altre.', 'repetits', [['Com sempre', 300], ['Espera mig segon', 600], ['Espera un segon', 1000]]),
     bloc('Prémer sense clicar', 'Amb ratolí: deixa la fletxa quieta sobre un botó i es prem sol.', 'parat', [['No', 0], ['En 1 segon', 1000], ['En 2 segons', 2000], ['En 3 segons', 3000]]),
     bloc('Un sol botó', 'Un requadre va passant per la pantalla. Quan sigui on vols, toca qualsevol lloc, o prem l\'espai o un polsador. Per treure-ho, torna aquí o prem la tecla Escape.', 'escombra', [['No', 0], ['A poc a poc', 3000], ['Normal', 2000], ['De pressa', 1200]]),
@@ -75,7 +97,7 @@ function opcions() {
 
 function ruta() {
   generacio++; temps.forEach(clearTimeout); sint?.cancel(); const id = location.hash.slice(1), j = JOCS.find(x => x.id == id);
-  barra(); j ? juga(j) : id == 'opcions' ? opcions() : portada();
+  barra(); tancaSala(); j ? juga(j) : SALA && id == 'sala' ? obreSala($('main')) : id == 'opcions' ? opcions() : (portada(), SALA && ambAlgu());
   document.title = j ? `${j.nom} · Cap clar` : 'Cap clar'; scrollTo(0, 0); $('main').querySelector('h1').focus({ preventScroll: true }); escombra.reinicia();
 }
 
@@ -93,7 +115,7 @@ addEventListener('pointerdown', deixa); document.addEventListener('pointerleave'
 const escombra = {
   t: 0, pila: [], i: -1, voltes: 0, el: null,
   fills(c) { const r = []; const va = e => { for (const x of e.children) { if (x.hidden) continue; if (x.tagName == 'BUTTON') { if (!x.disabled) r.push(x) } else if ('grup' in x.dataset) { const q = this.fills(x); if (q.length == 1) r.push(q[0]); else if (q.length) r.push(x) } else va(x) } }; va(c); return r },
-  llista() { while (this.pila.length && !this.pila.at(-1).isConnected) this.pila.pop(); const d = this.pila.at(-1); if (d) { const l = this.fills(d); if (l.length) return l; this.pila.pop(); return this.llista() } return [...this.fills($('main')), $('barra')] },
+  llista() { while (this.pila.length && !this.pila.at(-1).isConnected) this.pila.pop(); const d = this.pila.at(-1); if (d) { const l = this.fills(d); if (l.length) return l; this.pila.pop(); return this.llista() } return [...this.fills($('banda')), ...this.fills($('main')), $('barra')] },
   marca(e) { this.el?.classList.remove('escombra'); this.el = e; e?.classList.add('escombra'); e?.scrollIntoView({ block: 'nearest' }) },
   pas() { let l = this.llista(); if (this.el && !l.includes(this.el)) this.i = -1; else if (this.el) this.i = l.indexOf(this.el); this.i++;
     if (this.i >= l.length) { this.i = 0; if (this.pila.length && ++this.voltes >= 2) { const g = this.pila.pop(); this.voltes = 0; l = this.llista(); this.i = Math.max(0, l.indexOf(g)) } } this.marca(l[this.i]) },
@@ -107,4 +129,5 @@ addEventListener('pointerdown', polsa, true); addEventListener('click', polsa, t
 addEventListener('keydown', e => { if (!D.escombra) return; if (e.key == 'Escape') { D.escombra = 0; aplica(); avisa('S\'ha tret la manera d\'un sol botó.'); if (location.hash == '#opcions') opcions() } else if (e.key == ' ' || e.key == 'Enter') polsa(e) }, true);
 addEventListener('keyup', e => { if (D.escombra && e.key == ' ') e.preventDefault() }, true);
 
+prepara({ parla, avisa, llegeix: t => { frase = t; parla(t) } });
 addEventListener('hashchange', ruta); aplica(); ruta();

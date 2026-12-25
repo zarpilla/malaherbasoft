@@ -81,3 +81,19 @@ button.parat{animation:parat var(--parat,1.5s) linear}
 @keyframes parat{from{box-shadow:inset 0 0 0 0 var(--fort)}to{box-shadow:inset 0 0 0 .7em var(--fort)}}
 footer{margin-top:3rem;color:var(--suau)}
 #barra button{font-size:min(1rem,24px)!important;min-height:60px;padding:.4em .7em}
+.ampla{width:100%;margin-top:.6rem;padding:1em}.targeta.gran span:last-child{color:var(--sobre)}
+.taula{display:flex;flex-wrap:wrap;gap:.5em 1em;align-items:center;border:3px solid var(--vora);border-radius:14px;padding:.6em .8em;margin-bottom:12px;font-size:1.1rem}
+.taula .ic{font-size:2.2rem;line-height:1}.taula span:nth-child(2){flex:1 1 9rem}
+.carta.altri,.carta.altri:disabled{background:var(--fons);border:3px solid var(--vora);opacity:.75}
+#banda{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;background:var(--tria);color:var(--sobretria);padding:12px 16px;margin-top:12px;font-size:1.1rem}#banda:empty{display:none}
+.nivell>button:not(.tria-nivell){min-width:max(64px,2.6rem);font-size:1.4rem;padding:0}.tria-nivell{order:-1;overflow-wrap:normal}.tria-nivell span{display:block;font-weight:400}
+.nivells{background:var(--paper);border-radius:16px;padding:14px;margin-bottom:1rem}.nivells[hidden]{display:none}
+.nivells>div{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}.nivells strong{flex:0 0 7rem}.nivells button{min-width:max(64px,2.6rem);padding:0}
+.intent{display:flex;flex-wrap:wrap;gap:.2em .5em;align-items:center;font-size:1.4rem;border-bottom:2px solid var(--vora);padding:.3em 0}.intent span{display:grid;justify-items:center;line-height:1.2}.intent small{font-size:1rem;font-weight:700}.intent .e2{color:var(--be)}.intent .e0{color:var(--mal)}.intent strong{margin-left:auto;font-size:1.1rem;white-space:pre}
+.torres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:1rem}.torres button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;padding:14px 4px 6px;min-height:calc(var(--d)*33px + 80px)}
+.torres i{font-style:normal;background:var(--fort);color:var(--sobre);border-radius:8px;height:30px;line-height:30px;font-size:18px;text-align:center}.torres .alta{transform:translateY(-10px);outline:3px solid var(--tinta)}.torres small{font-size:26px;border-top:4px solid var(--vora);width:100%}
+.llisca .lloc{background:var(--befons);color:var(--be)}.llisca .forat{background:var(--fons);border-style:dashed}
+.files .ences{background:var(--tria)}.files .pista{outline:6px solid var(--mal);outline-offset:-6px}
+.quadres>div{grid-template-columns:minmax(0,var(--pf)) repeat(var(--c),minmax(0,1fr))}.quadres span{display:flex;align-items:center;justify-content:flex-end;padding-right:.3em;font-weight:700;font-size:min(calc(100cqw/(var(--c) + var(--p))*.5),24px);line-height:1.1;white-space:nowrap}.quadres>div:first-child span{flex-direction:column;padding:0 0 .2em;align-items:center}.quadres button{color:var(--suau)}.quadres .ple{background:var(--tinta)}.quadres .fet{color:var(--be);text-decoration:underline}
+.flor svg{display:block;width:min(100%,230px);margin:0 auto .5rem}
+.intent:last-child{margin-bottom:1rem}

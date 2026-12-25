@@ -1,0 +1,13 @@
+# Al servidor: ~/cap-clar/ amb aquest fitxer i servidor.mjs. Només escolta a 127.0.0.1: hi arriba nginx (location = /api/taula).
+services:
+  sala:
+    image: node:24-alpine
+    command: ["node", "/app/servidor.mjs"]
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    mem_limit: 128m
+    restart: unless-stopped
+    environment: { HOST: 0.0.0.0, PORT: 8791 }
+    volumes: ["./servidor.mjs:/app/servidor.mjs:ro"]
+    ports: ["127.0.0.1:8791:8791"]
