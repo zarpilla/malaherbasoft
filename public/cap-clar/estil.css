@@ -122,3 +122,52 @@ footer{margin-top:3rem;color:var(--suau)}
 input[type=text]{width:100%;font:700 1.6rem/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--tinta);background:var(--paper);border:4px solid var(--fort);border-radius:14px;padding:.4em .6em;margin-bottom:1rem}input:focus-visible{outline:5px solid var(--tria);outline-offset:2px}
 .opcions.cares{--ample:3.2rem;gap:8px}.cares button{padding:.2em;min-height:max(64px,3rem)}.cares .em{font-size:2rem}.joc h3{font-size:1.1rem;margin:1em 0 .4em}
 .triat{display:flex;gap:14px;align-items:center;margin-bottom:1rem}.triat .ic{font-size:3rem;line-height:1;flex:none}.samarreta svg{width:1.1em;height:1.1em;vertical-align:-.2em}
+
+/* Colors i relleu. Cada grup de jocs té el seu color (--fort) i el seu fons suau (--fluix); amb «Molt contrast» no s'aplica res d'això */
+:root{--fons:#edf6ee;--fort:#0a6b4b;--fluix:#d6f1e2;--tinta:#12291f;--suau:#3b5548;--vora:#5d7a6b}
+:root[data-tema=fosc]{--fons:#0f1f18;--paper:#1a3027;--fort:#8fe3bd;--fluix:#1d4a37;--tinta:#f2faf5;--suau:#c2d8cc;--vora:#86a896}
+:root:not([data-tema=contrast]) [data-c="0"],:root[data-c="0"]:not([data-tema=contrast]){--fort:#0a6b4b;--fluix:#d0f0df}
+:root:not([data-tema=contrast]) [data-c="1"],:root[data-c="1"]:not([data-tema=contrast]){--fort:#b0400d;--fluix:#ffe2d1}
+:root:not([data-tema=contrast]) [data-c="2"],:root[data-c="2"]:not([data-tema=contrast]){--fort:#4149b5;--fluix:#e1e4fd}
+:root:not([data-tema=contrast]) [data-c="3"],:root[data-c="3"]:not([data-tema=contrast]){--fort:#08667c;--fluix:#cdeff6}
+:root:not([data-tema=contrast]) [data-c="4"],:root[data-c="4"]:not([data-tema=contrast]){--fort:#a12770;--fluix:#fcdcee}
+:root:not([data-tema=contrast]) [data-c="5"],:root[data-c="5"]:not([data-tema=contrast]){--fort:#7a4a12;--fluix:#fbe6c4}
+:root[data-tema=fosc] [data-c="0"],:root[data-tema=fosc][data-c="0"]{--fort:#8fe3bd;--fluix:#1d4a37}
+:root[data-tema=fosc] [data-c="1"],:root[data-tema=fosc][data-c="1"]{--fort:#ffb892;--fluix:#5a2c14}
+:root[data-tema=fosc] [data-c="2"],:root[data-tema=fosc][data-c="2"]{--fort:#c0c6ff;--fluix:#2e3470}
+:root[data-tema=fosc] [data-c="3"],:root[data-tema=fosc][data-c="3"]{--fort:#96dff0;--fluix:#134654}
+:root[data-tema=fosc] [data-c="4"],:root[data-tema=fosc][data-c="4"]{--fort:#ffb3da;--fluix:#58214a}
+:root[data-tema=fosc] [data-c="5"],:root[data-tema=fosc][data-c="5"]{--fort:#f3cd93;--fluix:#4d3515}
+:root[data-c]:not([data-tema=contrast]){--fons:color-mix(in srgb,var(--fluix) 45%,#fff)}:root[data-tema=fosc][data-c]{--fons:color-mix(in srgb,var(--fluix) 40%,#0c1512)}
+:root[data-tema=contrast]{--fluix:#000;--fons:#000;--fort:#ffe600;--tinta:#fff;--suau:#fff;--vora:#fff}
+h1{font-size:1.9rem;letter-spacing:-.015em}
+#barra button,.targeta,.opcions button,.fila>button,.nivell>button,.nivells button,main>button,.triat>button,.joc>.gran,.xifres button,.entrada button,.targeta.ampla{border-width:2px;border-radius:18px;box-shadow:0 5px 0 var(--vora);margin-bottom:5px}
+#barra .gran,.joc .gran,.fila>.gran,main>.gran,.triat>.gran{box-shadow:0 5px 0 color-mix(in srgb,var(--fort) 62%,#000)}
+button:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 var(--vora)!important}
+.opcions button{border-color:var(--vora)}.opcions button:not(:disabled):not(.mal):not([aria-pressed=true]){background:color-mix(in srgb,var(--fluix) 42%,var(--paper))}
+.opcions button.be{box-shadow:0 5px 0 var(--be)}.opcions button.mal{box-shadow:none}
+.joc,.opc,.nivells{border-radius:26px;box-shadow:0 2px 0 #0001,0 10px 26px #0b3b2814}
+.joc{border-top:10px solid var(--fort)}
+.targeta{border-color:color-mix(in srgb,var(--fort) 55%,var(--vora));box-shadow:0 5px 0 color-mix(in srgb,var(--fort) 55%,var(--vora))}
+.targeta>.ic{background:var(--fluix);border-radius:16px;width:1.75em;height:1.75em;display:grid;place-items:center;font-size:1.9rem}
+.plena{background:var(--fort);color:var(--sobre);border-color:var(--fort);box-shadow:0 5px 0 color-mix(in srgb,var(--fort) 62%,#000)!important}.targeta.plena>span:last-child{color:var(--sobre)}.targeta.plena>.ic{background:var(--paper)}
+.targeta.feta{background:var(--befons)}
+.targeta.ampla{margin-top:.8rem}
+.heroi{position:relative;overflow:hidden;background:linear-gradient(160deg,#08563f,#0c7550);color:#fff;border-radius:28px;padding:clamp(16px,3vw,30px) clamp(16px,3vw,30px) 0;box-shadow:0 10px 26px #0b3b2833}
+.heroi h1{font-size:2.6rem;margin:0 0 .2em}.heroi .com{margin-bottom:.4em}
+.jardi{margin:0 calc(-1*clamp(16px,3vw,30px))}.jardi svg{display:block;width:100%;height:clamp(120px,24vw,210px)}
+.tots h2{background:var(--fort);color:var(--sobre);border-radius:18px;padding:.4em .7em}.entrada .nomjoc{border-color:var(--fort);background:var(--fluix)}
+.progres{border-width:2px;height:1.1rem}.progres i{background:linear-gradient(90deg,var(--fort),color-mix(in srgb,var(--fort) 60%,#ffd45c));border-radius:99px}
+.guany{font-size:2.8rem;color:var(--fort)}
+.premi{position:relative;border:0;background:var(--fluix);border-radius:22px;padding:1em 1em .4em;overflow:hidden}
+.premi>:not(.paperets){position:relative}
+.paperets{position:absolute;inset:0;pointer-events:none}.paperets i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;background:var(--k);opacity:0}
+.medalles li{border-width:2px;border-radius:18px}.medalles .ok{border-width:2px;background:linear-gradient(135deg,#fff3c4,#ffe08a);border-color:#8a6200;color:#2b1d00}.medalles .ic{background:var(--fluix);border-radius:50%;width:1.7em;height:1.7em;display:grid;place-items:center}.medalles .ok .ic{background:#fff}
+@media(prefers-reduced-motion:no-preference){.paperets i{animation:cau 2.6s var(--d) ease-in 2}.opcions button.be{animation:salta .35s}.jardi text{transform-box:fill-box;transform-origin:50% 100%;animation:creix .7s backwards}}
+@keyframes cau{0%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(560px) rotate(540deg)}}
+@keyframes salta{40%{transform:scale(1.05)}}@keyframes creix{from{transform:scale(.2)}}
+[data-tema=contrast] :is(.heroi,.premi,.plena,.tots h2,.medalles .ok){background:#000;color:#fff;border:3px solid #fff}[data-tema=contrast] .plena>span:last-child{color:#fff!important}[data-tema=contrast] .medalles .ok .ic{background:#000}
+[data-tema=contrast] :is(.gran){background:#ffe600;color:#000}
+.escombra{box-shadow:0 0 0 3px #fff,0 0 0 15px #fff8!important}
+.premi .nota.be{background:var(--paper)}
+.targeta>.ic,.medalles .ic{font-size:min(1.9rem,42px)}.targeta.ampla{padding:.75em}

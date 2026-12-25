@@ -1,6 +1,8 @@
 // Lògica pura (sense pantalla): es pot provar amb Node (eines/cap-clar/prova.mjs).
-import { DIBUIXOS, PARAULES, NOM, PROPERES, DITES, CULTURA, CAPITALS } from './dades.js?v=12';
-export const MAX = 15;
+import { DIBUIXOS, PARAULES, NOM, PROPERES, DITES, CULTURA, CAPITALS } from './dades.js?v=16';
+// Els generadors van de l'1 al 15; la persona veu 10 nivells, i del 7 en amunt són els difícils de debò
+export const DIF = [1, 2, 4, 5, 7, 9, 11, 12, 14, 15], MAX = DIF.length;
+export const deQuinze = v => { const i = DIF.findIndex(d => d >= v); return i < 0 ? MAX : i + 1 }; // d'una dificultat 1–15 al nivell que s'hi assembla més
 export const ent = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 export const tria = l => l[ent(0, l.length - 1)];
 export const barreja = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = ent(0, i);[l[i], l[j]] = [l[j], l[i]] } return l };
@@ -204,7 +206,7 @@ export function compte(n) {
     if (n == 11) { const a = ent(2, 5), p = pr(); preu = a * p; text = `Compres ${a} coses de ${euros(p)} cadascuna.` }
     else if (n == 12) { const a = ent(2, 6), p = pr(), b = ent(2, 4), o = pr(); preu = a * p + b * o; text = `Compres ${a} coses de ${euros(p)} i ${b} de ${euros(o)}.` }
     else { const x = tria([10, 20, 25, 30]), k = n - 11, ps = Array.from({ length: k }, () => ent(6, 45) * 20); preu = ps.reduce((a, b) => a + b); // múltiple de 20: el descompte surt exacte
-      text = `Compres coses de ${ps.map(euros).join(', ')}, i et fan un ${x} % de descompte del total.`; preu -= preu * x / 100 }
+      text = `Compres coses de ${ps.map(euros).join(', ')} i et fan un ${x} % de descompte del total.`; preu -= preu * x / 100 }
     const paga = [1000, 2000, 5000, 10000].find(x => x > preu); return { v, preu, paga, text, deu: paga - preu, total: false };
   }
   const v = [[100], [100, 200], [50, 100, 200], [10, 20, 50, 100, 200], [5, 10, 20, 50, 100, 200], [5, 10, 20, 50, 100, 200, 500, 1000], [10, 20, 50, 100, 200, 500], [5, 10, 20, 50, 100, 200, 500, 1000], [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000], [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000]][n - 1];
@@ -281,7 +283,7 @@ export function margarida(n) { const [a, b, petals] = [[3, 4, 10], [3, 5, 10], [
 export function adapta(n, e, nota) {
   const k = (e?.k || 0) + 1; let p = nota > 0 ? Math.max(0, e?.p || 0) + 1 : nota < 0 ? Math.min(0, e?.p || 0) - 1 : 0, d = 0;
   // Al principi busca el nivell de pressa: una de bona ja puja. Després en calen dues de seguides, tant per pujar com per baixar.
-  if (p >= (k <= 4 ? 1 : 2)) d = 1; else if (p <= (n > 10 || k <= 4 ? -1 : -2)) d = -1;
+  if (p >= (k <= 4 ? 1 : 2)) d = 1; else if (p <= (n >= 7 || k <= 4 ? -1 : -2)) d = -1;
   const m = Math.max(1, Math.min(MAX, n + d)); return { n: m, e: { k, p: m == n ? Math.max(-2, Math.min(2, p)) : 0 } };
 }
 export const nota = (x, be, mal) => x <= be ? 1 : x >= mal ? -1 : 0; // x: errors, pistes... (com menys, millor)

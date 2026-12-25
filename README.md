@@ -48,7 +48,7 @@ sense enllaçar-lo enlloc. Els nivells surten d'unes llavors (`SEEDS`) triades p
 manera d'un sol botó): és a `/cap-clar/`, amb `noindex` i sense enllaçar-lo enlloc. Les paraules i les dites són a `dades.js`, els generadors a
 `logica.js` i `figures.js` (geometria i lògica) (es proven amb `node eines/cap-clar/prova.mjs` i `prova-figures.mjs`) i els jocs a `jocs.js`.
 Els exercicis curts (228 tipus de preguntes de matemàtiques, llengua i enginy) són a `mates.js` i `llengua.js`, i els punts, rangs i medalles a `premis.js` (`prova-premis.mjs`; res no baixa mai, a posta) i les persones de cada aparell a `gent.js` (`prova-gent.mjs`). Cada exercici és `[nom, nivell mínim, nivell màxim, generador]`, i
-`node eines/cap-clar/prova-exercicis.mjs [mostra]` els comprova tots i n'ensenya exemples.
+Els generadors van de l'1 al 15; la persona veu 10 nivells (`DIF` a `logica.js`). `node eines/cap-clar/prova-exercicis.mjs [mostra]` els comprova tots i n'ensenya exemples.
 «Jugar amb algú» (`taula.js`) necessita el servidor de [`cap-clar-servidor/`](cap-clar-servidor/README.md), que no el publica la CI: ara és apagat (`SALA` a `app.js`). En canviar res, apuja el `?v=` a `index.html` i als `import`.
 
 Les adreces antigues (`/verba.html`…) redirigeixen a les noves: es generen a `nuxt.config.ts`.
