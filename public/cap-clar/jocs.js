@@ -1,15 +1,15 @@
 // Els jocs. Cadascun: munta(caixa, nivell, k), on k = { diu, acaba, espera, llegeix }.
-import * as L from './logica.js?v=18';
-import * as G from './figures.js?v=18';
-import { CONVERSES } from './dades.js?v=18';
-import { MES_CONVERSES } from './cultura.js?v=18';
-import { MATES, perNivell } from './mates.js?v=18';
-import { LLENGUA, ENGINY } from './llengua.js?v=18';
-import './mes.js?v=18'; // hi afegeix més exercicis, abans de fer la llista de jocs
+import * as L from './logica.js?v=19';
+import * as G from './figures.js?v=19';
+import { CONVERSES } from './dades.js?v=19';
+import { MES_CONVERSES } from './cultura.js?v=19';
+import { MATES, perNivell } from './mates.js?v=19';
+import { LLENGUA, ENGINY } from './llengua.js?v=19';
+import './mes.js?v=19'; // hi afegeix més exercicis, abans de fer la llista de jocs
 export function h(tag, a = {}, ...fills) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(a)) if (k.startsWith('on')) e[k] = v; else if (k == 'html') e.innerHTML = v; else if (k == 'style') e.style.cssText = v; else if (v !== null && v !== false && v !== undefined) e.setAttribute(k, v === true ? '' : v);
-  e.append(...fills.flat().filter(x => x !== null && x !== undefined && x !== false)); return e;
+  e.append(...fills.flat().filter(x => x !== null && x !== undefined && x !== false).map(x => typeof x == 'string' ? x.replace(/(\d) (?=[€%])/g, '$1\u00a0') : x)); return e; // el € i el %, sempre al costat del número
 }
 const { ent, tria, barreja } = L;
 const prem = (b, v) => b.setAttribute('aria-pressed', String(!!v));
@@ -57,7 +57,7 @@ function ordena(caixa, k, { cap, fitxes, extres = [], sep, llegeix, fi }) {
     h('button', { onclick: () => { pistes++; let i = 0; while (i < fet.length && fet[i].t == fitxes[i]) i++; if (i == fitxes.length) return; fet = fet.slice(0, i); posa(totes.find(f => f.t == fitxes[i] && !fet.includes(f))) } }, 'Una pista'));
   caixa.replaceChildren(...cap, linia, pool, nota, eines); pinta(); k.llegeix(llegeix);
 }
-const tanda = (total, una, acaba) => { let i = 0, p = 0; const seg = x => { p += x; i < total ? una(++i, seg) : acaba(p) }; seg(0) };
+const tanda = (total, una, acaba) => { let i = 0, p = 0; const seg = x => { p += x; if (i >= total) return acaba(p); una(++i, seg); if (i > 1) document.querySelector('.joc')?.scrollIntoView({ block: 'start' }) }; seg(0) };
 const ambPistes = (k, p) => k.acaba(p ? `Has demanat ${p} ${p == 1 ? 'pista' : 'pistes'}.` : 'Sense cap pista!', undefined, L.nota(p, 0, 5));
 
 function parelles(caixa, n, k) {
@@ -103,12 +103,12 @@ function ordre(caixa, n, k) {
 }
 
 function compra(caixa, n, k) {
-  const q = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 24][n - 1], tot = Math.min(n > 10 ? 50 : 24, q * 2 + (n > 5 ? 3 : 1)), l = barreja(L.TOTS).slice(0, tot), bons = l.slice(0, q), em = n < 7;
+  const q = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 24][n - 1], tot = Math.min(n > 10 ? 50 : 24, q * 2 + (n > 5 ? 3 : 1)), l = barreja(L.TOTS).slice(0, tot), bons = l.slice(0, q), em = n < 7; let vista = 0;
   const cel = x => [em ? h('span', { class: 'em' }, x.e) : null, x.w];
   const llista = () => {
     caixa.replaceChildren(enunciat(`Recorda aquestes ${q} coses`), h('div', { class: 'opcions' }, bons.map(x => h('div', { style: 'text-align:center;font-weight:700;font-size:1.3rem;border:3px solid var(--vora);border-radius:14px;padding:.4em' }, cel(x)))),
       h('button', { class: 'gran', onclick: pregunta }, 'Ja les tinc'));
-    k.llegeix(`Recorda aquestes coses: ${bons.map(x => x.w).join(', ')}. Quan les tinguis, prem «Ja les tinc».`);
+    k.llegeix(`Recorda aquestes coses: ${bons.map(x => x.w).join(', ')}. Quan les tinguis, prem «Ja les tinc».`); if (vista++) caixa.scrollIntoView({ block: 'start' });
   };
   const ordreBotons = barreja(l); let fallos = 0;
   const pregunta = () => {

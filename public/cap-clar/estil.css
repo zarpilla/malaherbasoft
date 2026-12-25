@@ -1,7 +1,7 @@
 :root{--mida:22px;color-scheme:light;--fons:#e9f1f4;--paper:#fff;--tinta:#10262e;--suau:#38525c;--vora:#5b7680;--fort:#0b4f63;--sobre:#fff;--be:#0c5a2c;--befons:#d5f0dc;--mal:#8c1d18;--malfons:#fbe0dc;--tria:#ffd45c;--sobretria:#10262e}
 :root[data-tema=fosc]{color-scheme:dark;--fons:#0f1f26;--paper:#1a313a;--tinta:#f3f8fa;--suau:#c3d5dc;--vora:#8fabb6;--fort:#a5dcec;--sobre:#0f1f26;--be:#a8efbd;--befons:#12462a;--mal:#ffc4bc;--malfons:#5c1f1a}
 :root[data-tema=contrast]{color-scheme:dark;--fons:#000;--paper:#000;--tinta:#fff;--suau:#fff;--vora:#fff;--fort:#ffe600;--sobre:#000;--be:#7dff9b;--befons:#000;--mal:#ffb3a8;--malfons:#000;--tria:#ffe600;--sobretria:#000}
-html{font-size:var(--mida);overflow-anchor:none;-webkit-text-size-adjust:100%}
+html{font-size:var(--mida);overflow-anchor:none;touch-action:manipulation;overscroll-behavior-y:contain;-webkit-text-size-adjust:100%}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--fons);color:var(--tinta);font:1rem/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-wrap:break-word}
 main,#barra{max-width:max(1100px,46rem);margin:auto;padding:16px clamp(12px,3vw,28px)}
@@ -73,7 +73,7 @@ button.mal,button.mal:disabled{background:var(--malfons);border:3px dashed var(-
 .dif svg{width:64%;height:64%}
 .conversa{font-size:1.9rem;font-weight:700;line-height:1.3;max-width:none;margin:.5em 0 1em}
 .opc{background:var(--paper);border-radius:20px;padding:clamp(12px,2.5vw,24px);margin-bottom:14px}.opc h2{margin-top:0}
-#avis{position:fixed;left:0;right:0;bottom:0;background:var(--tinta);color:var(--fons);font-weight:700;text-align:center;padding:.7em 1em;z-index:5}#avis:empty{display:none}
+#avis{position:fixed;left:0;right:0;bottom:0;background:var(--tinta);color:var(--fons);font-weight:700;text-align:center;padding:.7em 1em;z-index:5;pointer-events:none}#avis:empty{display:none}
 .escombra{outline:8px solid #d6006c!important;outline-offset:3px;border-radius:14px;box-shadow:0 0 0 3px #fff,0 0 0 15px #fff8}
 .files .escombra,.q4 .escombra{position:relative;z-index:3;outline-offset:0}
 [data-escombra] .escombra{scroll-margin:120px}
@@ -171,3 +171,5 @@ button:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 var(--
 .escombra{box-shadow:0 0 0 3px #fff,0 0 0 15px #fff8!important}
 .premi .nota.be{background:var(--paper)}
 .targeta>.ic,.medalles .ic{font-size:min(1.9rem,42px)}.targeta.ampla{padding:.75em}
+/* Al mòbil, els taulers aprofiten gairebé tot l'ample: les caselles són més grosses */
+@media(max-width:480px){.joc{margin-inline:-9px}.files{--w:min(100% + 18px,var(--max,640px));width:var(--w);max-width:none;margin-inline:calc((100% - var(--w))/2)}}

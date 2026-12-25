@@ -1,9 +1,9 @@
 // Portada, opcions, mida de lletra, lectura en veu alta i maneres de fer servir la web amb dificultats de mobilitat.
-import { h, JOCS, GRUPS } from './jocs.js?v=18';
-import { adapta, DIF, MAX, deQuinze } from './logica.js?v=18';
-import * as P from './premis.js?v=18';
-import { crea, CARES, GRUPS_CARES } from './gent.js?v=18';
-import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=18';
+import { h, JOCS, GRUPS } from './jocs.js?v=19';
+import { adapta, DIF, MAX, deQuinze } from './logica.js?v=19';
+import * as P from './premis.js?v=19';
+import { crea, CARES, GRUPS_CARES } from './gent.js?v=19';
+import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=19';
 // Jugar amb algú: apagat fins que el servidor (cap-clar-servidor/) sigui en marxa i nginx hi arribi
 const SALA = false;
 const MIDES = [18, 22, 27, 33, 40], $ = i => document.getElementById(i), arrel = document.documentElement;
@@ -35,7 +35,10 @@ function barra() {
 
 const pagina = g => '#g-' + Object.keys(GRUPS).indexOf(g);
 // Des d'on s'ha obert el joc: si ha estat des de la llista de tots, s'hi torna al mateix lloc
-let llistaY = null; const torna = j => llistaY !== null ? '#tots' : j.senseNivell ? '' : pagina(j.grup);
+let deLlista = false; history.scrollRestoration = 'manual';
+const llocs = {}; let onEra = null; const esLlista = x => /^$|^g-\d$|^tots$/.test(x); // on era cada llista de jocs, per tornar-hi
+addEventListener('click', () => { $('avis').textContent = ''; if (onEra !== null) llocs[onEra] = scrollY }, true); addEventListener('scroll', () => { if (onEra !== null && location.hash.slice(1) == onEra) llocs[onEra] = scrollY }, { passive: true });
+const torna = j => deLlista ? '#tots' : j.senseNivell ? '' : pagina(j.grup);
 const color = g => Object.keys(GRUPS).indexOf(g); // cada grup té el seu color (estil.css, [data-c])
 const targeta = (j, fet) => h('button', { class: 'targeta' + (fet === true ? ' feta' : ''), 'data-c': color(j.grup), onclick: () => location.hash = '#' + j.id }, h('span', { class: 'ic', 'aria-hidden': 'true' }, j.ic), h('b', {}, j.nom), h('span', {}, fet === true ? '✓ Fet!' : j.desc));
 // Els tres jocs del dia: sempre un de matemàtiques i dos de grups que van canviant
@@ -75,7 +78,7 @@ function premi(q) {
 // El dibuix de cadascú: un emoji o una samarreta («#fons-#ratlles»)
 const dibuix = ic => { if (ic[0] != '#') return ic; const [a, b] = ic.split('-'), F = 'M13 5L3 11l4 9 4-2v18h18V18l4 2 4-9L27 5c-1 4-4 5-7 5s-6-1-7-5z'; return h('span', { class: 'samarreta', html: `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="${F}" fill="${a}"/>${a == b ? '' : `<path d="M12.5 8h3v28h-3zM18.5 9h3v27h-3zM24.5 8h3v28h-3z" fill="${b}"/>`}<path d="${F}" fill="none" stroke="#10262e" stroke-width="2" stroke-linejoin="round"/></svg>` }) };
 let edita = null; // id de qui es canvia, o null si és algú de nou
-const entra = () => { D = carrega(); gent.toca(); aplica(); location.hash == '' ? ruta() : location.hash = '' };
+const entra = () => { delete llocs['']; D = carrega(); gent.toca(); aplica(); location.hash == '' ? ruta() : location.hash = '' };
 function qui() {
   frase = `Qui juga? ${gent.llista.map(x => x.nom).join(', ')}.`; edita = null;
   $('main').replaceChildren(h('h1', { tabindex: -1 }, 'Qui juga?'), h('p', { class: 'com' }, 'Toca el teu nom. Cadascú té els seus punts, el seu nivell i la seva mida de lletra.'),
@@ -123,7 +126,7 @@ function grup(g) {
 
 // Tots els jocs i exercicis en una sola pàgina
 function tots() {
-  const obre = (j, t) => { llistaY = scrollY; if (j.tipus) { D.tipus[j.id] = t; desa() } location.hash = '#' + j.id }, seccions = {};
+  const obre = (j, t) => { deLlista = true; if (j.tipus) { D.tipus[j.id] = t; desa() } location.hash = '#' + j.id }, seccions = {};
   const quants = JOCS.length, ex = JOCS.reduce((a, j) => a + (/-tot$/.test(j.id) ? 0 : j.tipus?.length || 0), 0);
   frase = `La llista sencera: ${quants} jocs i ${ex} exercicis. Toca el que vulguis per jugar-hi.`;
   const grups = Object.keys(GRUPS), cos = grups.map(g => { const t = h('h2', { tabindex: -1 }, `${GRUPS[g][0]} ${g}`); seccions[g] = t;
@@ -144,7 +147,7 @@ let tAmb; async function ambAlgu() {
 function juga(j) {
   const n = j.senseNivell ? 1 : D.nivells[j.id] || 1, g = ++generacio; temps.forEach(clearTimeout); temps = [];
   const inici = Date.now(); let acabat = false;
-  const canvia = d => { if (d) delete D.ritme[j.id]; D.nivells[j.id] = Math.max(1, Math.min(MAX, n + d)); desa(); juga(j); $('main').querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0) };
+  const canvia = (d, segueix) => { if (d) delete D.ritme[j.id]; D.nivells[j.id] = Math.max(1, Math.min(MAX, n + d)); desa(); juga(j); $('main').querySelector('h1').focus({ preventScroll: true }); const c = $('main').querySelector('.joc'); if (segueix && c.offsetHeight + c.offsetTop > innerHeight) c.scrollIntoView({ block: 'start' }); else scrollTo(0, 0) };
   const caixa = h('section', { class: 'joc' }), final = h('div');
   const boto = (t, f, c) => h('button', { class: c, onclick: f }, t);
   const tipus = j.tipus?.includes(D.tipus[j.id]) ? D.tipus[j.id] : undefined;
@@ -158,8 +161,8 @@ function juga(j) {
       desa(); frase = `${titol} ${t}${guany ? ' ' + guany.diu : ''}`; parla(frase);
       const sua = seguent > n ? `Et va molt bé! El següent serà una mica més difícil: nivell ${seguent}.` : seguent < n ? `El següent serà una mica més fàcil, per agafar-hi el ritme: nivell ${seguent}.` : '';
       if (sua) parla(`${frase} ${sua}`);
-      const ves = x => { if (x != seguent) delete D.ritme[j.id]; D.nivells[j.id] = x; desa(); canvia(x - n) }, altre = boto(seguent > n ? 'Som-hi, el següent' : 'Un altre', () => juga2(seguent), 'gran');
-      function juga2(x) { const e = D.ritme[j.id]; canvia(x - n); if (e) D.ritme[j.id] = e; desa() }
+      const ves = x => { if (x != seguent) delete D.ritme[j.id]; D.nivells[j.id] = x; desa(); canvia(x - n, true) }, altre = boto(seguent > n ? 'Som-hi, el següent' : 'Un altre', () => juga2(seguent), 'gran');
+      function juga2(x) { const e = D.ritme[j.id]; canvia(x - n, true); if (e) D.ritme[j.id] = e; desa() }
       final.replaceChildren(h('section', { class: 'joc', style: 'border:5px solid var(--be)' }, h('h2', { style: 'margin-top:0' }, titol), h('p', { class: 'com' }, t), guany && h('div', { class: 'premi' + (guany.festa ? ' festa' : '') }, guany.nodes), sua && h('p', { class: 'com' }, h('strong', {}, sua)),
         h('div', { class: 'fila', 'data-grup': true }, altre, seguent != n && boto(`Queda't al nivell ${n}`, () => ves(n)), !j.senseNivell && seguent <= n && n < MAX && boto('Més difícil', () => ves(n + 1)), seguent >= n && n > 1 && boto('Més fàcil', () => ves(n - 1)), boto('Un altre joc', () => location.hash = torna(j)))));
       altre.focus({ preventScroll: true }); final.scrollIntoView({ block: final.offsetHeight > innerHeight ? 'start' : 'center' }); escombra.reinicia();
@@ -174,7 +177,7 @@ function juga(j) {
   const quins = j.tipus && h('div', { class: 'nivells quins', hidden: true }, h('div', { 'data-grup': true }, [undefined, ...j.tipus].map(t => h('button', { 'aria-pressed': String(t == tipus), onclick: () => { D.tipus[j.id] = t; canvia(0) } }, t || 'Tots barrejats'))));
   const obreQ = j.tipus && h('button', { class: 'tria-nivell tria-quin', 'aria-expanded': 'false', onclick: () => { quins.hidden = !quins.hidden; obreQ.setAttribute('aria-expanded', String(!quins.hidden)) } }, 'Exercicis ▾', h('span', {}, tipus || 'Tots barrejats'));
   $('main').replaceChildren(h('h1', { tabindex: -1 }, `${j.ic} ${j.nom}`), com && h('p', { class: 'com' }, com) || '', ...(j.senseNivell ? [] : [h('div', { class: 'nivell', 'data-grup': true }, menys, obre, mes, obreQ), llista, quins || '']), caixa, final,
-    j.senseNivell ? '' : boto('Canvia\'l per un de nou', () => { if (D.auto && !acabat && Date.now() - inici > 60000) { const a = adapta(n, D.ritme[j.id], -1); canvia(a.n - n); D.ritme[j.id] = a.e; desa(); if (a.n < n) avisa('Te n\'he posat un de més fàcil.') } else canvia(0) }));
+    j.senseNivell ? '' : boto('Canvia\'l per un de nou', () => { if (D.auto && !acabat && Date.now() - inici > 60000) { const a = adapta(n, D.ritme[j.id], -1); canvia(a.n - n, true); D.ritme[j.id] = a.e; desa(); if (a.n < n) avisa('Te n\'he posat un de més fàcil.') } else canvia(0, true) }));
   j.munta(caixa, DIF[n - 1], k); escombra.reinicia();
 }
 
@@ -199,7 +202,7 @@ function ruta() {
   generacio++; temps.forEach(clearTimeout); sint?.cancel(); const id = location.hash.slice(1), j = JOCS.find(x => x.id == id), g = Object.keys(GRUPS)[id.match(/^g-(\d)$/)?.[1]];
   const c = j ? j.grup : g; if (c) arrel.dataset.c = color(c); else delete arrel.dataset.c;
   barra(); tancaSala(); j ? juga(j) : g ? grup(g) : id == 'tots' ? tots() : id == 'punts' && D.premis ? paginaPunts() : SALA && id == 'sala' ? obreSala($('main')) : id == 'opcions' ? opcions() : id == 'qui' && gent.llista.length ? qui() : id == 'nom' ? nom() : id == 'noms' ? noms() : (portada(), SALA && ambAlgu());
-  document.title = j || g ? `${j?.nom || g} · Cap clar` : 'Cap clar'; $('main').querySelector('h1').focus({ preventScroll: true }); scrollTo(0, id == 'tots' && llistaY || 0); if (!j && id != 'opcions') llistaY = null; escombra.reinicia();
+  document.title = j || g ? `${j?.nom || g} · Cap clar` : 'Cap clar'; $('main').querySelector('h1').focus({ preventScroll: true }); if (onEra === '' && id) delete llocs[id]; scrollTo(0, esLlista(id) && llocs[id] || 0); onEra = esLlista(id) ? id : null; if (!j && id != 'opcions') deLlista = false; escombra.reinicia();
 }
 
 // --- Tocs repetits: s'ignora el clic que arriba massa aviat. Normalment només si és al mateix botó o al mateix lloc (la pantalla pot haver
@@ -210,7 +213,7 @@ addEventListener('click', e => { if (!e.isTrusted || D.escombra) return; const b
 
 // --- Que el tauler no es mogui sota el dit: els avisos no s'encongeixen, i si algun creix es desplaça la pàgina el mateix
 let quiet = null;
-addEventListener('click', e => { const b = e.target.closest?.('.joc button'); quiet = null; if (!b) return; for (const x of b.closest('.joc').querySelectorAll('.nota')) if (x.offsetHeight) x.style.minHeight = x.getBoundingClientRect().height + 'px';
+addEventListener('click', e => { const b = e.target.closest?.('.joc button'); quiet = null; if (!b) return; for (const x of b.closest('.joc').querySelectorAll('.nota,.ll')) if (x.offsetHeight) x.style.minHeight = x.getBoundingClientRect().height + 'px';
   quiet = { b, dalt: b.getBoundingClientRect().top, y: scrollY } }, true);
 addEventListener('click', () => { if (!quiet?.b.isConnected || scrollY != quiet.y) return; const d = quiet.b.getBoundingClientRect().top - quiet.dalt; if (Math.abs(d) > .5) scrollBy(0, d) });
 

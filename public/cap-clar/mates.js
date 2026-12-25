@@ -1,5 +1,5 @@
 // Exercicis de matemàtiques, per temes. Cada un: [nom, nivell mínim, nivell màxim (quan surten barrejats), n => pregunta]
-import { ent, tria, barreja, vora } from './logica.js?v=18';
+import { ent, tria, barreja, vora } from './logica.js?v=19';
 export const S = (n, a, b) => Math.round(a + (b - a) * (n - 1) / 14); // de a (nivell 1) a b (nivell 15)
 export const f = x => { const s = Math.abs(+x.toFixed(6)).toString().split('.'); if (s[0].length > 4) s[0] = s[0].replace(/\B(?=(\d{3})+$)/g, '.'); return (x < 0 && +x.toFixed(6) ? '−' : '') + s.join(',') };
 export const quants = n => n < 4 ? 3 : n < 10 ? 4 : 6;
