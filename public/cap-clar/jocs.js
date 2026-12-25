@@ -1,6 +1,7 @@
 // Els jocs. Cadascun: munta(caixa, nivell, k), on k = { diu, acaba, espera, llegeix }.
-import * as L from './logica.js?v=2';
-import { CONVERSES } from './dades.js?v=2';
+import * as L from './logica.js?v=3';
+import * as G from './figures.js?v=3';
+import { CONVERSES } from './dades.js?v=3';
 export function h(tag, a = {}, ...fills) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(a)) if (k.startsWith('on')) e[k] = v; else if (k == 'html') e.innerHTML = v; else if (k == 'style') e.style.cssText = v; else if (v !== null && v !== false && v !== undefined) e.setAttribute(k, v === true ? '' : v);
@@ -302,6 +303,61 @@ function margarida(caixa, n, k) {
   caixa.replaceChildren(enunciat(q), flor, linia, nota, h('div', { class: 'xifres' }, [bs.slice(0, 9), bs.slice(9, 18), bs.slice(18)].map(l => h('div', { class: 'xifres', style: 'grid-column:1/-1;margin:0', 'data-grup': true }, l)))); pinta(); k.llegeix(`${q}. Tria una lletra. Cada error fa caure un pètal.`);
 }
 
+// --- Geometria: dibuixos
+const svg = (v, dins, nom) => h('span', { class: 'dibuix', html: `<svg viewBox="${v}" role="img" aria-label="${nom || 'Figura'}">${dins}</svg>` });
+const quadrets = (p, max = 0, posa = () => '', nom) => { const w = Math.max(max, ...p.map(c => c[0] + 1)), H = Math.max(max, ...p.map(c => c[1] + 1)), m = Math.max(w, H), dx = (m - Math.max(...p.map(c => c[0] + 1))) / 2, dy = (m - Math.max(...p.map(c => c[1] + 1))) / 2;
+  return svg(`-.1 -.1 ${m + .2} ${m + .2}`, p.map(([x, y], i) => `<rect x="${x + dx}" y="${y + dy}" width="1" height="1" class="cel"/>${posa(i, x + dx + .5, y + dy + .5)}`).join(''), nom) };
+const figures = (ops, max, bona) => ops.map((p, i) => ({ nodes: [quadrets(p, max, undefined, `Figura ${i + 1}`)], nom: `Figura ${i + 1}`, val: G.clau(p) }));
+const gran = l => Math.max(...l.flat(2)) + 1;
+const cubSvg = (a) => { const s = a.length, H = a[0][0], c = .866, P = (x, y, z) => `${((x - y) * c).toFixed(2)},${((x + y) / 2 - z).toFixed(2)}`, o = [];
+  for (let x = 0; x < s; x++) for (let y = 0; y < s; y++) for (let z = 0; z < a[x][y]; z++) o.push([x, y, z]); o.sort((p, q) => p[0] + p[1] + p[2] - q[0] - q[1] - q[2]);
+  return svg(`${-s * c - .1} ${-H - .1} ${2 * s * c + .2} ${s + H + .2}`, o.map(([x, y, z]) => `<polygon class="dalt" points="${P(x, y, z + 1)} ${P(x + 1, y, z + 1)} ${P(x + 1, y + 1, z + 1)} ${P(x, y + 1, z + 1)}"/><polygon class="esq" points="${P(x, y + 1, z + 1)} ${P(x + 1, y + 1, z + 1)} ${P(x + 1, y + 1, z)} ${P(x, y + 1, z)}"/><polygon class="dre" points="${P(x + 1, y, z + 1)} ${P(x + 1, y + 1, z + 1)} ${P(x + 1, y + 1, z)} ${P(x + 1, y, z)}"/>`).join(''), 'Cubs apilats') };
+function formaSvg([tipus, p, et, forat]) {
+  if (tipus == 'quadrets') return quadrets(p);
+  const w = Math.max(...p.map(c => c[0])), H = Math.max(...p.map(c => c[1])), k = 200 / Math.max(w, H), pt = l => 'M' + l.map(([x, y]) => `${(x * k).toFixed(1)} ${(y * k).toFixed(1)}`).join('L') + 'Z', D = { n: [0, -16, 'middle'], s: [0, 20, 'middle'], e: [10, 0, 'start'], w: [-10, 0, 'end'], ne: [12, -12, 'start'], sw: [4, 20, 'middle'], se: [-4, 20, 'middle'] };
+  return svg(`-72 -40 ${w * k + 144} ${H * k + 80}`, `<path class="forma" fill-rule="evenodd" d="${pt(p)}${forat ? pt(forat) : ''}"/>` + et.map(([t, x, y, d]) => `<text x="${x * k + D[d][0]}" y="${y * k + D[d][1]}" text-anchor="${D[d][2]}" dominant-baseline="central">${t}</text>`).join(''), 'Figura amb mides: ' + et.map(e => e[0]).join(', '));
+}
+const FORMES = { cercle: '<circle r="10"/>', quadrat: '<rect x="-9" y="-9" width="18" height="18"/>', triangle: '<path d="M0-11L11 8H-11Z"/>', creu: '<path d="M-4-11H4V-4H11V4H4V11H-4V4H-11V-4H-4Z"/>', estrella: '<path d="M0-12L3.5-4L12-3.5L5.5 2L7.5 10.5L0 6L-7.5 10.5L-5.5 2L-12-3.5L-3.5-4Z"/>', fletxa: '<path d="M0-12L9-1H4V11H-4V-1H-9Z"/>' };
+const LLOCS = { 1: [[0, 0]], 2: [[-13, 0], [13, 0]], 3: [[0, -12], [-13, 11], [13, 11]], 4: [[-12, -12], [12, -12], [-12, 12], [12, 12]] };
+const PLE = ['sense pintar', 'gris', 'pintat'];
+const celSvg = x => svg('-28 -28 56 56', LLOCS[x.quant].map(([a, b]) => `<g class="p${x.ple}" transform="translate(${a} ${b}) rotate(${x.gir}) scale(${(x.quant == 1 ? 1.9 : .95) * [.42, .7, 1][x.mida]})">${FORMES[x.forma]}</g>`).join(''), `${x.quant} ${x.forma}, ${PLE[x.ple]}, ${['petit', 'mitjà', 'gran'][x.mida]}${x.gir ? `, girat ${x.gir} graus` : ''}`);
+const OPF = '--ample:5.4rem';
+
+const girada = (c, n, k) => preguntes(c, k, 5, () => { const x = G.girada(n), m = gran([x.p, ...x.ops]); return { cap: [enunciat('Quina és aquesta mateixa figura, però girada?'), h('div', { class: 'model' }, quadrets(x.p, m))], llegeix: 'Quina és la mateixa figura, però girada?' + (x.mirall ? ' Compte amb les que són com en un mirall.' : ''), ops: figures(x.ops, m), bona: x.bona, classe: 'opcions fig', estil: OPF } });
+const encaixa = (c, n, k) => preguntes(c, k, 5, () => { const x = G.encaixa(n), m = gran(x.ops), f = new Set(x.forat.map(String)), ple = []; for (let a = 0; a < x.N; a++) for (let b = 0; b < x.N; b++) if (!f.has(`${a},${b}`)) ple.push([a, b]);
+  return { cap: [enunciat(x.girar ? 'Quina peça tapa el forat? L\'hauràs de girar.' : 'Quina peça tapa el forat?'), h('div', { class: 'model' }, svg(`-.15 -.15 ${x.N + .3} ${x.N + .3}`, ple.map(([a, b]) => `<rect x="${a}" y="${b}" width="1" height="1" class="cel"/>`).join('') + x.forat.map(([a, b]) => `<rect x="${a}" y="${b}" width="1" height="1" class="buit"/>`).join('') + `<rect width="${x.N}" height="${x.N}" class="marc"/>`, 'Quadrat amb un forat'))], llegeix: 'Quina peça tapa el forat?', ops: figures(x.ops, m), bona: x.bona, classe: 'opcions fig', estil: OPF } });
+const cubs = (c, n, k) => preguntes(c, k, 5, () => { const x = G.cubs(n); return { cap: [enunciat(x.q), h('div', { class: 'model ample' }, cubSvg(x.a))], llegeix: x.q, ops: text(x.ops), bona: x.bona, estil: '--ample:6rem', explica: x.amagats && x.q.includes('total') ? `N'hi ha ${x.amagats} que no es ${x.amagats == 1 ? 'veu' : 'veuen'}.` : '' } });
+const mesura = (c, n, k) => preguntes(c, k, 5, () => { const x = G.mesura(n); return { cap: [enunciat(x.q), h('div', { class: 'model ample' }, formaSvg(x.dib))], llegeix: x.q, ops: text(x.ops), bona: x.bona, estil: '--ample:7rem' } });
+const cub = (c, n, k) => preguntes(c, k, 5, () => { const x = G.cub(n); if (x.figures) { const m = gran(x.ops); return { cap: [enunciat(x.q)], llegeix: x.q, ops: figures(x.ops, m), bona: x.bona, classe: 'opcions fig', estil: '--ample:6.5rem' } }
+  return { cap: [enunciat(x.q), h('div', { class: 'model ample' }, quadrets(x.p, 0, (i, a, b) => `<text x="${a}" y="${b}" font-size=".6" text-anchor="middle" dominant-baseline="central">${x.ic[i]}</text>`, 'Cub desplegat'))], llegeix: 'Imagina que pleguem el cub. Quina cara queda a l\'altra banda?', ops: x.ops.map(o => ({ nodes: [h('span', { class: 'em' }, o)], nom: 'Dibuix ' + o, val: o })), bona: x.bona, estil: '--ample:5rem' } });
+const matriu = (c, n, k) => preguntes(c, k, 5, () => { const x = G.matriu(n); return { cap: [enunciat('Quina figura va al requadre buit?'), h('div', { class: 'matriu' }, x.g.map((y, i) => i < 8 ? celSvg(y) : h('span', { class: 'dibuix falta' }, '?')))], llegeix: 'Quina figura va al requadre buit?', ops: x.ops.map((o, i) => ({ nodes: [celSvg(o)], val: JSON.stringify(o) })), bona: x.bona, classe: 'opcions fig', estil: OPF } });
+const balances = (c, n, k) => preguntes(c, k, 5, () => { const x = G.balances(n); return { cap: [h('div', { class: 'balances' }, x.linies.map(l => h('p', {}, l))), enunciat(x.q, 'numero')], llegeix: 'Cada dibuix val sempre el mateix número. Quant fa l\'última suma?', ops: text(x.ops), bona: x.bona, estil: '--ample:6rem' } });
+
+const EIX = { v: 'La ratlla gruixuda és un mirall. Pinta l\'altra banda.', h: 'La ratlla gruixuda és un mirall. Pinta la part de baix.', creu: 'Hi ha dos miralls. Pinta les tres parts que falten.', diag: 'El mirall és la diagonal grisa. Pinta l\'altra banda.', volta: 'Aquí no hi ha mirall: imagina que el dibuix fa mitja volta sencera, i pinta com queda a l\'altra banda.' };
+function simetria(caixa, n, k) {
+  const { N, tipus, fix, dona, sol } = G.simetria(n), t = sol.map((_, i) => +dona.has(i)), falten = sol.filter((v, i) => v && !fix[i]).length; let pistes = 0, errors = 0; const nota = h('p', { class: 'nota info' }, EIX[tipus]);
+  const M = N / 2, v = 'v creu volta'.includes(tipus), hz = 'h creu'.includes(tipus);
+  const bs = sol.map((_, i) => { const x = i % N, y = Math.floor(i / N); return h('button', { disabled: fix[i], class: [fix[i] && 'fix', v && x == M - 1 && 'vd', hz && y == M - 1 && 'vb', tipus == 'diag' && x == y && 'eix'].filter(Boolean).join(' '), onclick: () => { t[i] = 1 - t[i]; if (t[i] && !sol[i]) errors++; pinta() } }) });
+  const pinta = () => { bs.forEach((b, i) => { b.classList.toggle('ple', !!t[i]); b.setAttribute('aria-label', `Fila ${Math.floor(i / N) + 1}, columna ${i % N + 1}: ${t[i] ? 'pintat' : 'buit'}`) }); if (sol.every((v, i) => v == t[i])) { bs.forEach(b => b.disabled = true); k.acaba('Simetria perfecta.', undefined, L.nota((pistes + errors) / falten, .1, .5)) } };
+  const files = []; for (let y = 0; y < N; y++) files.push(h('div', { 'data-grup': true }, bs.slice(y * N, y * N + N)));
+  const mal = () => sol.map((v, i) => v == t[i] ? -1 : i).filter(i => i >= 0);
+  caixa.replaceChildren(nota, h('div', { class: 'files sud sim', style: `--c:${N};--max:${Math.min(600, N * 80)}px` }, files), h('div', { class: 'fila', 'data-grup': true }, h('button', { onclick: () => { const l = mal(); if (l.length) { pistes++; const i = tria(l); t[i] = sol[i]; pinta() } } }, 'Una pista'),
+    h('button', { onclick: () => { const s = mal().filter(i => t[i]).length, f = mal().length - s; nota.className = 'nota ' + (s ? 'mal' : 'info'); nota.textContent = s ? `✗ ${s == 1 ? 'Hi ha un quadret pintat que sobra' : `Hi ha ${s} quadrets pintats que sobren`}.` : `De moment, tot bé. ${f == 1 ? 'En falta 1' : `En falten ${f}`}.` } }, 'Comprova'))); pinta(); k.llegeix(EIX[tipus]);
+}
+
+function quiesqui(caixa, n, k) {
+  const x = G.quiesqui(n), t = x.files.map(f => f.map(() => -1)), fixes = new Set(); let ajuda = 0, fi = false; const nota = h('p', { class: 'nota info' }, 'Toca les caselles de la taula fins que digui el que toca.');
+  const pistes = h('ol', { class: 'pistes' }, x.pistes.map(p => { const b = h('button', { 'aria-pressed': 'false', onclick: () => { const s = b.getAttribute('aria-pressed') != 'true'; prem(b, s) } }, p); return h('li', { 'data-grup': true }, b) }));
+  const bs = t.map((f, y) => f.map((_, c) => h('button', { onclick: () => { t[y][c] = t[y][c] + 1 >= x.m ? -1 : t[y][c] + 1; pinta() } })));
+  const pinta = () => { bs.forEach((f, y) => f.forEach((b, c) => { const v = t[y][c]; b.textContent = v < 0 ? '?' : G.CATS[c].v[v]; b.disabled = fi || fixes.has(`${y},${c}`); b.classList.toggle('be', fixes.has(`${y},${c}`)); b.classList.toggle('repe', v >= 0 && t.filter(f => f[c] == v).length > 1); b.setAttribute('aria-label', `Seient ${y + 1}, ${G.CATS[c].nom}: ${v < 0 ? 'per omplir' : G.CATS[c].v[v]}`) }));
+    if (!fi && t.every((f, y) => f.every((v, c) => v == x.files[y][c]))) { fi = true; pinta(); k.acaba('Has descobert qui és qui.', undefined, L.nota(ajuda, 0, x.k * x.m / 3)) } };
+  const comprova = () => { const p = t.flat().filter(v => v >= 0).length, m = t.reduce((s, f, y) => s + f.filter((v, c) => v >= 0 && v != x.files[y][c]).length, 0); if (m) ajuda += .5; nota.className = 'nota ' + (m ? 'mal' : 'be'); nota.textContent = m ? `✗ ${m == 1 ? 'Hi ha una casella que no va bé' : `Hi ha ${m} caselles que no van bé`}.` : p ? '✓ De moment, tot bé.' : 'Encara no has omplert res.' };
+  const pista = () => { const l = x.files.flatMap((f, y) => f.map((v, c) => t[y][c] == v ? null : [y, c])).filter(Boolean); if (!l.length) return; ajuda++; const [y, c] = tria(l); t[y][c] = x.files[y][c]; fixes.add(`${y},${c}`); pinta() };
+  caixa.replaceChildren(enunciat(`${x.m} persones seuen de costat. Qui és qui?`), h('p', {}, 'El seient 1 és el de l\'esquerra. Pots tocar una pista per marcar-la.'), pistes, nota,
+    h('div', { class: 'taulaq', style: `--c:${x.k}` }, h('div', {}, h('span'), G.CATS.slice(0, x.k).map(c => h('strong', {}, c.nom))), bs.map((f, y) => h('div', { 'data-grup': true }, h('strong', {}, String(y + 1)), f))),
+    h('div', { class: 'fila', 'data-grup': true }, h('button', { onclick: comprova }, 'Comprova'), h('button', { onclick: pista }, 'Una pista'))); pinta(); k.llegeix(x.pistes.join(' '));
+}
+
 export const JOCS = [
   { id: 'parelles', grup: 'Memòria', ic: '🃏', nom: 'Parelles', desc: 'Troba les cartes iguals', com: 'Gira les cartes de dues en dues i troba les que fan parella.', munta: parelles },
   { id: 'compra', grup: 'Memòria', ic: '🛒', nom: 'La llista', desc: 'Recorda unes quantes coses', com: 'Mira la llista tanta estona com vulguis i després tria el que hi havia.', munta: compra },
@@ -321,15 +377,24 @@ export const JOCS = [
   { id: 'series', grup: 'Números', ic: '🔢', nom: 'Quin ve després?', desc: 'Descobreix com continua', com: 'Els números segueixen una regla. Quin és el següent?', munta: (c, n, k) => preguntes(c, k, 5, () => { const x = L.serie(n); return { cap: [enunciat(x.s.join(' · ') + ' · ?', 'numero')], llegeix: `Quin número ve després? ${x.s.join(', ')}`, ops: text(x.ops), bona: x.bona, estil: '--ample:6rem' } }) },
   { id: 'rellotge', grup: 'Números', ic: '🕓', nom: 'El rellotge', desc: 'Llegeix les agulles', com: n => n > 10 ? 'El rellotge es veu en un mirall: tot és girat.' : 'Mira el rellotge i tria l\'hora.', munta: (c, n, k) => preguntes(c, k, 5, () => { const x = L.rellotge(n); return { cap: [h('div', { html: rellotgeSvg(x.m, x.xifres, x.mirall) }), enunciat((x.mirall ? 'Aquest rellotge es veu en un mirall. ' : '') + x.q)], llegeix: x.q, ops: text(x.ops), bona: x.bona, estil: n == 5 || n == 6 ? '--ample:13rem' : '--ample:7rem' } }) },
   { id: 'endreca', grup: 'Números', ic: '📶', nom: 'Endreça', desc: 'Del més petit al més gran', com: 'Toca\'ls en ordre, d\'un en un.', munta: endreca },
-  { id: 'diferent', grup: 'Atenció i lògica', ic: '👀', nom: 'El diferent', desc: 'Un no és igual que els altres', com: 'Tots són iguals menys un. Toca\'l.', munta: (c, n, k) => preguntes(c, k, 5, () => {
+  { id: 'diferent', grup: 'Lògica', ic: '👀', nom: 'El diferent', desc: 'Un no és igual que els altres', com: 'Tots són iguals menys un. Toca\'l.', munta: (c, n, k) => preguntes(c, k, 5, () => {
     const x = L.diferent(n), col = x.k <= 4 ? 2 : x.k <= 9 ? 3 : x.k <= 16 ? 4 : x.k <= 30 ? 5 : 6; const d = v => x.angle ? h('span', { style: 'display:contents', html: `<svg viewBox="-50 -50 100 100"><path transform="rotate(${v})" d="M0 -46L26 -8H10V46H-10V-8H-26Z" fill="currentColor"/></svg>` }) : v;
     return { cap: [enunciat('Quin és diferent?')], llegeix: 'Quin és diferent?', ops: Array.from({ length: x.k }, (_, i) => ({ nodes: [d(i == x.i ? x.b : x.a)], nom: `Dibuix ${i + 1}`, val: i })), bona: x.i, classe: 'graella dif', estil: `--c:${col};max-width:${col * 120}px` } }) },
-  { id: 'sudoku', grup: 'Atenció i lògica', ic: '🧩', nom: 'Sudoku', desc: 'De quatre caselles a nou', com: 'Omple les caselles sense repetir cap número a la mateixa fila, columna o requadre.', munta: sudoku },
-  { id: 'ratlla', grup: 'Atenció i lògica', ic: '🔴', nom: 'Quatre en ratlla', desc: 'Contra l\'ordinador', com: 'Posa quatre fitxes teves seguides: de costat, amunt o en diagonal.', munta: ratlla },
-  { id: 'codi', grup: 'Atenció i lògica', ic: '🔐', nom: 'El codi secret', desc: 'Descobreix-lo amb pistes', com: 'Fes proves: cada vegada et direm quants dibuixos has encertat.', munta: codi },
-  { id: 'torres', grup: 'Atenció i lògica', ic: '🗼', nom: 'Les torres', desc: 'Mou les peces d\'un pal a l\'altre', com: 'Mou les peces d\'una en una. Una de gran no pot anar mai sobre una de petita.', munta: torres },
-  { id: 'lliscant', grup: 'Atenció i lògica', ic: '🔀', nom: 'Trencaclosques', desc: 'Posa els números en ordre', com: 'Fes lliscar les peces fins que els números quedin en ordre, amb el forat al final.', munta: lliscant },
-  { id: 'llums', grup: 'Atenció i lògica', ic: '🔦', nom: 'Apaga els llums', desc: 'Cada toc en canvia uns quants', com: 'Cada toc canvia el llum que toques i els que té a dalt, a baix i als costats.', munta: llums },
-  { id: 'quadres', grup: 'Atenció i lògica', ic: '🔲', nom: 'Quadres amagats', desc: 'Pinta seguint els números', com: 'Pinta tants quadres seguits com diuen els números de cada fila i de cada columna.', munta: quadres },
+  { id: 'sudoku', grup: 'Lògica', ic: '🧩', nom: 'Sudoku', desc: 'De quatre caselles a nou', com: 'Omple les caselles sense repetir cap número a la mateixa fila, columna o requadre.', munta: sudoku },
+  { id: 'ratlla', grup: 'Lògica', ic: '🔴', nom: 'Quatre en ratlla', desc: 'Contra l\'ordinador', com: 'Posa quatre fitxes teves seguides: de costat, amunt o en diagonal.', munta: ratlla },
+  { id: 'codi', grup: 'Lògica', ic: '🔐', nom: 'El codi secret', desc: 'Descobreix-lo amb pistes', com: 'Fes proves: cada vegada et direm quants dibuixos has encertat.', munta: codi },
+  { id: 'torres', grup: 'Lògica', ic: '🗼', nom: 'Les torres', desc: 'Mou les peces d\'un pal a l\'altre', com: 'Mou les peces d\'una en una. Una de gran no pot anar mai sobre una de petita.', munta: torres },
+  { id: 'lliscant', grup: 'Lògica', ic: '🔀', nom: 'Trencaclosques', desc: 'Posa els números en ordre', com: 'Fes lliscar les peces fins que els números quedin en ordre, amb el forat al final.', munta: lliscant },
+  { id: 'llums', grup: 'Lògica', ic: '🔦', nom: 'Apaga els llums', desc: 'Cada toc en canvia uns quants', com: 'Cada toc canvia el llum que toques i els que té a dalt, a baix i als costats.', munta: llums },
+  { id: 'quadres', grup: 'Lògica', ic: '🔲', nom: 'Quadres amagats', desc: 'Pinta seguint els números', com: 'Pinta tants quadres seguits com diuen els números de cada fila i de cada columna.', munta: quadres },
+  { id: 'matriu', grup: 'Lògica', ic: '🔷', nom: 'La figura que falta', desc: 'Descobreix la regla del dibuix', com: 'Mira com canvien les figures de costat i de dalt a baix. Quina falta?', munta: matriu },
+  { id: 'balances', grup: 'Lògica', ic: '🍋', nom: 'Quant val cada dibuix?', desc: 'Sumes amb fruites i estrelles', com: 'Cada dibuix val sempre el mateix número. Descobreix-lo amb les sumes.', munta: balances },
+  { id: 'quiesqui', grup: 'Lògica', ic: '🔎', nom: 'Qui és qui', desc: 'Lliga caps amb les pistes', com: 'Llegeix les pistes i descobreix on seu cadascú, què beu, què té...', munta: quiesqui },
+  { id: 'girada', grup: 'Geometria', ic: '🔄', nom: 'Figures girades', desc: 'Troba la mateixa, girada', com: n => n > 5 ? 'Busca la mateixa figura girada. Compte: n\'hi ha que són com en un mirall, i no valen.' : 'Busca la mateixa figura, però girada.', munta: girada },
+  { id: 'encaixa', grup: 'Geometria', ic: '🧱', nom: 'La peça que encaixa', desc: 'Quina tapa el forat?', com: n => n > 6 ? 'Tria la peça que tapa el forat. La pots girar, però no capgirar-la com en un mirall.' : 'Tria la peça que tapa el forat justa.', munta: encaixa },
+  { id: 'simetria', grup: 'Geometria', ic: '🦋', nom: 'El mirall', desc: 'Completa el dibuix simètric', com: 'Toca els quadrets que falten perquè el dibuix quedi simètric.', munta: simetria },
+  { id: 'cubs', grup: 'Geometria', ic: '📦', nom: 'Compta els cubs', desc: 'També els que no es veuen', com: 'Compta els cubs. A sota de cada cub sempre n\'hi ha d\'altres fins a terra.', munta: cubs },
+  { id: 'cub', grup: 'Geometria', ic: '🎲', nom: 'El cub desplegat', desc: 'Imagina\'t com es plega', com: 'Imagina que retalles el dibuix i el plegues per fer un cub.', munta: cub },
+  { id: 'mesura', grup: 'Geometria', ic: '📐', nom: 'Mesura', desc: 'Àrees, vores i angles', com: 'Mira les mides del dibuix i fes el compte.', munta: mesura },
   { id: 'converses', grup: 'Per parlar', ic: '☕', nom: 'Fem-la petar', desc: 'Preguntes per recordar i explicar', com: 'No hi ha respostes bones ni dolentes. Serveix per parlar amb algú o en grup.', munta: converses, senseNivell: true },
 ];

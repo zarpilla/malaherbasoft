@@ -1,11 +1,11 @@
 // Lògica pura (sense pantalla): es pot provar amb Node (eines/cap-clar/prova.mjs).
-import { DIBUIXOS, PARAULES, NOM, PROPERES, DITES, CULTURA, CAPITALS } from './dades.js?v=2';
+import { DIBUIXOS, PARAULES, NOM, PROPERES, DITES, CULTURA, CAPITALS } from './dades.js?v=3';
 export const MAX = 15;
 export const ent = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 export const tria = l => l[ent(0, l.length - 1)];
 export const barreja = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = ent(0, i);[l[i], l[j]] = [l[j], l[i]] } return l };
 export const TOTS = Object.entries(DIBUIXOS).flatMap(([cat, l]) => l.map(x => ({ ...x, cat })));
-const vora = (r, n, min = 0) => { // opcions numèriques a prop de la bona
+export const vora = (r, n, min = 0) => { // opcions numèriques a prop de la bona
   const s = new Set([r]); const d = Math.max(3, Math.round(Math.abs(r) * .12));
   for (let i = 0; s.size < n; i++) { const x = r + (Math.random() < .35 && Math.abs(r) > 25 ? tria([-10, 10]) : ent(-d - i, d + i)); if (x >= min) s.add(x) }
   return [...s].sort((a, b) => a - b);

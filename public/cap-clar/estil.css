@@ -97,3 +97,16 @@ footer{margin-top:3rem;color:var(--suau)}
 .quadres>div{grid-template-columns:minmax(0,var(--pf)) repeat(var(--c),minmax(0,1fr))}.quadres span{display:flex;align-items:center;justify-content:flex-end;padding-right:.3em;font-weight:700;font-size:min(calc(100cqw/(var(--c) + var(--p))*.5),24px);line-height:1.1;white-space:nowrap}.quadres>div:first-child span{flex-direction:column;padding:0 0 .2em;align-items:center}.quadres button{color:var(--suau)}.quadres .ple{background:var(--tinta)}.quadres .fet{color:var(--be);text-decoration:underline}
 .flor svg{display:block;width:min(100%,230px);margin:0 auto .5rem}
 .intent:last-child{margin-bottom:1rem}
+.dibuix{display:block}.dibuix svg{display:block;width:100%;height:100%;max-height:340px}
+.cel{fill:var(--fort);stroke:var(--paper);stroke-width:.07}.buit{fill:var(--tria);stroke:var(--sobretria);stroke-width:.03;stroke-dasharray:.12 .1}.marc{fill:none;stroke:var(--tinta);stroke-width:.12}
+.model{width:min(100%,230px);margin:0 auto 1.2rem}.model.ample{width:min(100%,360px)}
+.fig button{padding:8px;display:grid;place-items:center}.fig .dibuix{width:min(100%,130px);aspect-ratio:1}
+.fig .be .cel{fill:var(--be)}.fig .mal .cel{fill:var(--mal)}
+.dalt{fill:#ffe08a}.esq{fill:#e0a13a}.dre{fill:#a96a17}.dalt,.esq,.dre{stroke:#2b1a04;stroke-width:.04;stroke-linejoin:round}
+.forma{fill:var(--tria);stroke:var(--tinta);stroke-width:4;stroke-linejoin:round}.model text{font-weight:700;fill:var(--tinta)}.forma~text{font-size:22px}
+.matriu{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:min(100%,360px);margin:0 auto 1.2rem}.matriu .dibuix{border:2px solid var(--vora);border-radius:8px;aspect-ratio:1}.matriu .falta{display:grid;place-items:center;font-size:2.4rem;font-weight:700;background:var(--tria);color:var(--sobretria)}
+.dibuix g{stroke:currentColor;stroke-width:2;stroke-linejoin:round}.p0{fill:none}.p1{fill:currentColor;fill-opacity:.35}.p2{fill:currentColor}
+.balances{font-size:1.5rem;font-weight:700;border-bottom:4px solid var(--vora);margin-bottom:1rem}.balances p{max-width:none}
+.sim .ple{background:var(--fort)}.sim .eix{background:var(--vora)}
+.pistes{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:8px}.pistes button{width:100%;text-align:left;font-weight:400;min-height:52px}
+.taulaq{margin-bottom:1rem}.taulaq>div{display:grid;grid-template-columns:1.6rem repeat(var(--c),minmax(0,1fr));gap:6px;align-items:center;margin-bottom:6px;text-align:center}.taulaq button{padding:.3em 2px;font-size:min(1.05rem,calc((min(100vw,900px) - 90px)/var(--c)/3.5));overflow-wrap:normal}.taulaq strong{font-size:min(1rem,24px)}.taulaq .repe{border-style:dashed;border-color:var(--mal)}

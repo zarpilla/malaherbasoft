@@ -1,7 +1,7 @@
 // Portada, opcions, mida de lletra, lectura en veu alta i maneres de fer servir la web amb dificultats de mobilitat.
-import { h, JOCS } from './jocs.js?v=2';
-import { adapta } from './logica.js?v=2';
-import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=2';
+import { h, JOCS } from './jocs.js?v=3';
+import { adapta } from './logica.js?v=3';
+import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=3';
 // Jugar amb algú: apagat fins que el servidor (cap-clar-servidor/) sigui en marxa i nginx hi arribi
 const SALA = false;
 const KEY = 'cap-clar-v1', MIDES = [18, 22, 27, 33, 40], $ = i => document.getElementById(i), arrel = document.documentElement;
@@ -32,7 +32,7 @@ const targeta = j => h('button', { class: 'targeta', onclick: () => location.has
 function portada() {
   const d = new Date(), data = d.toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), hora = d.getHours();
   const grups = [...new Set(JOCS.map(j => j.grup))], dia = Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5);
-  const proposta = [0, 1, 2].map(i => { const l = JOCS.filter(j => j.grup == grups[(dia + i) % 4]); return l[Math.floor(dia / 4 + i) % l.length] });
+  const proposta = [0, 1, 2].map(i => { const l = JOCS.filter(j => j.grup == grups[(dia + i) % (grups.length - 1)]); return l[Math.floor(dia / (grups.length - 1) + i) % l.length] });
   const f = D.fets[avui()] || 0;
   frase = `${hora < 13 && hora > 5 ? 'Bon dia' : hora < 20 && hora > 5 ? 'Bona tarda' : 'Bona nit'}! Avui és ${data}.`;
   $('main').replaceChildren(h('h1', { tabindex: -1 }, 'Cap clar'), h('p', { class: 'com' }, frase, f ? ` Avui ja has acabat ${f} ${f == 1 ? 'joc' : 'jocs'}.` : ' Tria un joc i fes-lo sense pressa.'),
