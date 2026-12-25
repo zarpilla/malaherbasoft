@@ -1,11 +1,11 @@
 // Portada, opcions, mida de lletra, lectura en veu alta i maneres de fer servir la web amb dificultats de mobilitat.
-import { h, JOCS } from './jocs.js?v=3';
-import { adapta } from './logica.js?v=3';
-import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=3';
+import { h, JOCS, GRUPS } from './jocs.js?v=4';
+import { adapta } from './logica.js?v=4';
+import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=4';
 // Jugar amb algú: apagat fins que el servidor (cap-clar-servidor/) sigui en marxa i nginx hi arribi
 const SALA = false;
 const KEY = 'cap-clar-v1', MIDES = [18, 22, 27, 33, 40], $ = i => document.getElementById(i), arrel = document.documentElement;
-let D = { mida: 1, tema: 'clar', repetits: 300, escombra: 0, parat: 0, veu: false, nivells: {}, fets: {}, auto: true, ritme: {} };
+let D = { mida: 1, tema: 'clar', repetits: 300, escombra: 0, parat: 0, veu: false, nivells: {}, fets: {}, auto: true, ritme: {}, tipus: {} };
 try { D = { ...D, ...JSON.parse(localStorage.getItem(KEY) || '{}') } } catch { }
 const desa = () => { try { localStorage.setItem(KEY, JSON.stringify(D)) } catch { } };
 const NOMS = ['Molt fàcil', 'Molt fàcil', 'Fàcil', 'Fàcil', 'Mitjà', 'Mitjà', 'Difícil', 'Difícil', 'Molt difícil', 'Molt difícil', 'Expert', 'Expert', 'Expert', 'Geni', 'Geni'], MAX = NOMS.length;
@@ -22,23 +22,28 @@ const parla = t => { if (D.veu && veuCa()) parlaAra(t) };
 
 const mida = d => { D.mida = Math.max(0, Math.min(MIDES.length - 1, D.mida + d)); aplica(); barra() };
 function barra() {
-  const joc = location.hash.length > 2;
-  $('barra').replaceChildren(...[joc && h('button', { class: 'gran', onclick: () => location.hash = '' }, '← Inici'), h('span', { class: 'buit' }),
+  const joc = location.hash.length > 2, j = JOCS.find(x => '#' + x.id == location.hash);
+  $('barra').replaceChildren(...[joc && h('button', { class: 'gran', onclick: () => location.hash = j ? pagina(j.grup) : '' }, j ? '← Enrere' : '← Inici'), h('span', { class: 'buit' }),
     h('button', { 'aria-label': 'Lletra més petita', disabled: !D.mida, onclick: () => mida(-1) }, 'A −'), h('button', { 'aria-label': 'Lletra més gran', disabled: D.mida == MIDES.length - 1, onclick: () => mida(1), style: 'font-size:1.25rem' }, 'A +'),
     h('button', { onclick: () => parlaAra(frase) }, '🔊 Llegeix'), h('button', { onclick: () => location.hash = '#opcions' }, '⚙️ Opcions')].filter(Boolean));
 }
 
+const pagina = g => '#g-' + Object.keys(GRUPS).indexOf(g);
 const targeta = j => h('button', { class: 'targeta', onclick: () => location.hash = '#' + j.id }, h('span', { class: 'ic', 'aria-hidden': 'true' }, j.ic), h('b', {}, j.nom), h('span', {}, j.desc));
 function portada() {
   const d = new Date(), data = d.toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), hora = d.getHours();
-  const grups = [...new Set(JOCS.map(j => j.grup))], dia = Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5);
-  const proposta = [0, 1, 2].map(i => { const l = JOCS.filter(j => j.grup == grups[(dia + i) % (grups.length - 1)]); return l[Math.floor(dia / (grups.length - 1) + i) % l.length] });
+  const grups = Object.keys(GRUPS), dia = Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5);
+  const proposta = [0, 1, 2].map(i => { const g = i ? grups[1 + (dia + i) % (grups.length - 2)] : grups[0], l = JOCS.filter(j => j.grup == g); return l[(i ? Math.floor(dia / (grups.length - 2)) + i : dia) % l.length] });
   const f = D.fets[avui()] || 0;
   frase = `${hora < 13 && hora > 5 ? 'Bon dia' : hora < 20 && hora > 5 ? 'Bona tarda' : 'Bona nit'}! Avui és ${data}.`;
   $('main').replaceChildren(h('h1', { tabindex: -1 }, 'Cap clar'), h('p', { class: 'com' }, frase, f ? ` Avui ja has acabat ${f} ${f == 1 ? 'joc' : 'jocs'}.` : ' Tria un joc i fes-lo sense pressa.'),
     h('div', { id: 'amb' }), h('h2', {}, 'Per avui'), h('div', { class: 'targetes', 'data-grup': true }, proposta.map(targeta)),
-    ...grups.flatMap(g => [h('h2', {}, g), h('div', { class: 'targetes', 'data-grup': true }, JOCS.filter(j => j.grup == g).map(targeta))]),
+    h('h2', {}, 'Tots els jocs'), h('div', { class: 'targetes', 'data-grup': true }, grups.map(g => { const q = JOCS.filter(j => j.grup == g); return h('button', { class: 'targeta', onclick: () => location.hash = q.length > 1 ? pagina(g) : '#' + q[0].id }, h('span', { class: 'ic', 'aria-hidden': 'true' }, GRUPS[g][0]), h('b', {}, g), h('span', {}, q.length > 1 ? `${q.length} jocs. ${GRUPS[g][1]}` : GRUPS[g][1])) })),
     h('footer', {}, h('p', {}, 'Els nivells i les opcions es guarden només en aquest aparell.')));
+}
+
+function grup(g) {
+  frase = `${g}. Tria un joc.`; $('main').replaceChildren(h('h1', { tabindex: -1 }, `${GRUPS[g][0]} ${g}`), h('p', { class: 'com' }, GRUPS[g][1]), h('div', { class: 'targetes', 'data-grup': true }, JOCS.filter(j => j.grup == g).map(targeta)));
 }
 
 // La targeta de la sala només surt si el servidor respon
@@ -55,8 +60,9 @@ function juga(j) {
   const canvia = d => { if (d) delete D.ritme[j.id]; D.nivells[j.id] = Math.max(1, Math.min(MAX, n + d)); desa(); juga(j); $('main').querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0) };
   const caixa = h('section', { class: 'joc' }), final = h('div');
   const boto = (t, f, c) => h('button', { class: c, onclick: f }, t);
+  const tipus = j.tipus?.includes(D.tipus[j.id]) ? D.tipus[j.id] : undefined;
   const k = {
-    parla, llegeix: t => { frase = t; parla(t) }, espera: (f, ms) => temps.push(setTimeout(() => g == generacio && f(), ms)),
+    tipus,     parla, llegeix: t => { frase = t; parla(t) }, espera: (f, ms) => temps.push(setTimeout(() => g == generacio && f(), ms)),
     acaba: (t, titol = 'Molt ben fet!', nota = 0) => {
       acabat = true; let seguent = n;
       if (D.auto && !j.senseNivell) { const a = adapta(n, D.ritme[j.id], nota); seguent = a.n; D.nivells[j.id] = a.n; D.ritme[j.id] = a.e }
@@ -66,16 +72,19 @@ function juga(j) {
       const ves = x => { if (x != seguent) delete D.ritme[j.id]; D.nivells[j.id] = x; desa(); canvia(x - n) }, altre = boto(seguent > n ? 'Som-hi, el següent' : 'Un altre', () => juga2(seguent), 'gran');
       function juga2(x) { const e = D.ritme[j.id]; canvia(x - n); if (e) D.ritme[j.id] = e; desa() }
       final.replaceChildren(h('section', { class: 'joc', style: 'border:5px solid var(--be)' }, h('h2', { style: 'margin-top:0' }, titol), h('p', { class: 'com' }, t), sua && h('p', { class: 'com' }, h('strong', {}, sua)),
-        h('div', { class: 'fila', 'data-grup': true }, altre, seguent != n && boto(`Queda't al nivell ${n}`, () => ves(n)), !j.senseNivell && seguent <= n && n < MAX && boto('Més difícil', () => ves(n + 1)), seguent >= n && n > 1 && boto('Més fàcil', () => ves(n - 1)), boto('Un altre joc', () => location.hash = ''))));
+        h('div', { class: 'fila', 'data-grup': true }, altre, seguent != n && boto(`Queda't al nivell ${n}`, () => ves(n)), !j.senseNivell && seguent <= n && n < MAX && boto('Més difícil', () => ves(n + 1)), seguent >= n && n > 1 && boto('Més fàcil', () => ves(n - 1)), boto('Un altre joc', () => location.hash = j.senseNivell ? '' : pagina(j.grup)))));
       altre.focus({ preventScroll: true }); final.scrollIntoView({ block: 'center' }); escombra.reinicia();
     },
   };
   const com = typeof j.com == 'function' ? j.com(n) : j.com;
   // Triar el nivell: − i +, o obrir la llista i anar de dret al que es vulgui
   const llista = h('div', { class: 'nivells', hidden: true }, [...new Set(NOMS)].map(nom => h('div', { 'data-grup': true }, h('strong', {}, nom), NOMS.map((x, i) => x == nom && h('button', { 'aria-pressed': String(i + 1 == n), 'aria-label': `Nivell ${i + 1}, ${nom}`, onclick: () => canvia(i + 1 - n) }, String(i + 1))))));
-  const obre = h('button', { class: 'tria-nivell', 'aria-expanded': 'false', onclick: () => { llista.hidden = !llista.hidden; obre.setAttribute('aria-expanded', String(!llista.hidden)) } }, `Nivell ${n} de ${MAX} ▾`, h('span', {}, NOMS[n - 1]));
+  const obre = h('button', { class: 'tria-nivell', 'aria-expanded': 'false', onclick: () => { llista.hidden = !llista.hidden; obre.setAttribute('aria-expanded', String(!llista.hidden)) } }, `Nivell ${n} ▾`, h('span', {}, NOMS[n - 1]));
   const menys = h('button', { 'aria-label': 'Més fàcil', disabled: n == 1, onclick: () => canvia(-1) }, '−'), mes = h('button', { 'aria-label': 'Més difícil', disabled: n == MAX, onclick: () => canvia(1) }, '+');
-  $('main').replaceChildren(h('h1', { tabindex: -1 }, `${j.ic} ${j.nom}`), h('p', { class: 'com' }, com), ...(j.senseNivell ? [] : [h('div', { class: 'nivell', 'data-grup': true }, menys, obre, mes), llista]), caixa, final,
+  // Triar un exercici concret del tema, o tots barrejats
+  const quins = j.tipus && h('div', { class: 'nivells quins', hidden: true }, h('div', { 'data-grup': true }, [undefined, ...j.tipus].map(t => h('button', { 'aria-pressed': String(t == tipus), onclick: () => { D.tipus[j.id] = t; canvia(0) } }, t || 'Tots barrejats'))));
+  const obreQ = j.tipus && h('button', { class: 'tria-nivell tria-quin', 'aria-expanded': 'false', onclick: () => { quins.hidden = !quins.hidden; obreQ.setAttribute('aria-expanded', String(!quins.hidden)) } }, 'Exercicis ▾', h('span', {}, tipus || 'Tots barrejats'));
+  $('main').replaceChildren(h('h1', { tabindex: -1 }, `${j.ic} ${j.nom}`), com && h('p', { class: 'com' }, com) || '', ...(j.senseNivell ? [] : [h('div', { class: 'nivell', 'data-grup': true }, menys, obre, mes, obreQ), llista, quins || '']), caixa, final,
     j.senseNivell ? '' : boto('Canvia\'l per un de nou', () => { if (D.auto && !acabat && Date.now() - inici > 60000) { const a = adapta(n, D.ritme[j.id], -1); canvia(a.n - n); D.ritme[j.id] = a.e; desa(); if (a.n < n) avisa('Te n\'he posat un de més fàcil.') } else canvia(0) }));
   j.munta(caixa, n, k); escombra.reinicia();
 }
@@ -96,9 +105,9 @@ function opcions() {
 }
 
 function ruta() {
-  generacio++; temps.forEach(clearTimeout); sint?.cancel(); const id = location.hash.slice(1), j = JOCS.find(x => x.id == id);
-  barra(); tancaSala(); j ? juga(j) : SALA && id == 'sala' ? obreSala($('main')) : id == 'opcions' ? opcions() : (portada(), SALA && ambAlgu());
-  document.title = j ? `${j.nom} · Cap clar` : 'Cap clar'; scrollTo(0, 0); $('main').querySelector('h1').focus({ preventScroll: true }); escombra.reinicia();
+  generacio++; temps.forEach(clearTimeout); sint?.cancel(); const id = location.hash.slice(1), j = JOCS.find(x => x.id == id), g = Object.keys(GRUPS)[id.match(/^g-(\d)$/)?.[1]];
+  barra(); tancaSala(); j ? juga(j) : g ? grup(g) : SALA && id == 'sala' ? obreSala($('main')) : id == 'opcions' ? opcions() : (portada(), SALA && ambAlgu());
+  document.title = j || g ? `${j?.nom || g} · Cap clar` : 'Cap clar'; scrollTo(0, 0); $('main').querySelector('h1').focus({ preventScroll: true }); escombra.reinicia();
 }
 
 // --- Tocs repetits: s'ignora el clic que arriba massa aviat

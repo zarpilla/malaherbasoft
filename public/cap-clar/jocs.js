@@ -1,7 +1,9 @@
 // Els jocs. Cadascun: munta(caixa, nivell, k), on k = { diu, acaba, espera, llegeix }.
-import * as L from './logica.js?v=3';
-import * as G from './figures.js?v=3';
-import { CONVERSES } from './dades.js?v=3';
+import * as L from './logica.js?v=4';
+import * as G from './figures.js?v=4';
+import { CONVERSES } from './dades.js?v=4';
+import { MATES, perNivell } from './mates.js?v=4';
+import { LLENGUA, ENGINY } from './llengua.js?v=4';
 export function h(tag, a = {}, ...fills) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(a)) if (k.startsWith('on')) e[k] = v; else if (k == 'html') e.innerHTML = v; else if (k == 'style') e.style.cssText = v; else if (v !== null && v !== false && v !== undefined) e.setAttribute(k, v === true ? '' : v);
@@ -25,7 +27,7 @@ function preguntes(caixa, k, total, gen) {
         nota.className = 'nota be'; nota.textContent = '✓ Molt bé! ' + (p.explica || ''); seg.hidden = false; seg.focus({ preventScroll: true }); seg.scrollIntoView({ block: 'nearest' }); k.parla(nota.textContent);
       } else { errada = true; b.classList.add('mal'); b.disabled = true; nota.className = 'nota mal'; nota.textContent = '✗ Aquesta no és. Torna-ho a provar.'; k.parla(nota.textContent) }
     } }, o.nodes));
-    caixa.replaceChildren(h('p', {}, `Pregunta ${i} de ${total}`), ...p.cap, h('div', { class: p.classe || 'opcions', style: p.estil }, bs), nota, seg);
+    caixa.replaceChildren(h('p', {}, `Pregunta ${i} de ${total}${p.sobre ? ' · ' + p.sobre : ''}`), ...p.cap, h('div', { class: p.classe || 'opcions', style: p.estil }, bs), nota, seg);
     k.llegeix(p.llegeix); if (i > 1) caixa.scrollIntoView({ block: 'start' });
   };
   una();
@@ -358,25 +360,40 @@ function quiesqui(caixa, n, k) {
     h('div', { class: 'fila', 'data-grup': true }, h('button', { onclick: comprova }, 'Comprova'), h('button', { onclick: pista }, 'Una pista'))); pinta(); k.llegeix(x.pistes.join(' '));
 }
 
+// Exercicis de mates.js i llengua.js: cada tema és un joc, barrejat o d'un sol tipus (k.tipus)
+const digues = t => t.replace(/ = \?/g, '').replace(/ − /g, ' menys ').replace(/−/g, 'menys ').replace(/×/g, 'per').replace(/ : /g, ' dividit per ').replace(/\*|·/g, ' ').replace(/√/g, 'arrel quadrada de ').replace(/∛/g, 'arrel cúbica de ').replace(/²/g, ' al quadrat').replace(/³/g, ' al cub').replace(/(\d)\/(\d)/g, '$1 partit per $2');
+const llarg = l => Math.max(...l.map(x => x.length));
+const exercicis = (l, grup, t) => ({ id: t.id, grup, ic: t.ic, nom: t.nom, desc: t.desc, com: '', tipus: l.length < 40 ? l.map(x => x[0]) : null, munta: (c, n, k) => {
+  const fetes = new Set(), un = l.filter(x => x[0] == k.tipus); let abans;
+  preguntes(c, k, 5, () => {
+    let x, e, clau, v = 0; do { const op = un.length ? un : perNivell(l, n); e = tria(op); x = e[3](n); clau = x.q + x.bona + (x.dib || '') } while (++v < 40 && (fetes.has(clau) || v < 10 && !un.length && e[0] == abans)); fetes.add(clau); abans = e[0];
+    const m = llarg(x.ops); return { sobre: e[0], cap: [enunciat(x.q, x.q.length < 24 ? 'numero' : ''), x.dib ? h('div', { class: 'model ample', html: x.dib }) : ''], llegeix: digues(`${x.q} ${x.ops.join('; ')}`), ops: text(x.ops), bona: x.bona, explica: x.exp, estil: `--ample:${m > 24 ? 100 : m > 14 ? 16 : m > 8 ? 11 : 7}rem` } }) } });
+const TOT = (id, l, grup, desc) => exercicis(l.flatMap(t => t.l), grup, { id, ic: '🎁', nom: 'De tot una mica', desc });
+export const GRUPS = { Matemàtiques: ['🧮', 'Comptes, fraccions, problemes, equacions...'], Llengua: ['✍️', 'Paraules, ortografia i gramàtica'], Lògica: ['🧠', 'Enigmes, sudokus i trencaclosques'], Geometria: ['📐', 'Figures, cubs i miralls'], Memòria: ['🃏', 'Parelles, llistes i ordres'], 'Per parlar': ['☕', 'Preguntes per fer-la petar'] };
+export const EXERCICIS = [...MATES, ...LLENGUA, ...ENGINY].reduce((a, t) => a + t.l.length, 0);
+
 export const JOCS = [
   { id: 'parelles', grup: 'Memòria', ic: '🃏', nom: 'Parelles', desc: 'Troba les cartes iguals', com: 'Gira les cartes de dues en dues i troba les que fan parella.', munta: parelles },
   { id: 'compra', grup: 'Memòria', ic: '🛒', nom: 'La llista', desc: 'Recorda unes quantes coses', com: 'Mira la llista tanta estona com vulguis i després tria el que hi havia.', munta: compra },
   { id: 'ordre', grup: 'Memòria', ic: '💡', nom: 'Repeteix l\'ordre', desc: 'Mira, recorda i repeteix', com: 'Fixa\'t en quin ordre s\'encenen els dibuixos i toca\'ls igual.', munta: ordre },
-  { id: 'lletres', grup: 'Paraules', ic: '🔤', nom: 'Lletres barrejades', desc: 'Forma la paraula amagada', com: 'Toca les lletres en ordre per formar la paraula.', munta: (c, n, k) => tanda(3, (i, seg) => {
+  { id: 'lletres', grup: 'Llengua', ic: '🔤', nom: 'Lletres barrejades', desc: 'Forma la paraula amagada', com: 'Toca les lletres en ordre per formar la paraula.', munta: (c, n, k) => tanda(3, (i, seg) => {
     const x = L.lletres(n); ordena(c, k, { cap: [h('p', {}, `Paraula ${i} de 3`), h('p', { class: 'enunciat' }, x.dibuix ? h('span', { style: 'font-size:3rem' }, x.dibuix + ' ') : '', x.cec ? 'Sense pista' : x.cat, x.extres.length ? ` (sobren ${x.extres.length} lletres)` : '')], fitxes: x.fitxes, extres: x.extres, sep: '', llegeix: x.cec ? 'Forma una paraula.' : `Forma una paraula. Pista: ${x.cat}.`, fi: seg }) }, p => ambPistes(k, p)) },
-  { id: 'dites', grup: 'Paraules', ic: '💬', nom: 'Dites', desc: 'Acaba la dita de tota la vida', com: n => n <= 5 ? 'Tria com acaba la dita.' : 'Toca les paraules en ordre per refer la dita.', munta: (c, n, k) => n <= 5
+  { id: 'dites', grup: 'Llengua', ic: '💬', nom: 'Dites', desc: 'Acaba la dita de tota la vida', com: n => n <= 5 ? 'Tria com acaba la dita.' : 'Toca les paraules en ordre per refer la dita.', munta: (c, n, k) => n <= 5
     ? preguntes(c, k, 5, () => { const d = L.dita(n); return { cap: [enunciat(d.q + ' …')], llegeix: d.q, ops: text(d.ops), bona: d.bona, explica: `${d.q} ${d.bona}`, estil: '--ample:14rem' } })
     : tanda(3, (i, seg) => { const d = L.dita(n); ordena(c, k, { cap: [h('p', {}, `Dita ${i} de 3`), enunciat('Posa la dita en ordre' + (d.extres.length ? ` (sobren ${d.extres.length} paraules)` : ''))], fitxes: d.fitxes, extres: d.extres, sep: ' ', llegeix: 'Toca les paraules en ordre per refer la dita.', fi: seg }) }, p => ambPistes(k, p)) },
-  { id: 'intrus', grup: 'Paraules', ic: '🔍', nom: 'L\'intrús', desc: 'Quin no hi pinta res?', com: n => n > 10 ? 'Hi ha uns quants grups barrejats, i una paraula que no és de cap. Quina?' : 'Totes les coses són del mateix grup menys una. Quina?', munta: (c, n, k) => preguntes(c, k, 5, () => {
+  { id: 'intrus', grup: 'Llengua', ic: '🔍', nom: 'L\'intrús', desc: 'Quin no hi pinta res?', com: n => n > 10 ? 'Hi ha uns quants grups barrejats, i una paraula que no és de cap. Quina?' : 'Totes les coses són del mateix grup menys una. Quina?', munta: (c, n, k) => preguntes(c, k, 5, () => {
     const x = L.intrus(n); return { cap: [enunciat(x.sol ? 'Quina paraula està sola?' : 'Quin no és com els altres?')], llegeix: `Quin no és com els altres? ${x.ops.map(o => o.w).join(', ')}`, ops: x.ops.map(o => ({ nodes: [x.dibuix ? h('span', { class: 'em' }, o.e) : '', o.w], val: o.w })), bona: x.bona, explica: x.sol ? `És l'única del grup «${x.cat}».` : `Els altres són del grup «${x.cat}».` } }) },
-  { id: 'margarida', grup: 'Paraules', ic: '🌼', nom: 'La margarida', desc: 'Endevina la paraula lletra a lletra', com: 'Tria lletres. Si no hi són, cau un pètal de la flor.', munta: margarida },
-  { id: 'cultura', grup: 'Paraules', ic: '🎓', nom: 'Cultura general', desc: 'Preguntes de tota mena', com: 'Llegeix la pregunta i tria la resposta.', munta: cultura },
-  { id: 'sopa', grup: 'Paraules', ic: '🥣', nom: 'Sopa de lletres', desc: 'Busca les paraules amagades', com: 'Toca la primera lletra i l\'última de cada paraula. No cal arrossegar.', munta: sopa },
-  { id: 'calcul', grup: 'Números', ic: '➕', nom: 'Càlcul', desc: 'Sumes, restes i més', com: 'Fes el compte i tria el resultat.', munta: (c, n, k) => preguntes(c, k, 5, () => { const x = L.calcul(n); return { cap: [enunciat(x.q + ' = ?', 'numero')], llegeix: 'Quant fa ' + x.q.replace('−', 'menys').replace('×', 'per').replace(':', 'dividit per') + '?', ops: text(x.ops), bona: x.bona, estil: '--ample:6rem' } }) },
-  { id: 'monedes', grup: 'Números', ic: '💶', nom: 'Monedes', desc: 'Paga just o torna el canvi', com: 'Toca les monedes i els bitllets fins a tenir la quantitat justa.', munta: monedes },
-  { id: 'series', grup: 'Números', ic: '🔢', nom: 'Quin ve després?', desc: 'Descobreix com continua', com: 'Els números segueixen una regla. Quin és el següent?', munta: (c, n, k) => preguntes(c, k, 5, () => { const x = L.serie(n); return { cap: [enunciat(x.s.join(' · ') + ' · ?', 'numero')], llegeix: `Quin número ve després? ${x.s.join(', ')}`, ops: text(x.ops), bona: x.bona, estil: '--ample:6rem' } }) },
-  { id: 'rellotge', grup: 'Números', ic: '🕓', nom: 'El rellotge', desc: 'Llegeix les agulles', com: n => n > 10 ? 'El rellotge es veu en un mirall: tot és girat.' : 'Mira el rellotge i tria l\'hora.', munta: (c, n, k) => preguntes(c, k, 5, () => { const x = L.rellotge(n); return { cap: [h('div', { html: rellotgeSvg(x.m, x.xifres, x.mirall) }), enunciat((x.mirall ? 'Aquest rellotge es veu en un mirall. ' : '') + x.q)], llegeix: x.q, ops: text(x.ops), bona: x.bona, estil: n == 5 || n == 6 ? '--ample:13rem' : '--ample:7rem' } }) },
-  { id: 'endreca', grup: 'Números', ic: '📶', nom: 'Endreça', desc: 'Del més petit al més gran', com: 'Toca\'ls en ordre, d\'un en un.', munta: endreca },
+  { id: 'margarida', grup: 'Llengua', ic: '🌼', nom: 'La margarida', desc: 'Endevina la paraula lletra a lletra', com: 'Tria lletres. Si no hi són, cau un pètal de la flor.', munta: margarida },
+  { id: 'cultura', grup: 'Llengua', ic: '🎓', nom: 'Cultura general', desc: 'Preguntes de tota mena', com: 'Llegeix la pregunta i tria la resposta.', munta: cultura },
+  { id: 'sopa', grup: 'Llengua', ic: '🥣', nom: 'Sopa de lletres', desc: 'Busca les paraules amagades', com: 'Toca la primera lletra i l\'última de cada paraula. No cal arrossegar.', munta: sopa },
+  { id: 'calcul', grup: 'Matemàtiques', ic: '➕', nom: 'Càlcul', desc: 'Sumes, restes i més', com: 'Fes el compte i tria el resultat.', munta: (c, n, k) => preguntes(c, k, 5, () => { const x = L.calcul(n); return { cap: [enunciat(x.q + ' = ?', 'numero')], llegeix: 'Quant fa ' + x.q.replace('−', 'menys').replace('×', 'per').replace(':', 'dividit per') + '?', ops: text(x.ops), bona: x.bona, estil: '--ample:6rem' } }) },
+  { id: 'monedes', grup: 'Matemàtiques', ic: '💶', nom: 'Monedes', desc: 'Paga just o torna el canvi', com: 'Toca les monedes i els bitllets fins a tenir la quantitat justa.', munta: monedes },
+  { id: 'series', grup: 'Matemàtiques', ic: '🔢', nom: 'Quin ve després?', desc: 'Descobreix com continua', com: 'Els números segueixen una regla. Quin és el següent?', munta: (c, n, k) => preguntes(c, k, 5, () => { const x = L.serie(n); return { cap: [enunciat(x.s.join(' · ') + ' · ?', 'numero')], llegeix: `Quin número ve després? ${x.s.join(', ')}`, ops: text(x.ops), bona: x.bona, estil: '--ample:6rem' } }) },
+  { id: 'rellotge', grup: 'Matemàtiques', ic: '🕓', nom: 'El rellotge', desc: 'Llegeix les agulles', com: n => n > 10 ? 'El rellotge es veu en un mirall: tot és girat.' : 'Mira el rellotge i tria l\'hora.', munta: (c, n, k) => preguntes(c, k, 5, () => { const x = L.rellotge(n); return { cap: [h('div', { html: rellotgeSvg(x.m, x.xifres, x.mirall) }), enunciat((x.mirall ? 'Aquest rellotge es veu en un mirall. ' : '') + x.q)], llegeix: x.q, ops: text(x.ops), bona: x.bona, estil: n == 5 || n == 6 ? '--ample:13rem' : '--ample:7rem' } }) },
+  { id: 'endreca', grup: 'Matemàtiques', ic: '📶', nom: 'Endreça', desc: 'Del més petit al més gran', com: 'Toca\'ls en ordre, d\'un en un.', munta: endreca },
+  TOT('m-tot', MATES, 'Matemàtiques', 'Una barreja de tots els temes'), ...MATES.map(t => exercicis(t.l, 'Matemàtiques', t)),
+  TOT('l-tot', LLENGUA, 'Llengua', 'Una barreja de tots els temes'), ...LLENGUA.map(t => exercicis(t.l, 'Llengua', t)),
+  ...ENGINY.map(t => exercicis(t.l, 'Lògica', t)),
   { id: 'diferent', grup: 'Lògica', ic: '👀', nom: 'El diferent', desc: 'Un no és igual que els altres', com: 'Tots són iguals menys un. Toca\'l.', munta: (c, n, k) => preguntes(c, k, 5, () => {
     const x = L.diferent(n), col = x.k <= 4 ? 2 : x.k <= 9 ? 3 : x.k <= 16 ? 4 : x.k <= 30 ? 5 : 6; const d = v => x.angle ? h('span', { style: 'display:contents', html: `<svg viewBox="-50 -50 100 100"><path transform="rotate(${v})" d="M0 -46L26 -8H10V46H-10V-8H-26Z" fill="currentColor"/></svg>` }) : v;
     return { cap: [enunciat('Quin és diferent?')], llegeix: 'Quin és diferent?', ops: Array.from({ length: x.k }, (_, i) => ({ nodes: [d(i == x.i ? x.b : x.a)], nom: `Dibuix ${i + 1}`, val: i })), bona: x.i, classe: 'graella dif', estil: `--c:${col};max-width:${col * 120}px` } }) },
