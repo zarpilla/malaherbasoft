@@ -1,0 +1,23 @@
+// Prova de la lògica de Cap clar: node eines/cap-clar/prova.mjs
+import assert from 'node:assert/strict';
+import * as L from '../../public/cap-clar/logica.js';
+import { DITES } from '../../public/cap-clar/dades.js';
+const unics = l => assert.equal(new Set(l).size, l.length, JSON.stringify(l));
+for (let n = 1; n <= 10; n++) {
+  for (let i = 0; i < 400; i++) {
+    for (const x of [L.calcul(n), L.serie(n), L.rellotge(n)]) { unics(x.ops); assert(x.ops.includes(x.bona)); assert(x.s?.every(Number.isInteger) ?? true); if (typeof x.bona == 'number') assert(Number.isInteger(x.bona) && x.bona >= 0) }
+    const t = L.intrus(n); unics(t.ops.map(o => o.w)); assert(t.ops.some(o => o.w == t.bona)); assert.equal(t.ops.length, [3, 4, 4, 5, 6, 5, 6, 5, 6, 7][n - 1]);
+    const d = L.dita(n); if (n <= 5) { unics(d.ops); assert.equal(d.ops.length, n + 1) } else assert(d.fitxes.length > 3);
+    assert(L.lletres(n).fitxes.length > 1);
+    const c = L.compte(n); assert(c.deu > 0 && c.deu % c.v[0] == 0, JSON.stringify(c));
+    const f = L.diferent(n); assert(f.a !== f.b);
+  }
+  for (let i = 0; i < 30; i++) { const s = L.sopa(n); assert.equal(s.pos.length, s.paraules.length); s.paraules.forEach((w, j) => { let ok = false; for (let y = 0; y < s.c; y++) for (let x = 0; x < s.c; x++) if (L.tros(s.g, s.pos[j], [x, y])?.t == L.net(w)) ok = true; assert(ok, w) }) }
+  let t0 = Date.now(), buits = [];
+  for (let i = 0; i < 8; i++) { const s = L.sudoku(n); assert.equal(L.resolSudoku(s.g, s.N, s.bw, s.bh), 1); assert.equal(L.resolSudoku(s.sol, s.N, s.bw, s.bh), 1); buits.push(s.g.filter(x => !x).length) }
+  const ts = Date.now() - t0; t0 = Date.now();
+  let gm = 0, max = 0; for (let p = 0; p < 6; p++) { const t = [[], [], [], [], [], [], []]; for (; ;) { if (!L.lliures(t).length) break; t[L.jugadaMaquina(t.map(c => c.map(v => 3 - v)), 3)].push(1); if (L.guanya(t, 1) || !L.lliures(t).length) break; const a = Date.now(); t[L.jugadaMaquina(t, n)].push(2); max = Math.max(max, Date.now() - a); if (L.guanya(t, 2)) { gm++; break } } }
+  console.log(`nivell ${n}: sudoku ${buits} (${ts / 8 | 0} ms) · màquina guanya ${gm}/6 contra el nivell 3, jugada màx. ${max} ms`);
+}
+for (const [m, s] of [[255, 'un quart de cinc'], [270, 'dos quarts de cinc'], [275, 'dos quarts i cinc de cinc'], [60, 'la una'], [765, 'tres quarts d\'una'], [630, 'dos quarts d\'onze'], [0, 'les dotze'], [245, 'les quatre i cinc']]) assert.equal(L.enParaules(m), s);
+unics(DITES.map(d => d[1])); console.log('tot bé');

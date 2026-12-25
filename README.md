@@ -41,6 +41,10 @@ npm run preview
 `public/tot-quadra/` és un joc sencer en un sol fitxer («Tot quadra», puzle de sumes, prototip): és a `/tot-quadra/`, amb `noindex` i
 sense enllaçar-lo enlloc. Els nivells surten d'unes llavors (`SEEDS`) triades perquè tinguin una sola solució.
 
+`public/cap-clar/` és «Cap clar», jocs per exercitar la memòria pensats per a gent gran (lletra que creix, sense temps ni arrossegar,
+manera d'un sol botó): és a `/cap-clar/`, amb `noindex` i sense enllaçar-lo enlloc. Les paraules i les dites són a `dades.js`, els generadors a
+`logica.js` (es proven amb `node eines/cap-clar/prova.mjs`) i els jocs a `jocs.js`. En canviar res, apuja el `?v=` d'`index.html`.
+
 Les adreces antigues (`/verba.html`…) redirigeixen a les noves: es generen a `nuxt.config.ts`.
 
 ## Desplegament
