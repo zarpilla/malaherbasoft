@@ -112,3 +112,4 @@ footer{margin-top:3rem;color:var(--suau)}
 .taulaq{margin-bottom:1rem}.taulaq>div{display:grid;grid-template-columns:1.6rem repeat(var(--c),minmax(0,1fr));gap:6px;align-items:center;margin-bottom:6px;text-align:center}.taulaq button{padding:.3em 2px;font-size:min(1.05rem,calc((min(100vw,900px) - 90px)/var(--c)/3.5));overflow-wrap:normal}.taulaq strong{font-size:min(1rem,24px)}.taulaq .repe{border-style:dashed;border-color:var(--mal)}
 .tros{fill:var(--paper);stroke:var(--tinta);stroke-width:2;stroke-linejoin:round}.model .cel{stroke-linejoin:round}
 .tria-quin{order:0}.quins button{font-weight:400;padding:.4em .8em}.quins button[aria-pressed=true]{font-weight:700}
+.tots h2:focus{outline:none}.entrada{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.entrada .nomjoc{width:100%;text-align:left;font-size:1.15rem}.entrada .exercici{font-weight:400}.entrada:has(.exercici){background:var(--paper);border-radius:18px;padding:12px;margin-bottom:18px}
