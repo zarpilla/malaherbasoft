@@ -1,9 +1,9 @@
 // Els jocs. Cadascun: munta(caixa, nivell, k), on k = { diu, acaba, espera, llegeix }.
-import * as L from './logica.js?v=7';
-import * as G from './figures.js?v=7';
-import { CONVERSES } from './dades.js?v=7';
-import { MATES, perNivell } from './mates.js?v=7';
-import { LLENGUA, ENGINY } from './llengua.js?v=7';
+import * as L from './logica.js?v=8';
+import * as G from './figures.js?v=8';
+import { CONVERSES } from './dades.js?v=8';
+import { MATES, perNivell } from './mates.js?v=8';
+import { LLENGUA, ENGINY } from './llengua.js?v=8';
 export function h(tag, a = {}, ...fills) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(a)) if (k.startsWith('on')) e[k] = v; else if (k == 'html') e.innerHTML = v; else if (k == 'style') e.style.cssText = v; else if (v !== null && v !== false && v !== undefined) e.setAttribute(k, v === true ? '' : v);
@@ -412,6 +412,6 @@ export const JOCS = [
   { id: 'simetria', grup: 'Geometria', ic: '🦋', nom: 'El mirall', desc: 'Completa el dibuix simètric', com: 'Toca els quadrets que falten perquè el dibuix quedi simètric.', munta: simetria },
   { id: 'cubs', grup: 'Geometria', ic: '📦', nom: 'Compta els cubs', desc: 'També els que no es veuen', com: 'Compta els cubs. A sota de cada cub sempre n\'hi ha d\'altres fins a terra.', munta: cubs },
   { id: 'cub', grup: 'Geometria', ic: '🎲', nom: 'El cub desplegat', desc: 'Imagina\'t com es plega', com: 'Imagina que retalles el dibuix i el plegues per fer un cub.', munta: cub },
-  { id: 'mesura', grup: 'Geometria', ic: '📐', nom: 'Mesura', desc: 'Àrees, costats i angles', com: 'Mira les mides del dibuix i fes el compte.', munta: mesura },
+  { id: 'mesura', grup: 'Geometria', ic: '📐', nom: 'Mesura', desc: 'Àrees, perímetres i angles', com: 'Mira les mides del dibuix i fes el compte.', munta: mesura },
   { id: 'converses', grup: 'Per parlar', ic: '☕', nom: 'Fem-la petar', desc: 'Preguntes per recordar i explicar', com: 'No hi ha respostes bones ni dolentes. Serveix per parlar amb algú o en grup.', munta: converses, senseNivell: true },
 ];

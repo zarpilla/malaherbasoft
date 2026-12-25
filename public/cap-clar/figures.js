@@ -1,5 +1,5 @@
 // Generadors dels jocs de geometria i de lògica (sense pantalla). Es proven amb eines/cap-clar/prova-figures.mjs
-import { ent, tria, barreja, vora, SIMBOLS } from './logica.js?v=7';
+import { ent, tria, barreja, vora, SIMBOLS } from './logica.js?v=8';
 const rang = n => Array.from({ length: n }, (_, i) => i);
 // --- Figures fetes de quadrets
 export const norma = p => { const x = Math.min(...p.map(c => c[0])), y = Math.min(...p.map(c => c[1])); return p.map(c => [c[0] - x, c[1] - y]).sort((a, b) => a[1] - b[1] || a[0] - b[0]) };
@@ -59,18 +59,18 @@ export const perimetre = p => { const s = new Set(p.map(String)); return p.reduc
 export function mesura(n) {
   let q, r, dib, u = ' cm'; const a = ent(4, 12), b = ent(3, 9), G = '°';
   const rect = (w, h) => [[0, 0], [w, 0], [w, h], [0, h]];
-  if (n <= 4) { let p; do p = norma(creix([6, 11, 6, 11][n - 1] + ent(-1, 3))); while (!compacta(p, 6)); dib = ['quadrets', p]; u = ''; [q, r] = n < 3 ? ['Quants quadrets té la figura?', p.length] : ['Quants costats de quadret hi ha tot al voltant de la figura?', perimetre(p)] }
+  if (n <= 4) { let p; do p = norma(creix([6, 11, 6, 11][n - 1] + ent(-1, 3))); while (!compacta(p, 6)); dib = ['quadrets', p]; u = ''; [q, r] = n < 3 ? ['Quants quadrets té la figura?', p.length] : ['Quin perímetre té la figura, si cada costat de quadret val 1? (El perímetre és la suma de tots els costats.)', perimetre(p)] }
   else if (n == 5) { q = 'Quina àrea té el rectangle?'; r = a * b; u = ' cm²'; dib = ['forma', rect(a, b), [[a + ' cm', a / 2, b, 's'], [b + ' cm', a, b / 2, 'e']]] }
-  else if (n == 6) { q = 'Quant sumen tots els costats del rectangle?'; r = 2 * (a + b); dib = ['forma', rect(a, b), [[a + ' cm', a / 2, b, 's'], [b + ' cm', a, b / 2, 'e']]] }
+  else if (n == 6) { q = 'Quin perímetre té el rectangle? (El perímetre és la suma de tots els costats.)'; r = 2 * (a + b); dib = ['forma', rect(a, b), [[a + ' cm', a / 2, b, 's'], [b + ' cm', a, b / 2, 'e']]] }
   else if (n == 7) { const c = 2 * ent(2, 7), d = ent(3, 11); q = 'Quina àrea té el triangle?'; r = c * d / 2; u = ' cm²'; dib = ['forma', [[0, 0], [c, d], [0, d]], [[c + ' cm', c / 2, d, 's'], [d + ' cm', 0, d / 2, 'w']]] }
-  else if (n == 8 || n == 9) { const w = ent(7, 14), h = ent(6, 11), c = ent(2, w - 3), d = ent(2, h - 3); u = n == 8 ? ' cm²' : ' cm'; q = n == 8 ? 'Quina àrea té la figura?' : 'Quant sumen tots els costats de la figura?'; r = n == 8 ? w * h - c * d : 2 * (w + h);
+  else if (n == 8 || n == 9) { const w = ent(7, 14), h = ent(6, 11), c = ent(2, w - 3), d = ent(2, h - 3); u = n == 8 ? ' cm²' : ' cm'; q = n == 8 ? 'Quina àrea té la figura?' : 'Quin perímetre té la figura? (El perímetre és la suma de tots els costats.)'; r = n == 8 ? w * h - c * d : 2 * (w + h);
     dib = ['forma', [[0, 0], [w - c, 0], [w - c, d], [w, d], [w, h], [0, h]], [[w + ' cm', w / 2, h, 's'], [h + ' cm', 0, h / 2, 'w'], [w - c + ' cm', (w - c) / 2, 0, 'n'], [h - d + ' cm', w, (h + d) / 2, 'e']]] }
   else if (n == 10) { const A = ent(35, 80), B = ent(35, 80); u = G; r = 180 - A - B; q = 'Quant fa l\'angle que falta?'; const t = x => Math.tan(x * Math.PI / 180), x = 10 * t(B) / (t(A) + t(B)), y = x * t(A); dib = ['forma', [[0, y], [10, y], [x, 0]], [[A + G, 0, y, 'sw'], [B + G, 10, y, 'se'], ['?', x, 0, 'n']]] }
   else if (n == 11) { const A = ent(12, 40) * 2; u = G; r = (180 - A) / 2; q = 'Els dos costats llargs són iguals. Quant fa l\'angle marcat amb «?»?'; const y = 5 / Math.tan(A / 2 * Math.PI / 180); dib = ['forma', [[0, y], [10, y], [5, 0]], [[A + G, 5, 0, 'n'], ['?', 0, y, 'sw']]] }
   else if (n == 12) { const [c, d, e] = tria(TRIPLES), hip = Math.random() < .5; q = 'El triangle té un angle recte. Quant fa el costat marcat amb «?»?'; r = hip ? e : c; dib = ['forma', [[0, 0], [d, c], [0, c]], [[d + ' cm', d / 2, c, 's'], [hip ? c + ' cm' : '?', 0, c / 2, 'w'], [hip ? '?' : e + ' cm', d / 2, c / 2, 'ne']]] }
   else if (n == 13) { const w = ent(9, 16), h = ent(8, 13), c = ent(3, w - 5), d = ent(2, h - 5); q = `Quina àrea té la part pintada? El forat fa ${c} × ${d} cm.`; u = ' cm²'; r = w * h - c * d; const x = (w - c) / 2, y = (h - d) / 2; dib = ['forma', rect(w, h), [[w + ' cm', w / 2, h, 's'], [h + ' cm', w, h / 2, 'e']], [[x, y], [x, y + d], [x + c, y + d], [x + c, y]]] }
   else if (n == 14) { const k = tria([5, 6, 8, 9, 10, 12]); q = `Té ${k} costats iguals. Quant fa cada angle de dins?`; u = G; r = 180 - 360 / k; dib = ['forma', rang(k).map(i => [5 + 5 * Math.sin(2 * Math.PI * (i + .5) / k), 5 - 5 * Math.cos(2 * Math.PI * (i + .5) / k)]), []] }
-  else { const [c, d, e] = tria(TRIPLES.slice(0, 5)), w = d + ent(4, 11), area = Math.random() < .5 && c * d % 2 == 0; u = area ? ' cm²' : ' cm'; q = area ? 'Quina àrea té la figura? Els angles de l\'esquerra són rectes.' : 'Quant sumen tots els costats? Els angles de l\'esquerra són rectes.'; r = area ? c * (w - d) + c * d / 2 : w + c + (w - d) + e;
+  else { const [c, d, e] = tria(TRIPLES.slice(0, 5)), w = d + ent(4, 11), area = Math.random() < .5 && c * d % 2 == 0; u = area ? ' cm²' : ' cm'; q = area ? 'Quina àrea té la figura? Els angles de l\'esquerra són rectes.' : 'Quin perímetre té la figura? Els angles de l\'esquerra són rectes. (El perímetre és la suma de tots els costats.)'; r = area ? c * (w - d) + c * d / 2 : w + c + (w - d) + e;
     dib = ['forma', [[0, 0], [w - d, 0], [w, c], [0, c]], [[w + ' cm', w / 2, c, 's'], [c + ' cm', 0, c / 2, 'w'], [w - d + ' cm', (w - d) / 2, 0, 'n']]] }
   return { q, dib, bona: r + u, ops: vora(r, n < 4 ? 3 : n < 10 ? 4 : 6, 1).map(x => x + u) };
 }
