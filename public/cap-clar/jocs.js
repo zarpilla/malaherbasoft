@@ -1,9 +1,9 @@
 // Els jocs. Cadascun: munta(caixa, nivell, k), on k = { diu, acaba, espera, llegeix }.
-import * as L from './logica.js?v=5';
-import * as G from './figures.js?v=5';
-import { CONVERSES } from './dades.js?v=5';
-import { MATES, perNivell } from './mates.js?v=5';
-import { LLENGUA, ENGINY } from './llengua.js?v=5';
+import * as L from './logica.js?v=6';
+import * as G from './figures.js?v=6';
+import { CONVERSES } from './dades.js?v=6';
+import { MATES, perNivell } from './mates.js?v=6';
+import { LLENGUA, ENGINY } from './llengua.js?v=6';
 export function h(tag, a = {}, ...fills) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(a)) if (k.startsWith('on')) e[k] = v; else if (k == 'html') e.innerHTML = v; else if (k == 'style') e.style.cssText = v; else if (v !== null && v !== false && v !== undefined) e.setAttribute(k, v === true ? '' : v);
@@ -217,12 +217,12 @@ function converses(caixa, n, k) {
 function cultura(c, n, k) { const fetes = new Set(); preguntes(c, k, 5, () => { let x; do x = L.cultura(n); while (fetes.has(x.q)); fetes.add(x.q); return { cap: [enunciat(x.q)], llegeix: `${x.q} ${x.ops.join(', ')}`, ops: text(x.ops), bona: x.bona, estil: '--ample:12rem' } }) }
 
 function endreca(caixa, n, k) {
-  const { l, paraules } = L.endreca(n); let i = 0, errors = 0; const nota = h('p', { class: 'nota info' });
-  const q = paraules ? 'Toca les paraules per ordre alfabètic.' : 'Toca els números del més petit al més gran.'; nota.textContent = q;
+  const { l, paraules } = L.endreca(n); let i = 0, errors = 0; const nota = h('p', { class: 'nota', role: 'status' });
+  const q = paraules ? 'Toca les paraules per ordre alfabètic: primer, la que va abans.' : 'Comença pel més petit i acaba pel més gran.';
   const bs = barreja(l).map(x => h('button', { onclick: e => { const b = e.currentTarget;
     if (x == l[i]) { i++; b.classList.remove('mal'); b.classList.add('be'); b.disabled = true; nota.className = 'nota be'; nota.textContent = `✓ ${x}. En falten ${l.length - i}.`; if (i == l.length) k.acaba(errors ? `T'has equivocat ${errors} ${errors == 1 ? 'vegada' : 'vegades'}.` : 'Sense cap error!', undefined, L.nota(errors / l.length, .15, .6)) }
-    else { errors++; nota.className = 'nota mal'; nota.textContent = `✗ Encara no toca «${x}». N'hi ha un altre abans.` } } }, x));
-  caixa.replaceChildren(nota, h('div', { class: 'opcions', 'data-grup': true, style: `--ample:${paraules ? 8 : n > 12 ? 6.5 : 4.6}rem` }, bs)); k.llegeix(q);
+    else { errors++; nota.className = 'nota mal'; nota.textContent = paraules ? `✗ «${x}» encara no. En queda una que va abans a l'abecedari.` : `✗ El ${x} encara no. En queda un de més petit: busca'l i toca'l primer.` } } }, x));
+  caixa.replaceChildren(enunciat(q), nota, h('div', { class: 'opcions', 'data-grup': true, style: `--ample:${paraules ? 8 : n > 12 ? 6.5 : 4.6}rem` }, bs)); k.llegeix(q);
 }
 
 function codi(caixa, n, k) {
@@ -390,7 +390,7 @@ export const JOCS = [
   { id: 'monedes', grup: 'Matemàtiques', ic: '💶', nom: 'Monedes', desc: 'Paga just o torna el canvi', com: 'Toca les monedes i els bitllets fins a tenir la quantitat justa.', munta: monedes },
   { id: 'series', grup: 'Matemàtiques', ic: '🔢', nom: 'Quin ve després?', desc: 'Descobreix com continua', com: 'Els números segueixen una regla. Quin és el següent?', munta: (c, n, k) => preguntes(c, k, 5, () => { const x = L.serie(n); return { cap: [enunciat(x.s.join(' · ') + ' · ?', 'numero')], llegeix: `Quin número ve després? ${x.s.join(', ')}`, ops: text(x.ops), bona: x.bona, estil: '--ample:6rem' } }) },
   { id: 'rellotge', grup: 'Matemàtiques', ic: '🕓', nom: 'El rellotge', desc: 'Llegeix les agulles', com: n => n > 10 ? 'El rellotge es veu en un mirall: tot és girat.' : 'Mira el rellotge i tria l\'hora.', munta: (c, n, k) => preguntes(c, k, 5, () => { const x = L.rellotge(n); return { cap: [h('div', { html: rellotgeSvg(x.m, x.xifres, x.mirall) }), enunciat((x.mirall ? 'Aquest rellotge es veu en un mirall. ' : '') + x.q)], llegeix: x.q, ops: text(x.ops), bona: x.bona, estil: n == 5 || n == 6 ? '--ample:13rem' : '--ample:7rem' } }) },
-  { id: 'endreca', grup: 'Matemàtiques', ic: '📶', nom: 'Endreça', desc: 'Del més petit al més gran', com: 'Toca\'ls en ordre, d\'un en un.', munta: endreca },
+  { id: 'endreca', grup: 'Matemàtiques', ic: '📶', nom: 'Endreça', desc: 'Del més petit al més gran', com: n => n == 8 || n == 12 ? 'Toca les paraules d\'una en una, en ordre alfabètic.' : 'Toca\'ls d\'un en un: primer el més petit i, l\'últim de tots, el més gran.', munta: endreca },
   TOT('m-tot', MATES, 'Matemàtiques', 'Una barreja de tots els temes'), ...MATES.map(t => exercicis(t.l, 'Matemàtiques', t)),
   TOT('l-tot', LLENGUA, 'Llengua', 'Una barreja de tots els temes'), ...LLENGUA.map(t => exercicis(t.l, 'Llengua', t)),
   ...ENGINY.map(t => exercicis(t.l, 'Lògica', t)),

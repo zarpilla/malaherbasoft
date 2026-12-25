@@ -1,7 +1,7 @@
 // Portada, opcions, mida de lletra, lectura en veu alta i maneres de fer servir la web amb dificultats de mobilitat.
-import { h, JOCS, GRUPS } from './jocs.js?v=5';
-import { adapta } from './logica.js?v=5';
-import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=5';
+import { h, JOCS, GRUPS } from './jocs.js?v=6';
+import { adapta } from './logica.js?v=6';
+import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=6';
 // Jugar amb algú: apagat fins que el servidor (cap-clar-servidor/) sigui en marxa i nginx hi arribi
 const SALA = false;
 const KEY = 'cap-clar-v1', MIDES = [18, 22, 27, 33, 40], $ = i => document.getElementById(i), arrel = document.documentElement;
