@@ -1,5 +1,5 @@
 // Exercicis de matemàtiques, per temes. Cada un: [nom, nivell mínim, nivell màxim (quan surten barrejats), n => pregunta]
-import { ent, tria, barreja, vora } from './logica.js?v=6';
+import { ent, tria, barreja, vora } from './logica.js?v=7';
 export const S = (n, a, b) => Math.round(a + (b - a) * (n - 1) / 14); // de a (nivell 1) a b (nivell 15)
 export const f = x => { const s = Math.abs(+x.toFixed(6)).toString().split('.'); if (s[0].length > 4) s[0] = s[0].replace(/\B(?=(\d{3})+$)/g, '.'); return (x < 0 && +x.toFixed(6) ? '−' : '') + s.join(',') };
 export const quants = n => n < 4 ? 3 : n < 10 ? 4 : 6;
@@ -212,7 +212,7 @@ export const MATES = [
   ['Diagonals', 11, 15, n => { const k = ent(4, S(n, 6, 14)); return N(n, `Quantes diagonals té un polígon de ${k} costats?`, k * (k - 3) / 2, { mal: [k, k * (k - 3), k * (k - 1) / 2] }) }],
   ['La superfície del cub', 9, 15, n => { const a = ent(2, S(n, 5, 15)); return N(n, `Quants cm² de paper calen per folrar un cub de ${a} cm de costat?`, 6 * a * a, { mal: [a ** 3, 4 * a * a] }) }],
   ['Escales i mapes', 8, 15, n => { const e = tria([1000, 5000, 10000, 25000, 50000]), c = ent(2, 15); return N(n, `En un mapa a escala 1:${f(e)}, dos pobles són a ${c} cm. Quants metres hi ha de veritat?`, e * c / 100, { u: ' m', mal: [e * c / 10, e * c / 1000] }) }],
-  ['El costat del quadrat', 6, 14, n => { const a = ent(2, S(n, 8, 25)); return Math.random() < .5 ? N(n, `Un quadrat té ${a * a} cm² d'àrea. Quant fa cada costat?`, a, { u: ' cm', mal: [a * a / 4] }) : N(n, `La vora d'un quadrat fa ${4 * a} cm. Quina àrea té?`, a * a, { u: ' cm²' }) }],
+  ['El costat del quadrat', 6, 14, n => { const a = ent(2, S(n, 8, 25)); return Math.random() < .5 ? N(n, `Un quadrat té ${a * a} cm² d'àrea. Quant fa cada costat?`, a, { u: ' cm', mal: [a * a / 4] }) : N(n, `Els quatre costats d'un quadrat sumen ${4 * a} cm. Quina àrea té?`, a * a, { u: ' cm²' }) }],
   ['La diagonal', 11, 15, n => { const [a, b, c] = tria([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [7, 24, 25], [15, 20, 25]]); return N(n, `Quant fa la diagonal d'un rectangle de ${a} × ${b} cm?`, c, { u: ' cm', mal: [a + b] }) }],
 ] },
 { id: 'm-atzar', ic: '🎲', nom: 'Dades i atzar', desc: 'Mitjanes, gràfics i daus', l: [

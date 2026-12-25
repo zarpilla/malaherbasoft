@@ -1,7 +1,7 @@
 // Exercicis de llengua i d'enginy. Mateix format que mates.js
-import { ent, tria, barreja, net } from './logica.js?v=6';
-import { PARAULES, NOM } from './dades.js?v=6';
-import { S, N, T, quants } from './mates.js?v=6';
+import { ent, tria, barreja, net } from './logica.js?v=7';
+import { PARAULES, NOM } from './dades.js?v=7';
+import { S, N, T, quants } from './mates.js?v=7';
 const parells = s => s.trim().split(/\s*;\s*/).filter(Boolean).map(x => x.split('|').map(y => y.trim())), dos = (a, b) => [parells(a), parells(b)];
 const SIN = dos('content|alegre; bonic|maco; acabar|enllestir; començar|iniciar; ràpid|veloç; mandrós|gandul; enfadat|enutjat; parlar|enraonar; mirar|observar; regal|present; por|temor; camí|sender; estrany|rar; valent|coratjós; cansat|fatigat; amagar|ocultar; metge|doctor; casa|llar',
   'abundós|copiós; obstinat|tossut; taciturn|callat; lacònic|concís; minuciós|detallat; sagaç|astut; nítid|clar; gasiu|avar; escarni|burla; fal·laç|enganyós; pretèrit|passat; efímer|passatger; indulgent|benèvol; esplèndid|magnífic; ingent|enorme; incitar|empènyer; erroni|equivocat');

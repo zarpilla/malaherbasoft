@@ -1,9 +1,9 @@
 // Els jocs. Cadascun: munta(caixa, nivell, k), on k = { diu, acaba, espera, llegeix }.
-import * as L from './logica.js?v=6';
-import * as G from './figures.js?v=6';
-import { CONVERSES } from './dades.js?v=6';
-import { MATES, perNivell } from './mates.js?v=6';
-import { LLENGUA, ENGINY } from './llengua.js?v=6';
+import * as L from './logica.js?v=7';
+import * as G from './figures.js?v=7';
+import { CONVERSES } from './dades.js?v=7';
+import { MATES, perNivell } from './mates.js?v=7';
+import { LLENGUA, ENGINY } from './llengua.js?v=7';
 export function h(tag, a = {}, ...fills) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(a)) if (k.startsWith('on')) e[k] = v; else if (k == 'html') e.innerHTML = v; else if (k == 'style') e.style.cssText = v; else if (v !== null && v !== false && v !== undefined) e.setAttribute(k, v === true ? '' : v);
@@ -276,7 +276,7 @@ function llums(caixa, n, k) {
   const bs = t.map((_, i) => h('button', { onclick: () => { L.premLlum(t, c, i); cal.has(i) ? cal.delete(i) : cal.add(i); m++; bs.forEach(b => b.classList.remove('pista')); pinta(); const q = t.filter(Boolean).length; nota.textContent = `Queden ${q} ${q == 1 ? 'llum encès' : 'llums encesos'}.`; if (!q) k.acaba(`Tot apagat, en ${m} tocs.`, undefined, L.nota(pistes / tocs, 0, .5)) } }));
   const pinta = () => bs.forEach((b, i) => { b.classList.toggle('ences', t[i]); b.textContent = t[i] ? '💡' : ''; b.setAttribute('aria-label', `Fila ${Math.floor(i / c) + 1}, columna ${i % c + 1}: ${t[i] ? 'encès' : 'apagat'}`) });
   const files = []; for (let y = 0; y < c; y++) files.push(h('div', { 'data-grup': true }, bs.slice(y * c, y * c + c)));
-  caixa.replaceChildren(nota, h('div', { class: 'files llums', style: `--c:${c};--max:${Math.min(560, c * 110)}px` }, files), h('button', { onclick: () => { const i = [...cal][0]; if (i === undefined) return; pistes++; bs.forEach(b => b.classList.remove('pista')); bs[i].classList.add('pista'); nota.textContent = 'Prova el que té la vora gruixuda.' } }, 'Una pista')); pinta(); k.llegeix(nota.textContent);
+  caixa.replaceChildren(nota, h('div', { class: 'files llums', style: `--c:${c};--max:${Math.min(560, c * 110)}px` }, files), h('button', { onclick: () => { const i = [...cal][0]; if (i === undefined) return; pistes++; bs.forEach(b => b.classList.remove('pista')); bs[i].classList.add('pista'); nota.textContent = 'Prova el que té el requadre gruixut.' } }, 'Una pista')); pinta(); k.llegeix(nota.textContent);
 }
 
 function quadres(caixa, n, k) {
@@ -412,6 +412,6 @@ export const JOCS = [
   { id: 'simetria', grup: 'Geometria', ic: '🦋', nom: 'El mirall', desc: 'Completa el dibuix simètric', com: 'Toca els quadrets que falten perquè el dibuix quedi simètric.', munta: simetria },
   { id: 'cubs', grup: 'Geometria', ic: '📦', nom: 'Compta els cubs', desc: 'També els que no es veuen', com: 'Compta els cubs. A sota de cada cub sempre n\'hi ha d\'altres fins a terra.', munta: cubs },
   { id: 'cub', grup: 'Geometria', ic: '🎲', nom: 'El cub desplegat', desc: 'Imagina\'t com es plega', com: 'Imagina que retalles el dibuix i el plegues per fer un cub.', munta: cub },
-  { id: 'mesura', grup: 'Geometria', ic: '📐', nom: 'Mesura', desc: 'Àrees, vores i angles', com: 'Mira les mides del dibuix i fes el compte.', munta: mesura },
+  { id: 'mesura', grup: 'Geometria', ic: '📐', nom: 'Mesura', desc: 'Àrees, costats i angles', com: 'Mira les mides del dibuix i fes el compte.', munta: mesura },
   { id: 'converses', grup: 'Per parlar', ic: '☕', nom: 'Fem-la petar', desc: 'Preguntes per recordar i explicar', com: 'No hi ha respostes bones ni dolentes. Serveix per parlar amb algú o en grup.', munta: converses, senseNivell: true },
 ];
