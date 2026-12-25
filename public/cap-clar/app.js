@@ -1,9 +1,9 @@
 // Portada, opcions, mida de lletra, lectura en veu alta i maneres de fer servir la web amb dificultats de mobilitat.
-import { h, JOCS, GRUPS } from './jocs.js?v=16';
-import { adapta, DIF, MAX, deQuinze } from './logica.js?v=16';
-import * as P from './premis.js?v=16';
-import { crea, CARES, GRUPS_CARES } from './gent.js?v=16';
-import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=16';
+import { h, JOCS, GRUPS } from './jocs.js?v=17';
+import { adapta, DIF, MAX, deQuinze } from './logica.js?v=17';
+import * as P from './premis.js?v=17';
+import { crea, CARES, GRUPS_CARES } from './gent.js?v=17';
+import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=17';
 // Jugar amb algú: apagat fins que el servidor (cap-clar-servidor/) sigui en marxa i nginx hi arribi
 const SALA = false;
 const MIDES = [18, 22, 27, 33, 40], $ = i => document.getElementById(i), arrel = document.documentElement;

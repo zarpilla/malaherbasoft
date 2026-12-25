@@ -6,9 +6,9 @@ Els navegadors pregunten cada segon i mig a `POST /api/taula`. Si no respon, la 
 
 ```bash
 node --test cap-clar-servidor/servidor.test.mjs
-# actualitzar-lo (la CI de la web no ho fa):
-scp cap-clar-servidor/{servidor.mjs,compose.yaml,nginx.sh} webcoop@malaherbasoft.cat:cap-clar/
-ssh webcoop@malaherbasoft.cat 'cd ~/cap-clar && docker compose up -d --force-recreate'
+# actualitzar-lo (la CI de la web no ho fa); SERVIDOR=usuari@màquina
+scp cap-clar-servidor/{servidor.mjs,compose.yaml,nginx.sh} "$SERVIDOR":cap-clar/
+ssh "$SERVIDOR" 'cd ~/cap-clar && docker compose up -d --force-recreate'
 ```
 
 La ruta a nginx es posa un sol cop amb `sudo ~/cap-clar/nginx.sh` (`enrere` la treu).

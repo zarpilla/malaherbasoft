@@ -1,5 +1,6 @@
 // node eines/cap-clar/prova-exercicis.mjs [mostra]   (amb «mostra», escriu un exemple fàcil i un de difícil de cada)
-import assert from 'node:assert/strict'; import { MATES, roma, enLletres } from '../../public/cap-clar/mates.js'; import { LLENGUA, ENGINY } from '../../public/cap-clar/llengua.js';
+import assert from 'node:assert/strict'; const V = (await import('node:fs')).readFileSync(new URL('../../public/cap-clar/index.html', import.meta.url), 'utf8').match(/\?v=\d+/)[0], W = f => import(`../../public/cap-clar/${f}.js${V}`); // la mateixa versió que la web: si no, Node en carregaria dues còpies
+const { MATES, roma, enLletres } = await W('mates'), { LLENGUA, ENGINY } = await W('llengua'); await W('mes');
 const mostra = process.argv[2]; let k = 0, mal = 0; const poques = {};
 for (const t of [...MATES, ...LLENGUA, ...ENGINY]) {
   if (mostra) console.log('\n## ' + t.nom);

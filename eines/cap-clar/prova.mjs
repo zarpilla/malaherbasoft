@@ -1,7 +1,8 @@
 // Prova de la lògica de Cap clar: node eines/cap-clar/prova.mjs
 import assert from 'node:assert/strict';
 import * as L from '../../public/cap-clar/logica.js';
-import { DITES } from '../../public/cap-clar/dades.js';
+import { MES_CONVERSES } from '../../public/cap-clar/cultura.js';
+const { DITES } = L;
 const unics = l => assert.equal(new Set(l).size, l.length, JSON.stringify(l));
 for (let n = 1; n <= 15; n++) {
   for (let i = 0; i < 400; i++) {
@@ -23,6 +24,8 @@ for (let n = 1; n <= 15; n++) {
   console.log(`nivell ${n}: sudoku ${buits} (${ts / 8 | 0} ms) · màquina guanya ${gm}/4 contra el nivell 3, jugada màx. ${max} ms · quadres ${tq / 5 | 0} ms`);
 }
 for (const [m, s] of [[255, 'un quart de cinc'], [270, 'dos quarts de cinc'], [275, 'dos quarts i cinc de cinc'], [60, 'la una'], [765, 'tres quarts d\'una'], [630, 'dos quarts d\'onze'], [0, 'les dotze'], [245, 'les quatre i cinc']]) assert.equal(L.enParaules(m), s);
-unics(DITES.map(d => d[1])); assert.deepEqual(L.encerts([1, 1, 2], [1, 2, 1]), [2, 1, 1]); assert.deepEqual(L.encerts([0, 1, 2], [1, 1, 1]), [0, 2, 0]); assert.deepEqual(L.veins(0, 3, 3), [1, 3]); assert.deepEqual(L.veins(1, 3, 3), [0, 2, 4]); assert.deepEqual(L.veins(3, 3, 3), [4, 0, 6]); assert.deepEqual(L.veins(8, 3, 3), [7, 5]);
+unics(DITES.map(d => d[1])); unics(DITES.map(d => d[0])); unics(MES_CONVERSES);
+for (let n = 1; n <= 15; n++) for (let i = 0; i < 3000; i++) { const x = L.cultura(n); unics(x.ops); assert(x.ops.includes(x.bona) && x.ops.length >= 2, x.q); if (n > 3) assert(x.ops.length >= 3, x.q) }
+ assert.deepEqual(L.encerts([1, 1, 2], [1, 2, 1]), [2, 1, 1]); assert.deepEqual(L.encerts([0, 1, 2], [1, 1, 1]), [0, 2, 0]); assert.deepEqual(L.veins(0, 3, 3), [1, 3]); assert.deepEqual(L.veins(1, 3, 3), [0, 2, 4]); assert.deepEqual(L.veins(3, 3, 3), [4, 0, 6]); assert.deepEqual(L.veins(8, 3, 3), [7, 5]);
 { let n = 1, e; const va = x => ({ n, e } = L.adapta(n, e, x)); for (let i = 0; i < 4; i++) va(1); assert.equal(n, 5, 'al principi puja de pressa'); va(1); assert.equal(n, 5); va(1); assert.equal(n, 6); va(-1); assert.equal(n, 6); va(-1); assert.equal(n, 5); va(1); va(0); va(1); assert.equal(n, 5); for (let i = 0; i < 60; i++) va(1); assert.equal(n, L.MAX); for (let i = 0; i < 60; i++) va(-1); assert.equal(n, 1) }
 console.log('tot bé');

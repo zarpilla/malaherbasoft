@@ -1,5 +1,7 @@
 // Lògica pura (sense pantalla): es pot provar amb Node (eines/cap-clar/prova.mjs).
-import { DIBUIXOS, PARAULES, NOM, PROPERES, DITES, CULTURA, CAPITALS } from './dades.js?v=16';
+import { DIBUIXOS, PARAULES, NOM, PROPERES, DITES as DITES0, CULTURA, CAPITALS } from './dades.js?v=17';
+import { MES_DITES, MES_CULTURA, PARELLES } from './cultura.js?v=17';
+export const DITES = [...DITES0, ...MES_DITES];
 // Els generadors van de l'1 al 15; la persona veu 10 nivells, i del 7 en amunt són els difícils de debò
 export const DIF = [1, 2, 4, 5, 7, 9, 11, 12, 14, 15], MAX = DIF.length;
 export const deQuinze = v => { const i = DIF.findIndex(d => d >= v); return i < 0 ? MAX : i + 1 }; // d'una dificultat 1–15 al nivell que s'hi assembla més
@@ -230,8 +232,11 @@ export function diferent(n) {
 
 export function cultura(n) {
   const T = Math.ceil(n / 5) - 1, k = [2, 3, 3, 4, 4, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4][n - 1], cs = CAPITALS[T];
-  if (Math.random() < .3) { const [p, b] = tria(cs); return { q: `Quina és la capital d'aquest país: ${p}?`, bona: b, ops: barreja([b, ...barreja(cs.filter(x => x[1] != b)).slice(0, k - 1).map(x => x[1])]) } }
-  const x = tria(CULTURA[T]); return { q: x.p, bona: x.b, ops: barreja([x.b, ...barreja(x.m).slice(0, k - 1)]) };
+  const de = (q, [p, b], l) => ({ q, bona: b, ops: barreja([b, ...barreja([...new Set(l.map(x => x[1]))].filter(x => x != b)).slice(0, k - 1)]) });
+  const soltes = [...CULTURA[T], ...MES_CULTURA[T]], grups = PARELLES.filter(g => g[2].includes(T)), r = Math.random();
+  if (r < .1) { const x = tria(cs); return de(`Quina és la capital d'aquest país: ${x[0]}?`, x, cs) }
+  if (r < .5) { const [q, l] = tria(grups), x = tria(l); return de(q(x[0]), x, l) }
+  const x = tria(soltes); return { q: x.p, bona: x.b, ops: barreja([x.b, ...barreja(x.m).slice(0, k - 1)]) };
 }
 const dec = x => String(x).replace('.', ',');
 export function endreca(n) {

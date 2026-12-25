@@ -1,5 +1,5 @@
 // Exercicis de matemàtiques, per temes. Cada un: [nom, nivell mínim, nivell màxim (quan surten barrejats), n => pregunta]
-import { ent, tria, barreja, vora } from './logica.js?v=16';
+import { ent, tria, barreja, vora } from './logica.js?v=17';
 export const S = (n, a, b) => Math.round(a + (b - a) * (n - 1) / 14); // de a (nivell 1) a b (nivell 15)
 export const f = x => { const s = Math.abs(+x.toFixed(6)).toString().split('.'); if (s[0].length > 4) s[0] = s[0].replace(/\B(?=(\d{3})+$)/g, '.'); return (x < 0 && +x.toFixed(6) ? '−' : '') + s.join(',') };
 export const quants = n => n < 4 ? 3 : n < 10 ? 4 : 6;
@@ -18,7 +18,8 @@ const mcd = (a, b) => b ? mcd(b, a % b) : Math.abs(a), mcm = (a, b) => a * b / m
 const divisors = x => Array.from({ length: x }, (_, i) => i + 1).filter(d => x % d == 0), P10 = [10, 100, 1000];
 const fr = (a, b) => { const g = mcd(a, b); a /= g; b /= g; return b == 1 ? f(a) : `${f(a)}/${b}` }, val = s => { const [a, b = 1] = s.replace('−', '-').split('/'); return a / b };
 const F = (n, q, a, b, mal = [], o) => { const r = fr(a, b), v = a / b; return T(n, q, r, genera(9, () => { const m = mal.length && Math.random() < .5 ? tria(mal) : [Math.max(1, a + ent(-2, 2)), Math.max(2, b + ent(-2, 2))]; return m[1] > 0 && Math.abs(m[0] / m[1] - v) > 1e-9 ? fr(...m) : null }), o) };
-const neg = x => x < 0 ? `(${f(x)})` : f(x), sg = x => x < 0 ? `− ${f(-x)}` : `+ ${f(x)}`, rep = (k, g) => Array.from({ length: k }, g);
+const neg = x => x < 0 ? `(${f(x)})` : f(x), sg = x => x < 0 ? `− ${f(-x)}` : `+ ${f(x)}`;
+export const rep = (k, g) => Array.from({ length: k }, g);
 const difs = (k, a, b) => { const s = new Set(); while (s.size < k) s.add(ent(a, b)); return [...s] };
 const sup = x => String(x).replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).replace('-', '⁻');
 const ROMA = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
