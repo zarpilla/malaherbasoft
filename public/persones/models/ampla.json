@@ -4,6 +4,12 @@
  "pell": "middleage_caucasian_female",
  "celles": "eyebrow006",
  "cabell": "ponytail01",
+ "gep": 0,
+ "cuixa": [
+  0.0894,
+  0.1281,
+  0.1593
+ ],
  "imc": [
   [
    -1.0,

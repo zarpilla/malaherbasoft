@@ -4,6 +4,12 @@
  "pell": "young_african_male",
  "celles": "eyebrow003",
  "cabell": "afro01",
+ "gep": 0,
+ "cuixa": [
+  0.1151,
+  0.1259,
+  0.1482
+ ],
  "imc": [
   [
    -1.0,

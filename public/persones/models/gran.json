@@ -4,6 +4,12 @@
  "pell": "old_caucasian_male",
  "celles": "eyebrow010",
  "cabell": "short02",
+ "gep": 1,
+ "cuixa": [
+  0.0932,
+  0.1071,
+  0.1289
+ ],
  "imc": [
   [
    -1.0,
