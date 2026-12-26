@@ -7,18 +7,26 @@ const $ = id => document.getElementById(id), P = new URLSearchParams(location.se
 const GENT = { jove: 'Dona jove', gran: 'Home gran', ampla: 'Dona corpulenta', alt: 'Home molt alt' }
 // cada opció: nom i, si és roba, les zones de pell que tapa
 const PECES = {
-  cabell: { nom: 'Cabell', op: { short02: 'Curt', melena: 'Mitja melena', ponytail01: 'Cua', afro01: 'Afro', cap: 'Sense' } },
-  dalt: { nom: 'Part de dalt', op: { samarreta: 'Samarreta', jersei: 'Jersei', top: 'Màniga tres quarts' } },
-  baix: { nom: 'Part de baix', op: { pantalons: 'Pantalons', curts: 'Pantalons curts', faldilla: 'Faldilla' } },
+  cabell: { nom: 'Cabell', op: { short02: 'Curt', short01: 'Curt pentinat', melena: 'Mitja melena', serrell: 'Melena amb serrell', ponytail01: 'Cua', braid01: 'Trena', long01: 'Llarg', afro01: 'Afro', cap: 'Sense' } },
+  dalt: { nom: 'Part de dalt', op: { samarreta: 'Samarreta', polo: 'Polo', camisa: 'Camisa', jersei: 'Jersei de punt', dessuadora: 'Dessuadora', top: 'Màniga tres quarts' } },
+  baix: { nom: 'Part de baix', op: { texans: 'Texans', vestir: 'Pantalons de vestir', curts: 'Pantalons curts', faldilla: 'Faldilla' } },
   peus: { nom: 'Sabates', op: { shoes01: 'De cuir', shoes05: 'Esportives' } },
 }
-const TAPA = { jersei: ['brac', 'avantbrac'], top: ['brac'], pantalons: ['cuixa', 'sobregenoll', 'genoll', 'cama'], faldilla: ['cuixa', 'sobregenoll'], curts: ['cuixa'] }
-const GRA = { samarreta: ['Fabric062', 14, .35], top: ['Fabric062', 14, .3], jersei: ['Fabric045', 7, .9], pantalons: ['Fabric030', 9, .5], curts: ['Fabric030', 9, .5], faldilla: ['Fabric030', 9, .4] }
+const LLARG = ['cuixa', 'sobregenoll', 'genoll', 'cama']
+// geo: la malla (dues peces en poden compartir una); gra: textura, repeticions i relleu; punt: amplada (m) del canalé de coll, baix i puny; cus: distància del pespunt a la vora; fil: quant destaca
+const ROBA = {
+  samarreta: { gra: ['Fabric062', 14, .3], punt: [.017, 0, 0], cus: .02 }, polo: { gra: ['Fabric062', 11, .55], punt: [0, 0, .022], cus: .02, tapa: [] },
+  camisa: { gra: ['Fabric030', 16, .25], punt: [0, 0, 0], cus: .012, puny: .055, tapa: ['brac', 'avantbrac'] }, jersei: { gra: ['Fabric045', 7, .5], punt: [.024, .05, .05], tapa: ['brac', 'avantbrac'] },
+  dessuadora: { geo: 'jersei', gra: ['Fabric062', 9, .5], punt: [.024, .055, .055], tapa: ['brac', 'avantbrac'] }, top: { gra: ['Fabric062', 14, .25], punt: [0, 0, 0], cus: .015, tapa: ['brac'] },
+  texans: { geo: 'pantalons', gra: ['Fabric030', 13, .75], punt: [0, 0, 0], cus: .014, fil: '#c98d4a', tapa: LLARG }, vestir: { geo: 'pantalons', gra: ['Fabric030', 16, .2], punt: [0, 0, 0], tapa: LLARG },
+  curts: { gra: ['Fabric030', 11, .45], punt: [0, 0, 0], cus: .022, tapa: ['cuixa'] }, faldilla: { gra: ['Fabric030', 14, .25], punt: [0, 0, 0], cus: .025, tapa: ['cuixa', 'sobregenoll'] },
+}
+const geo = k => ROBA[k].geo ?? k, ESTAMPAT = ['Llis', 'Ratlles', 'Quadres']
 const INI = {
-  jove: { dona: 1, cabell: 'melena', dalt: 'samarreta', baix: 'pantalons', peus: 'shoes05', c: ['#2a1d18', '#c8573a', '#34495e', '#ffffff'] },
-  gran: { cabell: 'short02', dalt: 'jersei', baix: 'pantalons', peus: 'shoes01', c: ['#c9c6c0', '#4d6350', '#6b5d4c', '#ffffff'] },
-  ampla: { dona: 1, fort: .55, cabell: 'ponytail01', dalt: 'top', baix: 'faldilla', peus: 'shoes01', imc: 30, c: ['#7a4526', '#2f6f73', '#3a3440', '#ffffff'] },
-  alt: { cabell: 'afro01', dalt: 'samarreta', baix: 'curts', peus: 'shoes05', c: ['#1d1613', '#d9a93b', '#46505a', '#ffffff'] },
+  jove: { dona: 1, cabell: 'melena', dalt: 'samarreta', ull: 'brown', pentinats: ['melena', 'serrell', 'ponytail01', 'braid01', 'long01'], baix: 'texans', peus: 'shoes05', c: ['#2a1d18', '#b5523b', '#3f4f63', '#ffffff'] },
+  gran: { ull: 'grey', pentinats: ['short02', 'short01', 'cap'], sense: ['musculat', 'corbes', 'malucs', 'atletic'], cabell: 'short02', dalt: 'jersei', baix: 'vestir', peus: 'shoes01', c: ['#c9c6c0', '#4d6350', '#6b5d4c', '#ffffff'] },
+  ampla: { dona: 1, fort: .55, ull: 'green', pentinats: ['ponytail01', 'melena', 'braid01', 'long01', 'serrell'], sense: ['musculat', 'prim', 'atletic'], cabell: 'ponytail01', dalt: 'camisa', baix: 'faldilla', peus: 'shoes01', imc: 28.5, c: ['#7a4526', '#2f6f73', '#3a3440', '#ffffff'] },
+  alt: { ull: 'brown', pentinats: ['afro01', 'short01', 'cap'], sense: ['corbes', 'malucs'], barba: 1, cabell: 'afro01', dalt: 'samarreta', baix: 'curts', peus: 'shoes05', c: ['#1d1613', '#d9a93b', '#46505a', '#ffffff'] },
 }
 const ORDRE = Object.keys(PECES)
 const r = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true }); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1
@@ -34,24 +42,63 @@ const gt = new THREE.CanvasTexture(gc); gt.wrapS = gt.wrapT = THREE.RepeatWrappi
 const terra = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ map: gt, roughness: 1 })); terra.rotation.x = -Math.PI / 2; terra.receiveShadow = true; esc.add(terra)
 const tl = new THREE.TextureLoader(), cau = {}
 const tex = (n, color = true) => cau[n] ??= (t => { t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (color) t.colorSpace = THREE.SRGBColorSpace; return t })(tl.load(`textures/${n}.webp?v=${VER}`))
-const VER = '3', gl = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), carrega = u => gl.loadAsync(u)
+const VER = '4', gl = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), carrega = u => gl.loadAsync(u)
 let mov, movInfo, refPelvis
 const gent = {}
-// de la part de baix, el tros que queda sota la de dalt no es dibuixa: així no la pot travessar, amb cap forma ni moviment
-function tallat(m, p) {
-  p.vora ??= { value: 1e9 }
-  m.onBeforeCompile = s => { s.uniforms.uVora = p.vora; s.vertexShader = 'varying float vAlt;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAlt = position.y;'); s.fragmentShader = 'varying float vAlt; uniform float uVora;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif (vAlt > uVora) discard;') }
-  return m
+const DET = await fetch(`textures/detalls.json?v=${VER}`).then(x => x.json())
+// la roba: gra de la tela + dibuix de la peça (detalls.py) + vores (canalé i pespunts) segons la distància a la vora, que porta la malla a uv1.
+// De la part de baix, el tros que queda sota la de dalt no es dibuixa: així no la pot travessar, amb cap forma ni moviment
+function teixit(p, k) {
+  const R = ROBA[k], [t, rep, f] = R.gra, nt = tex(t + '_n', false).clone(); nt.repeat.set(rep * 4, rep * 4); nt.needsUpdate = true; const baix = k in PECES.baix.op
+  const m = new THREE.MeshStandardMaterial({ normalMap: nt, normalScale: new THREE.Vector2(f, f), roughness: k === 'camisa' || k === 'vestir' ? .82 : .95, side: 2, vertexColors: true }), net = n => { const x = tex(n, false); x.wrapS = x.wrapT = THREE.ClampToEdgeWrapping; return x }
+  p.vora ??= { value: 1e9 }; const u = m.userData.u = { uDetN: { value: net(`det_${k}_n`) }, uDetM: { value: net(`det_${k}_m`) }, uRect: { value: new THREE.Vector4(...DET[k]) }, uPunt: { value: new THREE.Vector3(...R.punt) }, uCus: { value: new THREE.Vector2(R.cus ?? 0, R.puny ?? R.cus ?? 0) }, uFil: { value: new THREE.Color() }, uBoto: { value: new THREE.Color('#e9e4d8') }, uEst: { value: 0 }, uCol2: { value: new THREE.Color() }, uVora: baix ? p.vora : { value: 1e9 } }
+  m.onBeforeCompile = s => {
+    Object.assign(s.uniforms, u)
+    s.vertexShader = 'attribute vec2 uv1; attribute vec2 uv2; uniform vec4 uRect; varying vec2 vDet, vVora, vTela, vRep; varying float vAlt;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAlt = position.y; vDet = (uv - uRect.xy) * uRect.zw; vVora = uv1; vTela = uv * 4.; vRep = vec2(uv2.x, uv2.y);')
+    s.fragmentShader = `uniform sampler2D uDetN, uDetM; uniform vec3 uPunt, uFil, uBoto, uCol2; uniform vec2 uCus; uniform float uVora; uniform int uEst; varying vec2 vDet, vVora, vTela, vRep; varying float vAlt;
+      float quina(vec2 v) { return floor(v.x / 20. + .001); }
+      float ampPunt(float k) { return k < .5 ? uPunt.x : k < 1.5 ? uPunt.y : k < 2.5 ? uPunt.z : 0.; }
+      float vorera(vec2 v, float prim) { float k = quina(v), s = v.x - 20. * k, d = 1. - v.y, a = ampPunt(k), h = 0.;
+        if (a > 0.) { h += (1. - smoothstep(a - .001, a + .001, d)) * (.0009 * cos(s * 1047.2) * prim + .0006) - .0006 * exp(-pow((d - a) / .0022, 2.)); }
+        else if (k > .5 || uPunt.x > 0.) { float c = k > 2.5 ? .005 : k > 1.5 ? uCus.y : uCus.x; if (c > 0.) h -= .0005 * exp(-pow((d - c) / .0016, 2.)) - .0004 * (1. - smoothstep(c - .001, c + .001, d)); }
+        return h; }
+      ` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+        if (vAlt > uVora) discard;
+        vec4 dm = texture2D(uDetM, vDet); float kV = quina(vVora), sV = vVora.x - 20. * kV, dV = 1. - vVora.y, aP = ampPunt(kV), enP = aP > 0. ? 1. - smoothstep(aP - .001, aP + .001, dV) : 0., prim = 1. - smoothstep(.0014, .0035, fwidth(vVora.x));
+        if (uEst > 0 && kV < 2.5) { bool br = dm.a > .8; vec2 q = br ? vec2(vTela.y, 1. - vRep.y) : vec2(vTela.x, 1. - vRep.x); vec2 w = fwidth(q) + 1e-5;
+          if (uEst == 1) { float x = abs(fract(q.y / .044) - .5) * .044; diffuseColor.rgb = mix(diffuseColor.rgb, uCol2 * vColor.r, smoothstep(.0145 - w.y, .0145 + w.y, x) * (1. - enP)); }
+          else { vec2 x = abs(fract(q / .058) - .5) * .058, y = smoothstep(vec2(.016) - w, vec2(.016) + w, x), z = 1. - smoothstep(vec2(.0012), vec2(.0012) + w, x); diffuseColor.rgb = mix(diffuseColor.rgb, uCol2 * vColor.r, (y.x + y.y) * .36 * (1. - enP)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .82, .72) * vColor.r, max(z.x, z.y) * .4); } }
+        diffuseColor.rgb *= dm.r * 1.5; diffuseColor.rgb = mix(diffuseColor.rgb, uFil * vColor.r, dm.g * .75); diffuseColor.rgb = mix(diffuseColor.rgb, uBoto * vColor.r, dm.b);
+        diffuseColor.rgb *= 1. - enP * prim * .22 * (.5 - .5 * cos(sV * 1047.2));
+        if (aP <= 0.) { float c = kV > 2.5 ? .005 : kV > 1.5 ? uCus.y : uCus.x; if (c > 0. && kV > .5) diffuseColor.rgb = mix(diffuseColor.rgb, uFil * vColor.r, .6 * exp(-pow((dV - c) / .0011, 2.))); }`)
+      .replace('#include <normal_fragment_maps>', `vec3 mapN = texture2D(normalMap, vNormalMapUv).xyz * 2. - 1.; mapN.xy *= normalScale; vec3 dn = texture2D(uDetN, vDet).xyz * 2. - 1.; mapN.xy += dn.xy / max(dn.z, .3); normal = normalize(tbn * mapN);
+        if (dV < .08) { vec2 vx = dFdx(vVora), vy = dFdy(vVora); if (abs(vx.x) + abs(vy.x) < .5) { float h0 = vorera(vVora, prim), hx = vorera(vVora + vx, prim) - h0, hy = vorera(vVora + vy, prim) - h0; vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float de = dot(sx, r1) * faceDirection; normal = normalize(abs(de) * normal - sign(de) * (hx * r1 + hy * r2)); } }`)
+  }
+  m.customProgramCacheKey = () => 'teixit'; return m
 }
 function vores(p) {      // l'alçada del baix de cada peça de dalt, en les unitats de la malla (en repòs)
   const box = o => { const a = o.geometry.attributes.position; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = a.getY(i); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y) } return [x0, x1, y0, y1] }
   const u = (box(p.pell.cap)[3] - box(p.peca['peus:shoes01'])[2]) / p.info.alt; p.hem = {}
-  for (const k in PECES.dalt.op) { const o = p.peca['dalt:' + k], a = o.geometry.attributes.position, [x0, x1] = box(o), c = (x0 + x1) / 2, l = []; for (let i = 0; i < a.count; i++) if (Math.abs(a.getX(i) - c) < .12 * u) l.push(a.getY(i)); p.hem[k] = Math.min(...l) + .07 * u }
+  for (const k of new Set(Object.keys(PECES.dalt.op).map(geo))) { const o = p.peca['dalt:' + k], a = o.geometry.attributes.position, [x0, x1] = box(o), c = (x0 + x1) / 2, l = []; for (let i = 0; i < a.count; i++) if (Math.abs(a.getX(i) - c) < .12 * u) l.push(a.getY(i)); p.hem[k] = Math.min(...l) + .07 * u }
 }
-// la pell: on hi ha cuir cabellut, el color del cabell (si en porta)
+// la pell: relleu propi, llavis més humits, on hi ha cuir cabellut el color del cabell, la barba, i la llum que hi entra una mica (vermellosa, al límit de l'ombra)
 function pell(p, info) {
-  const m = new THREE.MeshStandardMaterial({ map: tex('pell_' + info.pell), roughness: .62, vertexColors: true, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2 }); p.cuir = { color: { value: new THREE.Color() }, k: { value: 1 } }
-  m.onBeforeCompile = s => { s.uniforms.uCab = p.cuir.color; s.uniforms.uCuir = p.cuir.k; s.fragmentShader = 'uniform vec3 uCab; uniform float uCuir;\n' + s.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.rgb = mix(diffuseColor.rgb, uCab * .55, smoothstep(.35, .9, vColor.r) * uCuir);') }
+  const m = new THREE.MeshStandardMaterial({ map: tex('pell_' + info.pell), normalMap: tex(`pell_${info.pell}_n`, false), normalScale: new THREE.Vector2(.8, .8), roughness: .58, vertexColors: true, polygonOffset: true, polygonOffsetFactor: 3, polygonOffsetUnits: 40 }); p.cuir = { color: { value: new THREE.Color() }, k: { value: 1 }, barba: { value: 0 } }
+  m.onBeforeCompile = s => {
+    s.uniforms.uCab = p.cuir.color; s.uniforms.uCuir = p.cuir.k; s.uniforms.uBarba = p.cuir.barba
+    s.fragmentShader = 'uniform vec3 uCab; uniform float uCuir, uBarba;\nfloat gra(vec2 q) { return fract(sin(dot(floor(q), vec2(12.9898, 78.233))) * 43758.5453); }\n' + s.fragmentShader.replace('#include <color_fragment>', `diffuseColor.rgb = mix(diffuseColor.rgb, uCab * .55, smoothstep(.35, .9, vColor.r) * uCuir);
+      if (uBarba > 0.) { float b = vColor.g * uBarba, l = smoothstep(.0012, .0004, fwidth(vMapUv.x)), n = mix(.5, gra(vMapUv * 1500.), l); diffuseColor.rgb = mix(diffuseColor.rgb, uCab * vec3(.62, .55, .47), clamp(b * (.35 + .75 * n) , 0., .93)); }
+      diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1., .86, .86), vColor.b * .6);`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .36, vColor.b); roughnessFactor = mix(roughnessFactor, .9, vColor.g * min(1., uBarba));')
+      .replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', 'float cru = dot( geometryNormal, directLight.direction ); vec3 irradiance = max( vec3( dotNL ), pow( clamp( ( vec3( cru ) + vec3( .30, .10, .06 ) ) / vec3( 1.30, 1.10, 1.06 ), 0., 1. ), vec3( 1.25 ) ) ) * directLight.color;'))
+  }
+  return m
+}
+// els ulls: cadascun gira sobre el seu centre
+function ulls(p, o) {
+  const m = new THREE.MeshStandardMaterial({ color: '#efe9e4', roughness: .1, alphaTest: .3 }), a = o.geometry.attributes.position, c = [new THREE.Vector3(), new THREE.Vector3()], n = [0, 0]; let mx = 0; for (let i = 0; i < a.count; i++) mx += a.getX(i) / a.count
+  const v = new THREE.Vector3(); for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); const k = v.x > mx ? 1 : 0; c[k].add(v); n[k]++ } c.forEach((x, i) => x.divideScalar(n[i])); p.mira = { value: new THREE.Vector2() }
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, { uMira: p.mira, uC0: { value: c[0] }, uC1: { value: c[1] }, uMig: { value: mx } }); s.vertexShader = 'uniform vec2 uMira; uniform vec3 uC0, uC1; uniform float uMig;\nmat3 gira() { float a = cos(uMira.x), b = sin(uMira.x), c = cos(uMira.y), d = sin(uMira.y); return mat3(a, 0., -b, 0., 1., 0., b, 0., a) * mat3(1., 0., 0., 0., c, -d, 0., d, c); }\n' + s.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = gira() * objectNormal;').replace('#include <begin_vertex>', 'vec3 cU = position.x > uMig ? uC1 : uC0; vec3 transformed = cU + gira() * (position - cU);') }
   return m
 }
 async function fes(q) {
@@ -61,12 +108,13 @@ async function fes(q) {
     if (!o.isMesh) return
     const n = o.material.name; o.frustumCulled = false; o.castShadow = o.receiveShadow = true; let m
     if (n.startsWith('pell_')) { m = p.matPell ??= pell(p, info); p.pell[n.slice(5)] = o }
-    else if (n === 'ulls') m = new THREE.MeshStandardMaterial({ map: tex('ull_' + (q === 'gran' ? 'grey' : q === 'ampla' ? 'green' : 'brown')), roughness: .12, transparent: false, alphaTest: .3 })
+    else if (n === 'ulls') m = p.mats.ulls = ulls(p, o)
+    else if (n === 'dents' || n === 'llengua') { m = new THREE.MeshStandardMaterial({ map: n === 'dents' ? null : tex(n), color: n === 'dents' ? '#f3ece0' : '#b98a86', roughness: .3, emissive: n === 'dents' ? '#3a342e' : '#000' }); o.castShadow = o.receiveShadow = false; (p.boca ??= []).push(o) }
     else if (n === 'celles') { m = p.mats.celles = new THREE.MeshStandardMaterial({ map: tex(info.celles), transparent: true, depthWrite: false, roughness: .9 }); o.castShadow = false }
     else if (n === 'pestanyes') { m = new THREE.MeshStandardMaterial({ map: tex('pestanyes'), color: '#1a1210', opacity: q === 'jove' || q === 'ampla' ? .9 : .45, transparent: true, depthWrite: false, roughness: .9, side: 2 }); o.castShadow = false }
-    else if (n.startsWith('cabell_')) { m = p.mats.cabell ??= {}; m = m[n] = new THREE.MeshStandardMaterial({ map: tex(n), alphaTest: .42, alphaToCoverage: true, roughness: n.endsWith('afro01') ? 1 : .55, side: 2 }); p.peca['cabell:' + n.slice(7)] = o }
+    else if (n.startsWith('cabell_')) { m = p.mats.cabell ??= {}; m = m[n] = new THREE.MeshPhysicalMaterial({ alphaTest: .42, alphaToCoverage: true, roughness: n.endsWith('afro01') ? 1 : .5, specularIntensity: n.endsWith('afro01') ? .15 : 1, anisotropy: n.endsWith('afro01') ? 0 : .6, anisotropyRotation: Math.PI / 2, side: 2 }); p.peca['cabell:' + n.slice(7)] = o }
     else if (n.startsWith('sabates_')) { m = p.mats[n] = new THREE.MeshStandardMaterial({ map: tex(n.slice(8)), roughness: .6 }); p.peca['peus:' + n.slice(8)] = o }
-    else { const k = n.slice(5), [t, rep0, f] = GRA[k], rep = rep0 * 4, nt = tex(t + '_n', false).clone(); nt.repeat.set(rep, rep); nt.needsUpdate = true; m = p.mats[k] = (PECES.baix.op[k] ? tallat : x => x)(new THREE.MeshStandardMaterial({ normalMap: nt, normalScale: new THREE.Vector2(f, f), roughness: .93, side: 2, vertexColors: true }), p); p.peca[(PECES.dalt.op[k] ? 'dalt:' : 'baix:') + k] = o }
+    else { const k = n.slice(5); m = o.material; p.peca[(Object.keys(PECES.dalt.op).some(x => geo(x) === k) ? 'dalt:' : 'baix:') + k] = o }
     o.material = m; if (o.morphTargetDictionary) p.morfs.push(o)
   })
   p.arrel.add(g.scene); p.mixer = new THREE.AnimationMixer(g.scene); const pv = g.scene.getObjectByName('Bip01_Pelvis').position.clone(), k = info.maluc / movInfo.maluc; p.k = k
@@ -75,7 +123,7 @@ async function fes(q) {
     const v = t.values.slice(); for (let i = 0; i < v.length; i++) v[i] = pv.getComponent(i % 3) + (v[i] - refPelvis.getComponent(i % 3)) * k; return new THREE.VectorKeyframeTrack(t.name, t.times, v)
   }))]))
   // el tamboret per seure, a l'alçada de cadascú
-  p.seient = new THREE.Mesh(new THREE.CylinderGeometry(.19, .17, 1, 28), new THREE.MeshStandardMaterial({ color: '#8b8f8a', roughness: .9 })); p.seient.castShadow = p.seient.receiveShadow = true; p.seient.visible = false; p.arrel.add(p.seient); p.pelvis = g.scene.getObjectByName('Bip01_Pelvis'); p.cap = g.scene.getObjectByName('Bip01_Head')
+  p.seient = new THREE.Mesh(new THREE.CylinderGeometry(.19, .17, 1, 28), new THREE.MeshStandardMaterial({ color: '#8b8f8a', roughness: .9 })); p.seient.castShadow = p.seient.receiveShadow = true; p.seient.visible = false; p.arrel.add(p.seient); p.pelvis = g.scene.getObjectByName('Bip01_Pelvis'); p.cap = g.scene.getObjectByName('Bip01_Head'); g.scene.updateMatrixWorld(true); p.cap0 = p.cap.getWorldQuaternion(new THREE.Quaternion()).invert(); p.expr = {}; p.guaita = { t: 0, x: 0, y: 0, cam: 1 }
   p.obre = [['Bip01_L_UpperArm', 1], ['Bip01_R_UpperArm', -1], ['Bip01_L_Thigh', .22], ['Bip01_R_Thigh', -.22]].map(([n, k]) => ({ o: g.scene.getObjectByName(n), k, q: new THREE.Quaternion() })); p.obre.forEach(x => x.q.copy(x.o.quaternion)); p.esp = p.obre.slice(0, 2).map(x => ({ o: x.o, p: x.o.position.clone() }))
   vores(p); vesteix(p); return gent[q] = p
 }
@@ -85,14 +133,14 @@ const imcDe = (info, t) => { const L = info.imc, i = Math.min(L.length - 2, Math
 const FORMA = { fort: 'Musculatura', espatlles: 'Espatlles', cintura: 'Cintura', malucs: 'Malucs', panxa: 'Panxa', pit: 'Pit' }, FORMA0 = { fort: 0, cintura: 0, espatlles: 0, malucs: 0, panxa: 0, pit: 0 }
 // [nom, forma, IMC d'un home, IMC d'una dona]
 const TIPUS = {
-  prim: ['Prim', { fort: -.3, panxa: -.2 }, 20, 17.8], atletic: ['Atlètic', { fort: .7, espatlles: .4, cintura: -.5, panxa: -.3, malucs: .1 }, 22.5, 19.6], musculat: ['Molt musculat', { fort: 1, espatlles: .85, cintura: -.4, panxa: -.3 }, 25, 21.5],
+  prim: ['Prim', { fort: -.3, panxa: -.2 }, 20.5, 18.8], atletic: ['Atlètic', { fort: .7, espatlles: .4, cintura: -.5, panxa: -.3, malucs: .1 }, 23, 20.5], musculat: ['Molt musculat', { fort: 1, espatlles: .85, cintura: -.4, panxa: -.3 }, 25, 22],
   malucs: ['De malucs amples', { malucs: .9, espatlles: -.25, cintura: -.4, pit: .1 }, 24, 22.5], espatlles: ['D\'espatlles amples', { espatlles: 1, fort: .4, malucs: -.5 }, 23, 20.5], corbes: ['Amb corbes', { malucs: .6, pit: .7, cintura: -.7, panxa: -.2 }, 23, 21.8],
-  panxa: ['Amb panxa', { panxa: 1, malucs: -.3, fort: -.2, cintura: .4 }, 27, 25], robust: ['Robust', { fort: .8, espatlles: .7, panxa: .3, cintura: .3 }, 31, 29], rodo: ['Rodó', { fort: -.4, malucs: .4, panxa: .4, cintura: .5, pit: .4 }, 34, 33],
+  panxa: ['Amb panxa', { panxa: 1, malucs: -.3, fort: -.2, cintura: .4 }, 26.5, 25], robust: ['Robust', { fort: .8, espatlles: .7, panxa: .3, cintura: .3 }, 28.5, 27], rodo: ['Rodó', { fort: -.4, malucs: .4, panxa: .4, cintura: .5, pit: .4 }, 31, 30],
 }
 const forma = (p, k) => k === 'fort' ? p.est.fort * (INI[p.q].fort ?? 1) : k !== 'pit' ? p.est[k] : p.info.efecte.pit ? p.est.pit * (p.est.pit > 0 ? 1 - p.info.cup : p.info.cup) : 0
 // l'IMC amb la forma: el que hi afegeix cada una, segons si el cos és prim, normal o gras
 const imcCos = (p, t) => { let x = imcDe(p.info, t); for (const [k, [a, b, c]] of Object.entries(p.info.efecte)) x += forma(p, k) * (t < 0 ? b + (a - b) * -t : b + (c - b) * t); return x }
-const LIM = { alt: [1.45, 2.05], imc: [17, 38] }
+const LIM = { alt: [1.45, 2.05], imc: [17.5, 35] }
 function cos(p) {
   const e = p.est, s = p.s = e.alt / p.info.alt; let a = -1, b = 1; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (imcCos(p, m) * s < e.imc) a = m; else b = m }
   p.pes = (a + b) / 2; p.imc = imcCos(p, p.pes) * s; for (const o of p.morfs) { const d = o.morphTargetDictionary; if ('prim' in d) { o.morphTargetInfluences[d.prim] = Math.max(0, -p.pes); o.morphTargetInfluences[d.gras] = Math.max(0, p.pes) } for (const k in p.info.efecte) if (k in d) o.morphTargetInfluences[d[k]] = forma(p, k) }
@@ -105,13 +153,21 @@ function bracos(p) {     // com més gruix, més oberts: si no, travessarien el 
   p.arrel.updateMatrixWorld(true)
   for (const x of p.obre) { x.q.copy(x.o.quaternion); x.o.parent.getWorldQuaternion(Q1); Q2.setFromAxisAngle(Z, p.graus * x.k * Math.PI / 180).multiply(Q1); x.o.quaternion.premultiply(Q1.invert().multiply(Q2)) }
 }
+const TRETS = { t_nas: 'Nas', t_nasample: 'Amplada del nas', t_mandibula: 'Mandíbula', t_llavis: 'Llavis', t_galtes: 'Galtes' }, BARBA = ['Afaitat', 'De tres dies', 'Curta'], ULLS = { brown: 'Marrons', brownlight: 'Mel', green: 'Verds', blue: 'Blaus', grey: 'Grisos' }
+const clar = c => { const x = new THREE.Color(c); return x.r * .3 + x.g * .59 + x.b * .11 }
 function vesteix(p) {
   const e = p.est
-  for (const [k, o] of Object.entries(p.peca)) { const [a, b] = k.split(':'); o.visible = e[a] === b }
-  const t = [...(TAPA[e.dalt] ?? []), ...(TAPA[e.baix] ?? [])]; for (const [z, o] of Object.entries(p.pell)) o.visible = !t.includes(z)
-  Object.values(p.mats.cabell).forEach(m => m.color.set(e.c[0])); p.cuir.color.value.set(e.c[0]); p.cuir.k.value = e.cabell === 'cap' ? .25 : 1; p.mats.celles.color.set(e.c[0]).multiplyScalar(.7)
-  for (const k in PECES.dalt.op) p.mats[k].color.set(e.c[1]); for (const k in PECES.baix.op) p.mats[k].color.set(e.c[2]); for (const k in PECES.peus.op) p.mats['sabates_' + k].color.set(e.c[3])
-  p.vora.value = p.hem[e.dalt]; cos(p)
+  for (const [k, o] of Object.entries(p.peca)) { const [a, b] = k.split(':'); o.visible = (ROBA[e[a]] ? geo(e[a]) : e[a]) === b }
+  for (const a of ['dalt', 'baix']) {
+    const k = e[a], i = a === 'dalt' ? 1 : 2, m = p.mats[k] ??= teixit(p, k), u = m.userData.u, c = m.color.set(e.c[i]); p.peca[a + ':' + geo(k)].material = m
+    if (ROBA[k].fil) u.uFil.value.set(ROBA[k].fil); else u.uFil.value.copy(c).multiplyScalar(clar(c) > .25 ? .72 : 1.5); u.uBoto.value.set(clar(c) > .45 && k !== 'dessuadora' ? '#b9b2a4' : '#e9e4d8'); u.uEst.value = a === 'dalt' ? e.estampat ?? 0 : 0; u.uCol2.value.set(clar(c) > .3 ? '#2c3a4d' : '#e6dfd0')
+  }
+  const t = [...(ROBA[e.dalt].tapa ?? []), ...(ROBA[e.baix].tapa ?? [])]; for (const [z, o] of Object.entries(p.pell)) o.visible = !t.includes(z)
+  const mc = p.mats.cabell['cabell_' + e.cabell]; if (mc && !mc.map) { mc.map = tex('cabell_' + e.cabell); mc.needsUpdate = true } Object.values(p.mats.cabell).forEach(m => m.color.set(e.c[0]))
+  p.cuir.color.value.set(e.c[0]); p.cuir.k.value = e.cabell === 'cap' ? .25 : 1; p.cuir.barba.value = [0, .6, 1.25][e.barba ?? 0]; p.mats.celles.color.set(e.c[0]).multiplyScalar(.7); p.mats.ulls.map = tex('ull_' + e.ull)
+  for (const k in PECES.peus.op) p.mats['sabates_' + k].color.set(e.c[3])
+  for (const o of p.morfs) for (const k in TRETS) if (k in o.morphTargetDictionary) o.morphTargetInfluences[o.morphTargetDictionary[k]] = e[k] ?? 0
+  p.vora.value = p.hem[geo(e.dalt)]; cos(p)
 }
 let qui = P.get('qui') ?? 'jove', act = [], anim = P.get('anim') ?? 'Quieta', posat = 0
 async function posa(q) {
@@ -131,7 +187,13 @@ function enquadra(cara) {
 for (const [k, n] of [...Object.entries(GENT), ['totes', 'Totes quatre']]) { const b = document.createElement('button'); b.textContent = n; b.dataset.q = k; b.onclick = () => posa(k); $('gent').append(b) }
 ORDRE.forEach((k, i) => { const d = document.createElement('div'); d.className = 'fila'; d.innerHTML = `<label><span>${PECES[k].nom}</span><select data-k="${k}"><option value="" hidden>Diversos</option>${Object.entries(PECES[k].op).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label><input type="color" data-i="${i}" aria-label="Color: ${PECES[k].nom}">`; $('peces').append(d)
   d.querySelector('select').onchange = e => { act.forEach(p => { p.est[k] = e.target.value; vesteix(p) }); pinta() }; d.querySelector('input').oninput = e => { act.forEach(p => { p.est.c[i] = e.target.value; vesteix(p) }) } })
+{ const d = document.createElement('div'); d.innerHTML = `<label><span>Estampat de dalt</span><select id="estampat" style="width:100%">${ESTAMPAT.map((n, i) => `<option value="${i}">${n}</option>`).join('')}</select></label>`; $('peces').append(d); $('estampat').onchange = e => act.forEach(p => { p.est.estampat = +e.target.value; vesteix(p) }) }
+for (const [k, n] of Object.entries(TRETS)) { const l = document.createElement('label'); l.innerHTML = `<span>${n}</span><input type="range" id="${k}" min="-1" max="1" step=".05" value="0">`; $('trets').append(l); l.lastChild.oninput = e => act.forEach(p => { p.est[k] = +e.target.value; vesteix(p) }) }
+for (const [k, n] of Object.entries(ULLS)) $('ull').add(new Option(n, k)); BARBA.forEach((n, i) => $('barba').add(new Option(n, i)))
+$('ull').onchange = e => act.forEach(p => { p.est.ull = e.target.value; vesteix(p) }); $('barba').onchange = e => act.forEach(p => { if (!INI[p.q].dona) { p.est.barba = +e.target.value; vesteix(p) } })
+$('atzarcara').onclick = () => { for (const p of act) { for (const k in TRETS) p.est[k] = Math.round((Math.random() + Math.random() - 1) * 18) / 20; if (!INI[p.q].dona) p.est.barba = Math.random() * 3 | 0; if (p.q !== 'alt') p.est.ull = tria(p.q === 'jove' ? ['brown', 'brownlight'] : Object.keys(ULLS)); vesteix(p) } pinta() }
 function pinta() {
+  { const e = act[0].est; for (const k in TRETS) $(k).value = e[k] ?? 0; $('ull').value = e.ull; $('barba').value = e.barba ?? 0; $('barba').parentElement.hidden = act.every(p => INI[p.q].dona); $('estampat').value = e.estampat ?? 0; for (const o of $('tipus').options) o.hidden = !o.value || !!INI[act[0].q].sense?.includes(o.value) }
   document.querySelectorAll('#gent button').forEach(b => b.setAttribute('aria-pressed', b.dataset.q === qui)); const e = act[0].est, mix = k => act.every(p => p.est[k] === e[k])
   document.querySelectorAll('select[data-k]').forEach(s => s.value = mix(s.dataset.k) ? e[s.dataset.k] : ''); document.querySelectorAll('input[data-i]').forEach(s => s.value = e.c[s.dataset.i])
   $('peu').textContent = act.length > 1 ? 'La roba i els colors valen per a totes quatre' : ''; $('mides').hidden = act.length > 1; $('alt').value = e.alt; $('imc').value = e.imc; for (const k in FORMA) $('f-' + k).value = e[k]; $('f-pit').parentElement.hidden = !act[0].info.efecte.pit; $('tipus').value = e.tipus ?? ''; diu()
@@ -142,22 +204,40 @@ for (const k of ['alt', 'imc']) { [$(k).min, $(k).max] = LIM[k]; $(k).oninput = 
 for (const [k, n] of Object.entries(FORMA)) { const l = document.createElement('label'); l.innerHTML = `<span>${n}</span><input type="range" id="f-${k}" min="-1" max="1" step=".05">`; $('forma').append(l)
   l.lastChild.oninput = e => { const p = act[0]; p.est[k] = +e.target.value; p.est.tipus = ''; $('tipus').value = ''; cos(p); diu() } }
 for (const [k, [n]] of Object.entries(TIPUS)) $('tipus').add(new Option(n, k))
-const posaTipus = (p, k) => { Object.assign(p.est, FORMA0, TIPUS[k][1], { tipus: k, imc: TIPUS[k][INI[p.q].dona ? 3 : 2] }); cos(p) }
+const posaTipus = (p, k) => { const d = INI[p.q].dona, f = { ...FORMA0, ...TIPUS[k][1] }; if (d) { f.fort *= .7; f.espatlles *= .6 } Object.assign(p.est, f, { tipus: k, imc: TIPUS[k][INI[p.q].dona ? 3 : 2] }); cos(p) }
 $('tipus').onchange = e => { posaTipus(act[0], e.target.value); pinta() }
-$('atzarcos').onclick = () => { for (const p of act) { posaTipus(p, tria(Object.keys(TIPUS))); const e = p.est, z = q => (Math.random() * 2 - 1) * q; for (const k in FORMA) e[k] = Math.max(-1, Math.min(1, e[k] + z(.25))); e.imc = Math.max(17.5, Math.min(37, e.imc + z(2))); e.alt = Math.round((INI[p.q].dona ? 1.64 : 1.76) * 100 + z(7) + z(9)) / 100; cos(p) } pinta(); enquadra() }
+$('atzarcos').onclick = () => { for (const p of act) { posaTipus(p, tria(Object.keys(TIPUS).filter(k => !INI[p.q].sense?.includes(k)))); const e = p.est, z = q => (Math.random() * 2 - 1) * q; for (const k in FORMA) e[k] = Math.max(-1, Math.min(1, e[k] + z(.18))); e.imc = Math.max(18.5, Math.min(31, e.imc + z(1.5))); e.alt = Math.round((INI[p.q].dona ? 1.64 : 1.76) * 100 + z(7) + z(9)) / 100; cos(p) } pinta(); enquadra() }
 $('mides0').onclick = () => { const p = act[0]; Object.assign(p.est, FORMA0, { tipus: '' }); p.est.alt = p.info.alt; p.est.imc = INI[p.q].imc ?? imcDe(p.info, 0); cos(p); pinta(); enquadra() }
 $('anim').onchange = e => mou(e.target.value); $('gira').onchange = e => ctl.autoRotate = e.target.checked; $('cos').onclick = () => enquadra(false); $('cara').onclick = () => enquadra(true)
 $('malla').onchange = e => act.forEach(p => p.arrel.traverse(o => { if (o.isMesh) o.material.wireframe = e.target.checked }))
 const tria = l => l[Math.random() * l.length | 0]
-$('atzar').onclick = () => { act.forEach(p => { for (const k of ORDRE) p.est[k] = tria(Object.keys(PECES[k].op).filter(x => x !== 'cap')); p.est.c = [tria(['#1d1613', '#2a1d18', '#7a4526', '#b98a4e', '#c9c6c0', '#8c3b1f']), ...[0, 1].map(() => tria(['#c8573a', '#34495e', '#4d6350', '#6b5d4c', '#2f6f73', '#d9a93b', '#3a3440', '#d8d3c7', '#8a2f3c', '#46505a'])), '#ffffff']; vesteix(p) }); pinta() }
+// roba a l'atzar, però que lligui: cada part de dalt amb els baixos i les sabates que li van, i colors amb contrast
+const LLIGA = { samarreta: ['texans', 'curts', 'texans', 'faldilla'], polo: ['vestir', 'texans', 'curts'], camisa: ['texans', 'vestir', 'faldilla'], jersei: ['texans', 'vestir', 'faldilla'], dessuadora: ['texans', 'texans', 'curts'], top: ['texans', 'faldilla', 'vestir'] }
+const TONS = { dalt: ['#b5523b', '#4d6350', '#2f6f73', '#c99a3c', '#d8d3c7', '#7f2f3b', '#46505a', '#7d93a8', '#a9b59a', '#e8e4da', '#5b4a6b', '#c98f86'], texans: ['#3b5573', '#2a3b52', '#5d7892', '#26282c'], vestir: ['#6b5d4c', '#3a3f47', '#8b7d67', '#2b2d33'], curts: ['#8b7d5f', '#46505a', '#55604a'], faldilla: ['#3a3440', '#5a3b36', '#33475a', '#4a4f45'] }
+$('atzar').onclick = () => { act.forEach(p => { const e = p.est, d = INI[p.q].dona, pels = { jove: ['#1d1613', '#2a1d18', '#4a2f20'], gran: ['#c9c6c0', '#a7a29a', '#e4e1da'], alt: ['#1d1613', '#15110f'], ampla: ['#7a4526', '#4a2f20', '#b98a4e', '#8c3b1f', '#2a1d18'] }[p.q]
+  e.cabell = tria(INI[p.q].pentinats); e.dalt = tria(Object.keys(LLIGA).filter(k => d || k !== 'top')); e.baix = tria(LLIGA[e.dalt].filter(k => (d || k !== 'faldilla') && !(p.q === 'gran' && k === 'curts'))); e.peus = ['vestir', 'faldilla'].includes(e.baix) && e.dalt !== 'dessuadora' ? 'shoes01' : 'shoes05'
+  const b = tria(TONS[e.baix]); e.estampat = e.dalt === 'camisa' ? tria([0, 0, 1, 2]) : ['samarreta', 'top', 'polo'].includes(e.dalt) ? tria([0, 0, 0, 1]) : 0; e.c = [tria(pels), tria(TONS.dalt.filter(c => Math.abs(clar(c) - clar(b)) > .05)), b, '#ffffff']; vesteix(p) }); pinta() }
 function mida() { const v = $('vista'), w = v.clientWidth, h = v.clientHeight; r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix() }
 new ResizeObserver(mida).observe($('vista')); mida()
 let ant = performance.now(), parp = 2, t = 0
+const EXPR = { auto: ['Segons el moviment'], serena: ['Serena', { somriu: .2, riallera: .15 }], content: ['Contenta', { somriu: .65, riallera: .55, celles_amunt: .1 }], rialla: ['Rient', { somriu: .95, riallera: .8, boca: .2, celles_amunt: .25 }], sorpresa: ['Sorpresa', { celles_amunt: .8, boca: .22 }], enfadada: ['Enfadada', { celles_avall: 1, riallera: .35 }], trista: ['Trista', { pena: 1 }], pensativa: ['Pensativa', { celles_avall: .35, celles_amunt: .25, riallera: .2 }] }
+for (const [k, [n]] of Object.entries(EXPR)) $('expr').add(new Option(n, k)); $('expr').value = P.get('expr') ?? 'auto'
+const V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), Q3 = new THREE.Quaternion()
+function cara(p, dt, i) {
+  let k = $('expr').value, parla = /parla|telèfon/i.test(anim); if (k === 'auto') k = /riu/i.test(anim) ? 'rialla' : /balla|saluda|aplaud/i.test(anim) ? 'content' : /pensa/i.test(anim) ? 'pensativa' : 'serena'
+  const o = { ...EXPR[k][1] }, x = t * 1.0 + i * 7.3; if (parla) { const s = Math.max(0, Math.sin(x * 1.1) + .75); o.boca = (o.boca ?? 0) + Math.min(1, s) * Math.abs(Math.sin(x * 9.1) * .5 + Math.sin(x * 14.3 + 1) * .5) * .3; o.celles_amunt = (o.celles_amunt ?? 0) + Math.max(0, Math.sin(x * .9)) * .35 } else if (k === 'serena') o.celles_amunt = Math.max(0, Math.sin(x * .43) - .6) * .5
+  for (const n of ['somriu', 'riallera', 'boca', 'celles_amunt', 'celles_avall', 'pena']) p.expr[n] = (p.expr[n] ?? 0) + ((o[n] ?? 0) - (p.expr[n] ?? 0)) * Math.min(1, dt * (n === 'boca' && parla ? 22 : 7))
+  p.boca?.forEach(m => m.visible = p.expr.boca > .03)
+  // la mirada: salta d'un punt a un altre, i sovint busca qui mira
+  const g = p.guaita; if (t > g.t) { g.t = t + .7 + Math.random() * 2.6; g.cam = Math.random() < .65; g.x = (Math.random() - .5) * .7; g.y = (Math.random() - .6) * .25 }
+  let X = g.x, Y = g.y; p.cap.getWorldQuaternion(Q3).multiply(p.cap0); V1.copy(cam.position).sub(p.cap.getWorldPosition(V2)); V1.y -= .09; V1.applyQuaternion(Q3.invert()).normalize(); const a = Math.atan2(V1.x, V1.z), b = Math.asin(V1.y); if (g.cam && Math.abs(a) < .62 && Math.abs(b) < .42) { X = a; Y = b } else if (Math.abs(a) > .62) X += Math.sign(a) * .12
+  p.mira.value.x += (X - p.mira.value.x) * Math.min(1, dt * 24); p.mira.value.y += (Y - p.mira.value.y) * Math.min(1, dt * 24)
+}
 function pas(ara) {
   const dt = Math.min(.05, (ara - ant) / 1000); ant = ara; t += dt; const v = +$('vel').value
   if (t > parp + .22) parp = t + 1.5 + Math.random() * 4
   const x = t - parp, tanca = x > 0 ? Math.sin(Math.min(1, x / .2) * Math.PI) : 0
-  for (const p of act) { p.obre.forEach(x => x.o.quaternion.copy(x.q)); p.mixer.update(dt * v); bracos(p); for (const o of p.morfs) { const d = o.morphTargetDictionary; if ('parpella' in d) o.morphTargetInfluences[d.parpella] = window.__ulls ?? tanca; if ('somriu' in d) o.morphTargetInfluences[d.somriu] = +$('riu').value } }
+  for (const p of act) { p.obre.forEach(x => x.o.quaternion.copy(x.q)); p.mixer.update(dt * v); bracos(p); cara(p, dt, act.indexOf(p)); for (const o of p.morfs) { const d = o.morphTargetDictionary; if ('parpella' in d) o.morphTargetInfluences[d.parpella] = window.__ulls ?? tanca; for (const n in p.expr) if (n in d) o.morphTargetInfluences[d[n]] = p.expr[n] } }
   if (act.length) gt.offset.y = (gt.offset.y + movInfo.anims[anim].v * act[0].k * act[0].s * v * dt * 2) % 1     // dues rajoles per metre
   ctl.update(); r.render(esc, cam)
 }
@@ -165,4 +245,4 @@ r.setAnimationLoop(pas)     // el navegador l'atura sol quan la pestanya no es v
 const g = await carrega(`models/moviments.glb?v=${VER}`); mov = g.animations; movInfo = await fetch(`models/moviments.json?v=${VER}`).then(x => x.json()); refPelvis = g.scene.getObjectByName('Bip01_Pelvis').position.clone()
 for (const n in movInfo.anims) $('anim').add(new Option(n, n))
 await posa(qui)
-window.__v = { cam, ctl, act: () => act, mou, posa, vesteix, pinta, enquadra, r, esc, THREE }
+window.__v = { expr: k => $('expr').value = k, cam, ctl, act: () => act, mou, posa, vesteix, pinta, enquadra, r, esc, THREE }
