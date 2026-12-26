@@ -1,11 +1,11 @@
 // Portada, opcions, mida de lletra, lectura en veu alta i maneres de fer servir la web amb dificultats de mobilitat.
-import { h, JOCS, GRUPS } from './jocs.js?v=20';
-import { adapta, DIF, MAX, deQuinze } from './logica.js?v=20';
-import * as P from './premis.js?v=20';
-import { crea, CARES, GRUPS_CARES } from './gent.js?v=20';
-import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=20';
-import { pausa } from './pausa.js?v=20';
-import { CADA } from './pausa-dades.js?v=20';
+import { h, JOCS, GRUPS } from './jocs.js?v=21';
+import { adapta, DIF, MAX, deQuinze } from './logica.js?v=21';
+import * as P from './premis.js?v=21';
+import { crea, CARES, GRUPS_CARES } from './gent.js?v=21';
+import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=21';
+import { pausa } from './pausa.js?v=21';
+import { CADA } from './pausa-dades.js?v=21';
 // Jugar amb algú: apagat fins que el servidor (cap-clar-servidor/) sigui en marxa i nginx hi arribi
 const SALA = false;
 const MIDES = [18, 22, 27, 33, 40], $ = i => document.getElementById(i), arrel = document.documentElement;
@@ -169,12 +169,12 @@ function juga(j) {
       const ves = x => { if (x != seguent) delete D.ritme[j.id]; D.nivells[j.id] = x; desa(); canvia(x - n, true) }, altre = boto(seguent > n ? 'Som-hi, el següent' : 'Un altre', () => juga2(seguent), 'gran');
       function juga2(x) { const e = D.ritme[j.id]; canvia(x - n, true); if (e) D.ritme[j.id] = e; desa() }
       const que = h('div', { class: 'fila', 'data-grup': true }, altre, seguent != n && boto(`Queda't al nivell ${n}`, () => ves(n)), !j.senseNivell && seguent <= n && n < MAX && boto('Més difícil', () => ves(n + 1)), seguent >= n && n > 1 && boto('Més fàcil', () => ves(n - 1)), boto('Un altre joc', () => location.hash = torna(j)));
-      // Cada tres jocs, abans de continuar, s'ofereix la pausa. Saltar-la no treu res: el compte torna a zero i surten els botons de sempre
+      // Cada CADA jocs, abans de continuar, s'ofereix la pausa. Saltar-la no treu res: el compte torna a zero i surten els botons de sempre
       const decidit = () => { D.pausa.jocs = 0; desa() }, primer = boto('Fem la pausa', () => { decidit(); desDe = j.id; location.hash = '#pausa' }, 'gran');
       const oferta = tocaPausa && h('div', { class: 'oferta', 'data-c': color('Pausa activa') }, h('h2', {}, '🤸 Una pausa per moure\'t?'), h('p', { class: 'com' }, 'Són 3 o 4 minuts, al teu ritme. Si la saltes, no perds res.'), h('div', { class: 'fila', 'data-grup': true }, primer, boto('Salta', () => { decidit(); oferta.replaceWith(que); altre.focus({ preventScroll: true }); que.scrollIntoView({ block: 'nearest' }); escombra.reinicia() }, 'gran')));
       final.replaceChildren(h('section', { class: 'joc', style: 'border:5px solid var(--be)' }, h('h2', { style: 'margin-top:0' }, titol), h('p', { class: 'com' }, t), guany && h('div', { class: 'premi' + (guany.festa ? ' festa' : '') }, guany.nodes), sua && h('p', { class: 'com' }, h('strong', {}, sua)),
         oferta || que));
-      (oferta ? primer : altre).focus({ preventScroll: true }); final.scrollIntoView({ block: final.offsetHeight > innerHeight ? 'start' : 'center' }); if (oferta && oferta.getBoundingClientRect().bottom > innerHeight) oferta.scrollIntoView({ block: 'end' }); // que es vegin sempre tots dos botons escombra.reinicia();
+      (oferta ? primer : altre).focus({ preventScroll: true }); final.scrollIntoView({ block: final.offsetHeight > innerHeight ? 'start' : 'center' }); if (oferta && oferta.getBoundingClientRect().bottom > innerHeight) oferta.scrollIntoView({ block: 'end' }); /* que es vegin sempre tots dos botons */ escombra.reinicia();
     },
   };
   const com = typeof j.com == 'function' ? j.com(DIF[n - 1]) : j.com;

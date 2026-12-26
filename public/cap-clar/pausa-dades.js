@@ -18,7 +18,7 @@ export const NIVELLS = {
 };
 // Nivell que es proposa el primer cop. Qui no s'aixeca sense les mans comença sempre pel suau; la resta, segons l'edat (des de quants anys, quin nivell)
 export const PER_EDAT = [[80, 'suau'], [65, 'mitja'], [0, 'actiu']], SENSE_EDAT = 'mitja';
-export const CADA = 3; // cada quants jocs acabats surt la pausa
+export const CADA = 5; // cada quants jocs acabats surt la pausa
 export const DURADA = [180, 240]; // segons que ha de durar una pausa, comptant LLEGIR per cada exercici
 export const LLEGIR = 20, RESPIRACIO = 5;
 

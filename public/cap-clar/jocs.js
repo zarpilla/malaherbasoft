@@ -1,11 +1,11 @@
 // Els jocs. Cadascun: munta(caixa, nivell, k), on k = { diu, acaba, espera, llegeix }.
-import * as L from './logica.js?v=20';
-import * as G from './figures.js?v=20';
-import { CONVERSES } from './dades.js?v=20';
-import { MES_CONVERSES } from './cultura.js?v=20';
-import { MATES, perNivell } from './mates.js?v=20';
-import { LLENGUA, ENGINY } from './llengua.js?v=20';
-import './mes.js?v=20'; // hi afegeix més exercicis, abans de fer la llista de jocs
+import * as L from './logica.js?v=21';
+import * as G from './figures.js?v=21';
+import { CONVERSES } from './dades.js?v=21';
+import { MES_CONVERSES } from './cultura.js?v=21';
+import { MATES, perNivell } from './mates.js?v=21';
+import { LLENGUA, ENGINY } from './llengua.js?v=21';
+import './mes.js?v=21'; // hi afegeix més exercicis, abans de fer la llista de jocs
 export function h(tag, a = {}, ...fills) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(a)) if (k.startsWith('on')) e[k] = v; else if (k == 'html') e.innerHTML = v; else if (k == 'style') e.style.cssText = v; else if (v !== null && v !== false && v !== undefined) e.setAttribute(k, v === true ? '' : v);

@@ -1,7 +1,7 @@
 // Les pantalles de la pausa activa: avís i nivell, la pilota, un exercici per pantalla i el final. Els exercicis i els valors són a pausa-dades.js.
-import { h } from './jocs.js?v=20';
-import * as E from './pausa-dades.js?v=20';
-import { DIBUIXOS } from './pausa-dibuixos.js?v=20';
+import { h } from './jocs.js?v=21';
+import * as E from './pausa-dades.js?v=21';
+import { DIBUIXOS } from './pausa-dibuixos.js?v=21';
 
 // k: { P (el que es desa de les pauses), edat, desa, llegeix (text, i què fer després si s'ha premut «Llegeix»), digues, espera, premi, surt, tornaA, canviada }
 export function pausa(main, k) {
