@@ -1,6 +1,7 @@
 // Punts, rangs, setmana i medalles. Tot suma i res no es perd mai: ni punts per dies sense jugar ni per errors.
 // Els dies són números de dia seguits (hora local), i es guarden a D.dies = { dia: punts }.
 export const RANGS = [[0, '🌰', 'Llavor'], [100, '🌱', 'Brot'], [300, '🪴', 'Planta'], [700, '🌷', 'Flor'], [1500, '🌻', 'Gira-sol'], [3000, '🌳', 'Arbre'], [6000, '🍎', 'Fruiter'], [10000, '🫒', 'Olivera'], [16000, '🌲', 'Pi centenari'], [25000, '🏞️', 'Bosc'], [50000, '🏔️', 'Muntanya'], [100000, '⭐', 'Estrella']];
+export const PAUSA = 20; // una pausa activa val sempre igual: ni pel nivell, ni per les repeticions, ni per anar de pressa, ni per acabar-la
 export const PRIMER = 60, SOSTRE = 300; // objectiu del primer dia, i màxim que es demana: superar-se cada dia no ha de voler dir jugar cada dia més hores
 export const diaDe = d => Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5);
 export const dilluns = dia => dia - (dia + 3) % 7;
@@ -50,17 +51,18 @@ export const ANTIGUES = [['pastisser', '🍕', 'Mestre del pastís'], ['botiga',
 const assolida = ([a, b]) => a >= b;
 export function prepara(D) { D.punts ||= 0; D.dies ||= {}; D.medalles ||= {}; D.comptes = { jocs: 0, nets: 0, nivell: 0, superats: 0, ratxa: 0, grups: {}, bons: {}, max: {}, costa: {}, dB: {}, uB: {}, revenges: 0, guanyades: 0, ...D.comptes }; return D }
 // Apunta un joc acabat i torna què s'ha guanyat
-export function suma(D, { id, grup, nivell = 1, nota = 0 }, dia, perAvui, { data, tipus } = {}) { // comptes.max: nivell més alt fet bé de cada joc (0 si només s'ha provat); costa: jocs que l'últim cop han anat malament
-  prepara(D); const o = objectiu(D, dia), abans = D.dies[dia] || 0, r0 = rang(D.punts).i, parts = [['Joc acabat', 10]];
-  if (nivell > 1) parts.push([`Nivell ${nivell}`, nivell * 3]);
-  if (nota >= 0) parts.push(nota > 0 ? ['Molt bon resultat', 10] : ['Bon resultat', 5]);
+export function suma(D, { id, grup, nivell = 1, nota = 0 }, dia, perAvui, { data, tipus, pausa } = {}) { // comptes.max: nivell més alt fet bé de cada joc (0 si només s'ha provat); costa: jocs que l'últim cop han anat malament
+  prepara(D); const o = objectiu(D, dia), abans = D.dies[dia] || 0, r0 = rang(D.punts).i, parts = [pausa ? ['Pausa activa', PAUSA] : ['Joc acabat', 10]];
+  if (!pausa && nivell > 1) parts.push([`Nivell ${nivell}`, nivell * 3]);
+  if (!pausa && nota >= 0) parts.push(nota > 0 ? ['Molt bon resultat', 10] : ['Bon resultat', 5]);
   if (!(dia in D.dies)) { D.dies[dia] = 0; const k = setmana(D, dia).filter(Boolean).length; parts.push([k > 1 ? `${k} dies aquesta setmana` : 'Primer dia de la setmana', k * 10]) }
-  if (D.avui?.dia != dia) D.avui = { dia, fets: [] }; D.avui.grups = [...new Set([...(D.avui.grups || []), grup])];
+  if (D.avui?.dia != dia) D.avui = { dia, fets: [] }; D.avui.grups = [...new Set([...(D.avui.grups || []), ...(pausa ? [] : [grup])])];
   let tots = false; if (perAvui.includes(id) && !D.avui.fets.includes(id)) { D.avui.fets.push(id); parts.push(['Joc de «Per avui»', 10]); if (perAvui.every(x => D.avui.fets.includes(x))) { tots = true; parts.push(['Els tres d\'avui, fets!', 20]) } }
   const punts = parts.reduce((a, p) => a + p[1], 0), c = D.comptes; D.punts += punts; D.dies[dia] += punts;
+  if (!pausa) { // la pausa no és cap joc: no compta per a les medalles de jocs ni talla la ratxa
   c.jocs++; c.grups[grup] = (c.grups[grup] || 0) + 1; if (nota > 0) c.nets++; if (nota >= 0) c.nivell = Math.max(c.nivell, nivell);
   const revenja = nota >= 0 && !!c.costa[id]; if (nota < 0) c.costa[id] = 1; else { delete c.costa[id]; c.bons[id] = (c.bons[id] || 0) + 1 } c.max[id] = Math.max(c.max[id] || 0, nota >= 0 ? nivell : 0); c.ratxa = nota <= 0 ? 0 : c.ratxa + (nivell >= 5 ? 1 : 0);
-  if (revenja) c.revenges++; if (id == 'ratlla' && nota > 0) c.guanyades++;
+  if (revenja) c.revenges++; if (id == 'ratlla' && nota > 0) c.guanyades++; }
   const marca = (k, si) => { if (si && c.uB[k] != dia) { c.uB[k] = dia; c.dB[k] = (c.dB[k] || 0) + 1 } }, hora = data?.getHours(), set = setmana(D, dia).filter(Boolean).length; // dies diferents que ha passat cada cosa
   marca(id, nota >= 0); marca('_avui', tots); marca('_arc', D.avui.grups.length >= 6); marca('_mati', hora >= 5 && hora < 9); marca('_migdia', hora == 12 || hora == 13); marca('_setmana', set == 5 && !abans);
   const superat = abans < o.cal && D.dies[dia] >= o.cal; if (superat && o.ultim !== null) c.superats++;

@@ -1,13 +1,15 @@
 // Portada, opcions, mida de lletra, lectura en veu alta i maneres de fer servir la web amb dificultats de mobilitat.
-import { h, JOCS, GRUPS } from './jocs.js?v=19';
-import { adapta, DIF, MAX, deQuinze } from './logica.js?v=19';
-import * as P from './premis.js?v=19';
-import { crea, CARES, GRUPS_CARES } from './gent.js?v=19';
-import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=19';
+import { h, JOCS, GRUPS } from './jocs.js?v=20';
+import { adapta, DIF, MAX, deQuinze } from './logica.js?v=20';
+import * as P from './premis.js?v=20';
+import { crea, CARES, GRUPS_CARES } from './gent.js?v=20';
+import { prepara, esperen, obreSala, tancaSala } from './taula.js?v=20';
+import { pausa } from './pausa.js?v=20';
+import { CADA } from './pausa-dades.js?v=20';
 // Jugar amb algú: apagat fins que el servidor (cap-clar-servidor/) sigui en marxa i nginx hi arribi
 const SALA = false;
 const MIDES = [18, 22, 27, 33, 40], $ = i => document.getElementById(i), arrel = document.documentElement;
-const BASE = { mida: 1, tema: 'clar', repetits: 300, escombra: 0, parat: 0, veu: false, nivells: {}, fets: {}, auto: true, ritme: {}, tipus: {}, premis: true };
+const BASE = { mida: 1, tema: 'clar', repetits: 300, escombra: 0, parat: 0, veu: false, nivells: {}, fets: {}, auto: true, ritme: {}, tipus: {}, premis: true, pausa: {} }; // pausa: { jocs (acabats des de l'última), nivell, mans, abans }
 let mag; try { mag = localStorage } catch { }
 const gent = crea(mag || { getItem: () => null, setItem() { }, removeItem() { } }), carrega = () => { const d = P.prepara({ ...structuredClone(BASE), ...gent.llegeix() });
   if (d.escala != 10) { const m = o => { for (const k in o) if (o[k]) o[k] = deQuinze(o[k]) }; m(d.nivells); m(d.comptes.max); if (d.comptes.nivell) d.comptes.nivell = deQuinze(d.comptes.nivell); d.ritme = {}; d.escala = 10 } // abans hi havia 15 nivells
@@ -15,14 +17,15 @@ const gent = crea(mag || { getItem: () => null, setItem() { }, removeItem() { } 
 let D = carrega(); const desa = () => gent.escriu(D);
 const NOMS = ['Molt fàcil', 'Fàcil', 'Fàcil', 'Mitjà', 'Mitjà', 'Difícil', 'Molt difícil', 'Expert', 'Mestre', 'Geni'];
 const avui = () => { const d = new Date(); return d.getFullYear() * 1e4 + d.getMonth() * 100 + d.getDate() };
-let temps = [], frase = '', generacio = 0;
+let temps = [], frase = '', generacio = 0, enLlegir = null, desDe = null; // enLlegir: què es fa quan «Llegeix» acaba; desDe: el joc d'on s'ha anat a la pausa
 
 function aplica() { arrel.style.setProperty('--mida', MIDES[D.mida] + 'px'); arrel.dataset.tema = D.tema; arrel.toggleAttribute('data-escombra', !!D.escombra); desa(); escombra.engega() }
 let tAvis; const avisa = t => { $('avis').textContent = t; clearTimeout(tAvis); tAvis = setTimeout(() => $('avis').textContent = '', 6000) };
 
 // --- Veu (la del dispositiu)
 const sint = window.speechSynthesis, veuCa = () => sint?.getVoices().find(v => /^ca/i.test(v.lang)); sint?.getVoices();
-const parlaAra = t => { const v = veuCa(); if (!v) return avisa('Aquest aparell no té cap veu en català instal·lada.'); sint.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = .85; sint.speak(u) };
+let lectura = 0; const calla = () => { lectura++; sint?.cancel() };
+const parlaAra = (t, fi) => { const v = veuCa(); if (!v) return avisa('Aquest aparell no té cap veu en català instal·lada.'); calla(); const u = new SpeechSynthesisUtterance(t), meva = lectura; u.voice = v; u.lang = v.lang; u.rate = .85; if (fi) u.onend = () => meva == lectura && fi(); sint.speak(u) };
 const parla = t => { if (D.veu && veuCa()) parlaAra(t) };
 
 const mida = d => { D.mida = Math.max(0, Math.min(MIDES.length - 1, D.mida + d)); aplica(); barra() };
@@ -30,7 +33,7 @@ function barra() {
   const joc = location.hash.length > 2, j = JOCS.find(x => '#' + x.id == location.hash);
   $('barra').replaceChildren(...[joc && h('button', { class: 'gran', onclick: () => location.hash = j ? torna(j) : '' }, j ? '← Enrere' : '← Inici'), h('span', { class: 'buit' }),
     h('button', { 'aria-label': 'Lletra més petita', disabled: !D.mida, onclick: () => mida(-1) }, 'A −'), h('button', { 'aria-label': 'Lletra més gran', disabled: D.mida == MIDES.length - 1, onclick: () => mida(1), style: 'font-size:1.25rem' }, 'A +'),
-    h('button', { onclick: () => parlaAra(frase) }, '🔊 Llegeix'), h('button', { onclick: () => location.hash = '#opcions' }, '⚙️ Opcions')].filter(Boolean));
+    h('button', { onclick: () => parlaAra(frase, enLlegir) }, '🔊 Llegeix'), h('button', { onclick: () => location.hash = '#opcions' }, '⚙️ Opcions')].filter(Boolean));
 }
 
 const pagina = g => '#g-' + Object.keys(GRUPS).indexOf(g);
@@ -42,7 +45,7 @@ const torna = j => deLlista ? '#tots' : j.senseNivell ? '' : pagina(j.grup);
 const color = g => Object.keys(GRUPS).indexOf(g); // cada grup té el seu color (estil.css, [data-c])
 const targeta = (j, fet) => h('button', { class: 'targeta' + (fet === true ? ' feta' : ''), 'data-c': color(j.grup), onclick: () => location.hash = '#' + j.id }, h('span', { class: 'ic', 'aria-hidden': 'true' }, j.ic), h('b', {}, j.nom), h('span', {}, fet === true ? '✓ Fet!' : j.desc));
 // Els tres jocs del dia: sempre un de matemàtiques i dos de grups que van canviant
-function perAvui(dia = P.diaDe(new Date())) { const grups = Object.keys(GRUPS); return [0, 1, 2].map(i => { const g = i ? grups[1 + (dia + i) % (grups.length - 2)] : grups[0], l = JOCS.filter(j => j.grup == g); return l[(i ? Math.floor(dia / (grups.length - 2)) + i : dia) % l.length] }) }
+function perAvui(dia = P.diaDe(new Date())) { const grups = Object.keys(GRUPS).filter(g => g != 'Pausa activa'); return [0, 1, 2].map(i => { const g = i ? grups[1 + (dia + i) % (grups.length - 2)] : grups[0], l = JOCS.filter(j => j.grup == g); return l[(i ? Math.floor(dia / (grups.length - 2)) + i : dia) % l.length] }) }
 const progres = (p, t, nom) => h('div', { class: 'progres', role: 'img', 'aria-label': nom }, h('i', { style: `width:${Math.max(3, Math.min(100, p / t * 100))}%` })), num = x => x.toLocaleString('ca-ES', { useGrouping: 'always' });
 const punts = x => `${num(x)} ${x == 1 ? 'punt' : 'punts'}`, DIES = ['dl.', 'dt.', 'dc.', 'dj.', 'dv.', 'ds.', 'dg.'];
 function reptes(dia) { const o = P.objectiu(D, dia), a = D.dies[dia] || 0, falten = o.cal - a, qui = o.ultim === null ? '' : o.ultim == dia - 1 ? 'ahir' : 'l\'últim dia';
@@ -60,16 +63,16 @@ function paginaPunts() {
     bloc('Aquesta setmana', setmana(dia), h('p', {}, 'Cada dia nou que jugues dins la setmana dona més punts que l\'anterior. Si un dia no pots, no perds res.')),
     bloc(`Medalles: ${fets} de ${P.MEDALLES.length}`, ...[...P.TEMES, ['D\'abans', P.ANTIGUES.filter(m => D.medalles[m[0]])]].filter(t => t[1].length).map(([nom, l]) => [h('h3', {}, nom), h('ul', { class: 'medalles' }, l.map(m => { const te = D.medalles[m[0]], [a, b] = te || !m[4] ? [1, 1] : m[4](D, { set: P.setmana(D, dia).filter(Boolean).length });
       return h('li', { class: te ? 'ok' : '' }, h('span', { class: 'ic', 'aria-hidden': 'true' }, m[1]), h('span', {}, h('b', {}, m[2]), te ? '✓ ' + (m[3] || 'Ja la tens') : m[3], b > 1 && !te ? h('small', {}, `En portes ${Math.min(a, b)} de ${b}`) : '')) }))]).flat()),
-    bloc('Com es guanyen els punts', h('ul', {}, ['10 punts per cada joc acabat, encara que t\'equivoquis.', '3 punts més per cada nivell de dificultat.', '5 o 10 punts més si surt bé.', '10 punts més per cada joc de «Per avui», i 20 més si els fas tots tres.', 'El primer joc del dia: 10 punts per cada dia que has jugat aquesta setmana.', 'Els punts no baixen mai.'].map(q => h('li', {}, q)))),
+    bloc('Com es guanyen els punts', h('ul', {}, ['10 punts per cada joc acabat, encara que t\'equivoquis.', '3 punts més per cada nivell de dificultat.', '5 o 10 punts més si surt bé.', '10 punts més per cada joc de «Per avui», i 20 més si els fas tots tres.', 'El primer joc del dia: 10 punts per cada dia que has jugat aquesta setmana.', `${P.PAUSA} punts per cada pausa activa, sigui quin sigui el nivell i encara que paris abans.`, 'Els punts no baixen mai.'].map(q => h('li', {}, q)))),
     h('button', { class: 'gran', onclick: () => location.hash = '' }, 'A jugar!'));
 }
 // El que surt en acabar un joc
-function premi(q) {
+function premi(q, dePausa) {
   const x = reptes(P.diaDe(new Date())), r = [h('p', { class: 'guany' }, `+${q.punts} punts`), h('p', {}, q.parts.map(([t, p]) => `${t}: ${p}`).join(' · '))], diu = [`Has guanyat ${punts(q.punts)}.`], gran = t => { r.push(h('p', { class: 'nota be' }, t)); diu.push(t) };
   if (q.rang) gran(`${q.rang.ic} Has pujat de rang: ara ets ${q.rang.nom}!`);
   for (const m of q.noves) gran(`${m[1]} Medalla nova: ${m[2]}`);
   if (q.superat) gran('📈 ' + x.text); else r.push(h('p', {}, x.text), progres(x.a, x.o.cal, x.text));
-  if (D.fets[avui()] % 12 == 0) r.push(h('p', { class: 'nota info' }, '☕ Ja portes una bona estona. Aixeca\'t una mica, beu aigua i descansa la vista: els punts no marxen.'));
+  if (!dePausa && D.fets[avui()] % 12 == 0) r.push(h('p', { class: 'nota info' }, '☕ Ja portes una bona estona. Aixeca\'t una mica, beu aigua i descansa la vista: els punts no marxen.'));
   const festa = q.rang || q.noves.length; if (festa) r.unshift(h('div', { class: 'paperets', 'aria-hidden': 'true' }, Array.from({ length: 26 }, (_, i) => h('i', { style: `left:${(i * 37 + 11) % 100}%;--d:${(i * 53 % 90) / 100}s;--k:${['#ffd45c', '#e8590c', '#0a7a55', '#4c5bd4', '#d6336c'][i % 5]}` }))));
   return { nodes: r, diu: diu.join(' '), festa };
 }
@@ -87,17 +90,18 @@ function qui() {
 }
 function nom() {
   const e = gent.llista.find(x => x.id == edita), lliures = CARES.filter(c => c[0] == e?.ic || !gent.llista.some(x => x.ic == c[0])); let cara = lliures.find(c => c[0] == e?.ic) || lliures[0] || CARES[0];
-  frase = `${e ? 'Canvia el nom' : 'Com et dius?'}. Escriu el nom i tria un dibuix.`;
-  const camp = h('input', { type: 'text', maxlength: 20, autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', 'aria-label': 'El teu nom', value: e?.nom, onkeydown: x => { if (x.key == 'Enter') fet() } }), nota = h('p', { class: 'nota', role: 'status' });
-  const fet = () => { const t = camp.value.trim().replace(/\s+/g, ' ') || cara[1]; if (gent.repetit(t, e?.id)) { nota.className = 'nota mal'; nota.textContent = `Ja hi ha algú que es diu «${t}». Afegeix-hi una lletra o el cognom.`; parla(nota.textContent); return } if (e) { gent.canvia(e.id, t, cara[0]); edita = null; location.hash = '#noms' } else { desa(); gent.afegeix(t, cara[0], D); entra() } };
+  frase = `${e ? 'Canvia el nom' : 'Com et dius?'}. Escriu el nom i l'edat, i tria un dibuix.`;
+  const camp = h('input', { type: 'text', maxlength: 20, autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', 'aria-label': 'El teu nom', value: e?.nom, onkeydown: x => { if (x.key == 'Enter') anys.focus() } }), anys = h('input', { type: 'text', inputmode: 'numeric', maxlength: 3, autocomplete: 'off', id: 'anys', value: e?.edat, onkeydown: x => { if (x.key == 'Enter') fet() } }), nota = h('p', { class: 'nota', role: 'status' });
+  const mal = t => { nota.className = 'nota mal'; nota.textContent = t; parla(t); nota.scrollIntoView({ block: 'nearest' }) };
+  const fet = () => { const a = anys.value.trim(), edat = a ? +a : undefined, t = camp.value.trim().replace(/\s+/g, ' ') || cara[1]; if (gent.repetit(t, e?.id)) return mal(`Ja hi ha algú que es diu «${t}». Afegeix-hi una lletra o el cognom.`); if (a && !(/^\d+$/.test(a) && edat > 0 && edat <= 120)) return mal('Escriu l\'edat amb números, com ara 74. Si no la vols dir, deixa-ho buit.'); if (e) { gent.canvia(e.id, t, cara[0], edat); edita = null; location.hash = '#noms' } else { desa(); gent.afegeix(t, cara[0], D, edat); entra() } };
   const triat = h('span', { class: 'ic' }, dibuix(cara[0])), bs = [], llista = lliures.length ? lliures : CARES;
   const boto = c => { const b = h('button', { 'aria-label': c[1], 'aria-pressed': String(c == cara), onclick: () => { cara = c; triat.replaceChildren(dibuix(c[0])); bs.forEach(x => x.setAttribute('aria-pressed', String(x == b))) } }, h('span', { class: 'em' }, dibuix(c[0]))); bs.push(b); return b }, fi = () => h('button', { class: 'gran', onclick: fet }, e ? 'Desa-ho' : 'Ja està, a jugar!');
-  $('main').replaceChildren(h('h1', { tabindex: -1 }, e ? 'Canvia el nom' : 'Com et dius?'), h('section', { class: 'joc' }, camp, nota, h('div', { class: 'triat' }, triat, fi()), h('p', { class: 'com' }, 'Tria el dibuix que més t\'agradi:'), ...GRUPS_CARES.map(([t, l]) => [t, l.filter(c => llista.includes(c))]).filter(x => x[1].length).flatMap(([t, l]) => [h('h3', {}, t), h('div', { class: 'opcions cares', 'data-grup': true }, l.map(boto))]), fi()),
-    h('p', {}, 'El nom es queda en aquest aparell: no s\'envia enlloc.'));
+  $('main').replaceChildren(h('h1', { tabindex: -1 }, e ? 'Canvia el nom' : 'Com et dius?'), h('section', { class: 'joc' }, camp, h('label', { class: 'com', for: 'anys' }, 'Quants anys tens?'), anys, h('p', {}, 'Serveix per proposar-te el nivell de la pausa activa. Si no ho vols dir, deixa-ho buit.'), nota, h('div', { class: 'triat' }, triat, fi()), h('p', { class: 'com' }, 'Tria el dibuix que més t\'agradi:'), ...GRUPS_CARES.map(([t, l]) => [t, l.filter(c => llista.includes(c))]).filter(x => x[1].length).flatMap(([t, l]) => [h('h3', {}, t), h('div', { class: 'opcions cares', 'data-grup': true }, l.map(boto))]), fi()),
+    h('p', {}, 'El nom i l\'edat es queden en aquest aparell: no s\'envien enlloc.'));
 }
 function noms() {
   frase = 'Canvia o esborra noms.';
-  $('main').replaceChildren(h('h1', { tabindex: -1 }, 'Canvia o esborra noms'), ...gent.llista.map(x => { const fila = h('div', { class: 'fila', 'data-grup': true }), normal = () => fila.replaceChildren(h('button', { onclick: () => { edita = x.id; location.hash = '#nom' } }, 'Canvia el nom o el dibuix'), h('button', { onclick: segur }, 'Esborra')),
+  $('main').replaceChildren(h('h1', { tabindex: -1 }, 'Canvia o esborra noms'), ...gent.llista.map(x => { const fila = h('div', { class: 'fila', 'data-grup': true }), normal = () => fila.replaceChildren(h('button', { onclick: () => { edita = x.id; location.hash = '#nom' } }, 'Canvia el nom, l\'edat o el dibuix'), h('button', { onclick: segur }, 'Esborra')),
     segur = () => { fila.replaceChildren(h('p', { class: 'nota mal', style: 'width:100%' }, `Segur? Es perdran els punts i les medalles de ${x.nom}, i no es poden recuperar.`), h('button', { class: 'gran', onclick: normal }, 'No, deixa-ho'), h('button', { onclick: () => { gent.esborra(x.id); D = carrega(); aplica(); gent.llista.length ? noms() : location.hash = '' } }, `Sí, esborra ${x.nom}`)); fila.firstElementChild.nextElementSibling.focus() }; normal();
     return h('section', { class: 'opc' }, h('h2', {}, dibuix(x.ic), ' ' + x.nom), fila) }), h('button', { class: 'gran', onclick: () => location.hash = gent.llista.length ? '#qui' : '' }, 'Ja està'));
 }
@@ -127,7 +131,7 @@ function grup(g) {
 // Tots els jocs i exercicis en una sola pàgina
 function tots() {
   const obre = (j, t) => { deLlista = true; if (j.tipus) { D.tipus[j.id] = t; desa() } location.hash = '#' + j.id }, seccions = {};
-  const quants = JOCS.length, ex = JOCS.reduce((a, j) => a + (/-tot$/.test(j.id) ? 0 : j.tipus?.length || 0), 0);
+  const quants = JOCS.filter(j => !j.pausa).length, ex = JOCS.reduce((a, j) => a + (/-tot$/.test(j.id) ? 0 : j.tipus?.length || 0), 0);
   frase = `La llista sencera: ${quants} jocs i ${ex} exercicis. Toca el que vulguis per jugar-hi.`;
   const grups = Object.keys(GRUPS), cos = grups.map(g => { const t = h('h2', { tabindex: -1 }, `${GRUPS[g][0]} ${g}`); seccions[g] = t;
     return h('section', { class: 'tots', 'data-c': color(g) }, t, h('div', { 'data-grup': true }, JOCS.filter(j => j.grup == g).map(j => h('div', { class: 'entrada', 'data-grup': true }, h('button', { class: 'nomjoc', onclick: () => obre(j) }, `${j.ic} ${j.nom}`),
@@ -158,14 +162,19 @@ function juga(j) {
       if (D.auto && !j.senseNivell) { const a = adapta(n, D.ritme[j.id], nota); seguent = a.n; D.nivells[j.id] = a.n; D.ritme[j.id] = a.e }
       D.fets = { [avui()]: (D.fets[avui()] || 0) + 1 };
       const guany = D.premis && premi(P.suma(D, { id: j.id, grup: j.grup, nivell: n, nota }, P.diaDe(new Date()), perAvui().map(x => x.id), { data: new Date(), tipus }));
-      desa(); frase = `${titol} ${t}${guany ? ' ' + guany.diu : ''}`; parla(frase);
+      D.pausa.jocs = (D.pausa.jocs || 0) + 1; const tocaPausa = D.pausa.jocs >= CADA;
+      desa(); frase = `${titol} ${t}${guany ? ' ' + guany.diu : ''}${tocaPausa ? ' Vols fer una pausa per moure\'t?' : ''}`; parla(frase);
       const sua = seguent > n ? `Et va molt bé! El següent serà una mica més difícil: nivell ${seguent}.` : seguent < n ? `El següent serà una mica més fàcil, per agafar-hi el ritme: nivell ${seguent}.` : '';
       if (sua) parla(`${frase} ${sua}`);
       const ves = x => { if (x != seguent) delete D.ritme[j.id]; D.nivells[j.id] = x; desa(); canvia(x - n, true) }, altre = boto(seguent > n ? 'Som-hi, el següent' : 'Un altre', () => juga2(seguent), 'gran');
       function juga2(x) { const e = D.ritme[j.id]; canvia(x - n, true); if (e) D.ritme[j.id] = e; desa() }
+      const que = h('div', { class: 'fila', 'data-grup': true }, altre, seguent != n && boto(`Queda't al nivell ${n}`, () => ves(n)), !j.senseNivell && seguent <= n && n < MAX && boto('Més difícil', () => ves(n + 1)), seguent >= n && n > 1 && boto('Més fàcil', () => ves(n - 1)), boto('Un altre joc', () => location.hash = torna(j)));
+      // Cada tres jocs, abans de continuar, s'ofereix la pausa. Saltar-la no treu res: el compte torna a zero i surten els botons de sempre
+      const decidit = () => { D.pausa.jocs = 0; desa() }, primer = boto('Fem la pausa', () => { decidit(); desDe = j.id; location.hash = '#pausa' }, 'gran');
+      const oferta = tocaPausa && h('div', { class: 'oferta', 'data-c': color('Pausa activa') }, h('h2', {}, '🤸 Una pausa per moure\'t?'), h('p', { class: 'com' }, 'Són 3 o 4 minuts, al teu ritme. Si la saltes, no perds res.'), h('div', { class: 'fila', 'data-grup': true }, primer, boto('Salta', () => { decidit(); oferta.replaceWith(que); altre.focus({ preventScroll: true }); que.scrollIntoView({ block: 'nearest' }); escombra.reinicia() }, 'gran')));
       final.replaceChildren(h('section', { class: 'joc', style: 'border:5px solid var(--be)' }, h('h2', { style: 'margin-top:0' }, titol), h('p', { class: 'com' }, t), guany && h('div', { class: 'premi' + (guany.festa ? ' festa' : '') }, guany.nodes), sua && h('p', { class: 'com' }, h('strong', {}, sua)),
-        h('div', { class: 'fila', 'data-grup': true }, altre, seguent != n && boto(`Queda't al nivell ${n}`, () => ves(n)), !j.senseNivell && seguent <= n && n < MAX && boto('Més difícil', () => ves(n + 1)), seguent >= n && n > 1 && boto('Més fàcil', () => ves(n - 1)), boto('Un altre joc', () => location.hash = torna(j)))));
-      altre.focus({ preventScroll: true }); final.scrollIntoView({ block: final.offsetHeight > innerHeight ? 'start' : 'center' }); escombra.reinicia();
+        oferta || que));
+      (oferta ? primer : altre).focus({ preventScroll: true }); final.scrollIntoView({ block: final.offsetHeight > innerHeight ? 'start' : 'center' }); if (oferta && oferta.getBoundingClientRect().bottom > innerHeight) oferta.scrollIntoView({ block: 'end' }); // que es vegin sempre tots dos botons escombra.reinicia();
     },
   };
   const com = typeof j.com == 'function' ? j.com(DIF[n - 1]) : j.com;
@@ -179,6 +188,14 @@ function juga(j) {
   $('main').replaceChildren(h('h1', { tabindex: -1 }, `${j.ic} ${j.nom}`), com && h('p', { class: 'com' }, com) || '', ...(j.senseNivell ? [] : [h('div', { class: 'nivell', 'data-grup': true }, menys, obre, mes, obreQ), llista, quins || '']), caixa, final,
     j.senseNivell ? '' : boto('Canvia\'l per un de nou', () => { if (D.auto && !acabat && Date.now() - inici > 60000) { const a = adapta(n, D.ritme[j.id], -1); canvia(a.n - n, true); D.ritme[j.id] = a.e; desa(); if (a.n < n) avisa('Te n\'he posat un de més fàcil.') } else canvia(0, true) }));
   j.munta(caixa, DIF[n - 1], k); escombra.reinicia();
+}
+
+// La pausa activa (pausa.js): aquí només se li dona el que necessita de la resta
+function fesPausa(j) {
+  const g = generacio, origen = desDe && JOCS.find(x => x.id == desDe); desDe = null;
+  pausa($('main'), { P: D.pausa, edat: gent.ara?.edat, desa, llegeix: (t, fi) => { frase = t; enLlegir = fi && (() => g == generacio && fi()); parla(t) }, digues: t => t && veuCa() ? parlaAra(t) : calla(),
+    espera: (f, ms) => temps.push(setTimeout(() => g == generacio && f(), ms)), canviada: () => escombra.reinicia(), surt: () => location.hash = origen ? torna(origen) : torna(j), tornaA: origen && (() => location.hash = '#' + origen.id),
+    premi: () => { const r = D.premis && premi(P.suma(D, { id: j.id, grup: j.grup }, P.diaDe(new Date()), [], { data: new Date(), pausa: true }), true); desa(); return r } });
 }
 
 function opcions() {
@@ -199,9 +216,9 @@ function opcions() {
 
 function ruta() {
   if (gent.calDir() && !['#qui', '#nom', '#noms'].includes(location.hash)) { gent.toca(); return location.replace('#qui') } gent.toca();
-  generacio++; temps.forEach(clearTimeout); sint?.cancel(); const id = location.hash.slice(1), j = JOCS.find(x => x.id == id), g = Object.keys(GRUPS)[id.match(/^g-(\d)$/)?.[1]];
+  generacio++; temps.forEach(clearTimeout); temps = []; enLlegir = null; calla(); const id = location.hash.slice(1), j = JOCS.find(x => x.id == id), g = Object.keys(GRUPS)[id.match(/^g-(\d)$/)?.[1]];
   const c = j ? j.grup : g; if (c) arrel.dataset.c = color(c); else delete arrel.dataset.c;
-  barra(); tancaSala(); j ? juga(j) : g ? grup(g) : id == 'tots' ? tots() : id == 'punts' && D.premis ? paginaPunts() : SALA && id == 'sala' ? obreSala($('main')) : id == 'opcions' ? opcions() : id == 'qui' && gent.llista.length ? qui() : id == 'nom' ? nom() : id == 'noms' ? noms() : (portada(), SALA && ambAlgu());
+  barra(); tancaSala(); j ? (j.pausa ? fesPausa(j) : juga(j)) : g ? grup(g) : id == 'tots' ? tots() : id == 'punts' && D.premis ? paginaPunts() : SALA && id == 'sala' ? obreSala($('main')) : id == 'opcions' ? opcions() : id == 'qui' && gent.llista.length ? qui() : id == 'nom' ? nom() : id == 'noms' ? noms() : (portada(), SALA && ambAlgu());
   document.title = j || g ? `${j?.nom || g} · Cap clar` : 'Cap clar'; $('main').querySelector('h1').focus({ preventScroll: true }); if (onEra === '' && id) delete llocs[id]; scrollTo(0, esLlista(id) && llocs[id] || 0); onEra = esLlista(id) ? id : null; if (!j && id != 'opcions') deLlista = false; escombra.reinicia();
 }
 

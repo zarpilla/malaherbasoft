@@ -1,6 +1,6 @@
 // Lògica pura (sense pantalla): es pot provar amb Node (eines/cap-clar/prova.mjs).
-import { DIBUIXOS, PARAULES, NOM, PROPERES, DITES as DITES0, CULTURA, CAPITALS } from './dades.js?v=19';
-import { MES_DITES, MES_CULTURA, PARELLES } from './cultura.js?v=19';
+import { DIBUIXOS, PARAULES, NOM, PROPERES, DITES as DITES0, CULTURA, CAPITALS } from './dades.js?v=20';
+import { MES_DITES, MES_CULTURA, PARELLES } from './cultura.js?v=20';
 export const DITES = [...DITES0, ...MES_DITES];
 // Els generadors van de l'1 al 15; la persona veu 10 nivells, i del 7 en amunt són els difícils de debò
 export const DIF = [1, 2, 4, 5, 7, 9, 11, 12, 14, 15], MAX = DIF.length;

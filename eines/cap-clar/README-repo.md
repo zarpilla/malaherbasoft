@@ -4,7 +4,7 @@ Jocs per exercitar la memòria i passar l'estona, pensats per a gent gran: lletr
 temps ni arrossegar, i una manera de jugar amb un sol botó. Hi ha 54 jocs (memòria, càlcul, llengua, lògica, geometria, cultura…),
 272 menes d'exercicis i 10 nivells, de molt fàcil a molt difícil. Tot és en català.
 
-S'hi juga a <https://malaherbasoft.cat/cap-clar/>. Els punts, les medalles i els noms es desen només al navegador de qui juga.
+S'hi juga a <https://malaherbasoft.cat/cap-clar/>. Els punts, les medalles, els noms i les edats es desen només al navegador de qui juga.
 
 ## Fer-lo anar
 
@@ -21,6 +21,8 @@ La lletra de la web (`/fonts/`) no és aquí: en local surt amb la del sistema.
 
 - `public/cap-clar/`: el joc. `app.js` (pantalles i perfils), `jocs.js` (els jocs), `logica.js` i `figures.js` (generadors),
   `mates.js`, `llengua.js` i `mes.js` (exercicis), `dades.js` i `cultura.js` (paraules, dites i preguntes), `premis.js` (punts i medalles).
+- `pausa-dades.js` (nivells, repeticions i exercicis de les pauses actives: valors orientatius, per revisar amb un fisioterapeuta), `pausa.js`
+  (les seves pantalles) i `pausa-dibuixos.js` (els ninots), també a `public/cap-clar/`.
 - `eines/cap-clar/`: les proves.
 - `cap-clar-servidor/`: un servidor petit per jugar de dos en dos. Encara no està engegat (`SALA` a `app.js`).
 
