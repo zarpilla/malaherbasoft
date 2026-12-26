@@ -1,0 +1,110 @@
+{
+ "maluc": 0.8576667308807373,
+ "anims": {
+  "Quieta": {
+   "v": 0.0,
+   "dur": 15.53,
+   "font": "f_idle_neutral_01"
+  },
+  "Quiet": {
+   "v": 0.0,
+   "dur": 11.67,
+   "font": "m_idle_neutral_01"
+  },
+  "Respira": {
+   "v": 0.0,
+   "dur": 2.67,
+   "font": "f_idle_breathe_01"
+  },
+  "Mira al voltant": {
+   "v": 0.0,
+   "dur": 4.63,
+   "font": "m_idle_look_around_01"
+  },
+  "Camina (dona)": {
+   "v": 1.208,
+   "dur": 1.23,
+   "font": "f_walk_neutral"
+  },
+  "Camina (home)": {
+   "v": 1.308,
+   "dur": 1.07,
+   "font": "m_walk_neutral"
+  },
+  "Passeja (dona)": {
+   "v": 0.828,
+   "dur": 1.5,
+   "font": "f_walk_slow_01"
+  },
+  "Passeja (home)": {
+   "v": 0.766,
+   "dur": 1.47,
+   "font": "m_walk_slow_01"
+  },
+  "Camina de pressa": {
+   "v": 1.428,
+   "dur": 1.03,
+   "font": "f_walk_fast_01"
+  },
+  "Corre (dona)": {
+   "v": 2.945,
+   "dur": 0.83,
+   "font": "f_run_neutral"
+  },
+  "Corre (home)": {
+   "v": 2.868,
+   "dur": 0.77,
+   "font": "m_run_neutral"
+  },
+  "Parla (dona)": {
+   "v": 0.0,
+   "dur": 20.0,
+   "font": "f_gestic_talk_neutral_01"
+  },
+  "Parla (home)": {
+   "v": 0.0,
+   "dur": 20.0,
+   "font": "m_gestic_talk_neutral_01"
+  },
+  "Riu": {
+   "v": 0.0,
+   "dur": 12.0,
+   "font": "f_gestic_laugh_low"
+  },
+  "Pensa": {
+   "v": 0.0,
+   "dur": 13.5,
+   "font": "m_gestic_thoughtful_01"
+  },
+  "Saluda": {
+   "v": 0.0,
+   "dur": 2.83,
+   "font": "m_wave_01"
+  },
+  "Aplaudeix": {
+   "v": 0.0,
+   "dur": 15.93,
+   "font": "f_claphands_01"
+  },
+  "Balla (suau)": {
+   "v": 0.0,
+   "dur": 20.0,
+   "font": "f_dancing_neutral"
+  },
+  "Balla (home)": {
+   "v": 0.0,
+   "dur": 20.0,
+   "font": "m_dancing_cool"
+  },
+  "Telèfon": {
+   "v": 0.0,
+   "dur": 20.0,
+   "font": "m_cell_phone_talk_01"
+  },
+  "Seu": {
+   "v": 0.0,
+   "dur": 20.0,
+   "font": "f_sit_chair_idle_neutral_01"
+  }
+ }
+}

@@ -45,6 +45,9 @@ sense enllaçar-lo enlloc. Els nivells surten d'unes llavors (`SEEDS`) triades p
 `/qui-tha-vist/`, amb `noindex` i sense enllaçar-lo enlloc. No s'edita a mà: el fa `node eines/qui-tha-vist/munta.mjs`. La proposta sencera
 (regles, com pot créixer, on portar-lo i què falta) és a [`eines/qui-tha-vist/README.md`](eines/qui-tha-vist/README.md).
 
+`public/persones/` és el visor de la prova pilot de persones 3D pròpies, temporal: és a `/persones/`, amb `noindex` i sense enllaçar-lo enlloc. No
+s'edita aquí: el fa `persones/eines/publica.sh`, fora d'aquest repo.
+
 `public/cap-clar/` és «Cap clar», jocs per exercitar la memòria pensats per a gent gran (lletra que creix, sense temps ni arrossegar,
 manera d'un sol botó): és a `/cap-clar/`, amb `noindex` i sense enllaçar-lo enlloc. Les paraules i les dites són a `dades.js`, els generadors a
 `logica.js` i `figures.js` (geometria i lògica) (es proven amb `node eines/cap-clar/prova.mjs` i `prova-figures.mjs`) i els jocs a `jocs.js`.
