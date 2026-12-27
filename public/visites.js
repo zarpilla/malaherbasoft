@@ -1,10 +1,19 @@
 // Visites de la web, anònimes, per al panell de Mala Herba Soft: quina pàgina s'obre i, si és la primera, d'on es ve.
-// No es desa res al dispositiu ni s'envia cap identificador. Una sessió és una pàgina oberta venint de fora de la web
+// No es desa res al dispositiu (tret de ?no-em-comptis) ni s'envia cap identificador. Una sessió és una pàgina oberta venint de fora de la web
 // (ho diu el referrer); recarregar o tirar enrere no compta. Els jocs tenen el seu propi recompte.
 // Amb Global Privacy Control o Do Not Track només es compta la sessió, sense dir ni la pàgina ni d'on es ve.
 // Ho diu l'avís legal (app/pages/avis-legal.vue): si canvia una cosa, ha de canviar l'altra. Els valors de `v` i `o` els
 // comprova el panell (panell/src/visits.ts).
 (() => {
+  // Els navegadors de qui fa la web no compten: s'obre un cop malaherbasoft.cat/?no-em-comptis en cadascun, i queda apuntat
+  // al mateix navegador (l'única cosa que s'hi desa, i només a qui ho demana). ?compta-m ho desfà.
+  const demana = new URLSearchParams(location.search);
+  try {
+    if (demana.has("no-em-comptis")) { localStorage.setItem("visites-no", "1"); alert("Fet: les visites d'aquest navegador ja no es compten."); }
+    if (demana.has("compta-m")) { localStorage.removeItem("visites-no"); alert("Fet: les visites d'aquest navegador tornen a comptar."); }
+    if (localStorage.getItem("visites-no")) return;
+  } catch { if (demana.has("no-em-comptis")) alert("Aquest navegador no deixa desar-ho: les visites es continuaran comptant."); }
+
   const nostre = (h) => /(^|\.)malaherbasoft\.cat$/.test(h);
   const robot = navigator.webdriver || /bot\b|crawl|spider|slurp|headless|lighthouse/i.test(navigator.userAgent);
   const tipus = performance.getEntriesByType("navigation")[0]?.type;

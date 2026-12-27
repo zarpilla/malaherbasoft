@@ -77,6 +77,7 @@ desplega amb la web: vegeu [api/README.md](api/README.md).
 
 Les visites de la web les envia `public/visites.js` al panell (`/api/e`): pàgina i procedència, sense galetes ni
 identificadors. Es veuen a la portada del panell, a «La web».
+Perquè les teves no comptin, obre un cop <https://malaherbasoft.cat/?no-em-comptis> a cada navegador (`?compta-m` ho desfà).
 
 Pendent:
 - Durada i edat de cada joc (ara són provisionals).
