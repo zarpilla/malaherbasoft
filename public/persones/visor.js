@@ -17,7 +17,7 @@ const TOTEX = { middleage_african_female: 0.83, middleage_african_male: 0.84, mi
 const llumPell = t => { let i = 1; while (i < PELLS.length - 1 && PELLS[i][0] < t) i++; const a = PELLS[i - 1], b = PELLS[i], k = (t - a[0]) / (b[0] - a[0]); return [1, 2, 3].map(c => Math.exp(Math.log(lin(a[c])) * (1 - k) + Math.log(lin(b[c])) * k)) }
 // cada opció: nom i, si és roba, les zones de pell que tapa
 const PECES = {
-  cabell: { nom: 'Cabell', op: { short02: 'Curt', short01: 'Curt pentinat', melena: 'Mitja melena', serrell: 'Melena amb serrell', ponytail01: 'Cua', braid01: 'Trena', long01: 'Llarg', afro01: 'Afro', cap: 'Sense' } },
+  cabell: { nom: 'Cabell', op: { short02: 'Curt', short01: 'Curt pentinat', melena: 'Mitja melena', serrell: 'Melena amb serrell', ponytail01: 'Cua', braid01: 'Trena', long01: 'Llarg', afro01: 'Afro', arrissat: 'Arrissat curt', rinxols: 'Arrissat llarg', ondulat: 'Ondulat', trenetes: 'Trenetes', cap: 'Sense' } },
   dalt: { nom: 'Part de dalt', op: { samarreta: 'Samarreta', polo: 'Polo', camisa: 'Camisa', jersei: 'Jersei de punt', dessuadora: 'Dessuadora', top: 'Màniga tres quarts' } },
   baix: { nom: 'Part de baix', op: { texans: 'Texans rectes', pitillo: 'Texans estrets', texamples: 'Texans amples', vestir: 'Pantalons de vestir', palazzo: 'Pantalons amples', xandall: 'Xandall', curts: 'Pantalons curts', curta: 'Faldilla curta', faldilla: 'Faldilla pel genoll', llarga: 'Faldilla llarga' } },
   peus: { nom: 'Sabates', op: { shoes01: 'De cuir', shoes05: 'Esportives' } },
@@ -97,7 +97,7 @@ const gt = new THREE.CanvasTexture(gc); gt.wrapS = gt.wrapT = THREE.RepeatWrappi
 const terra = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ map: gt, roughness: 1 })); terra.rotation.x = -Math.PI / 2; terra.receiveShadow = true; esc.add(terra)
 const tl = new THREE.TextureLoader(), cau = {}
 const tex = (n, color = true) => cau[n] ??= (t => { t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (color) t.colorSpace = THREE.SRGBColorSpace; return t })(tl.load(`textures/${n}.webp?v=${VER}`))
-const VER = '10' + (location.hostname === 'localhost' ? P.get('x') ?? '' : ''), gl = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), carrega = u => {     // a la web, els models van amb gzip (.glbz): el servidor no els comprimeix, i pesen un 40 % menys
+const VER = '11' + (location.hostname === 'localhost' ? P.get('x') ?? '' : ''), gl = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), carrega = u => {     // a la web, els models van amb gzip (.glbz): el servidor no els comprimeix, i pesen un 40 % menys
     if (!location.pathname.startsWith('/persones/')) return gl.loadAsync(u)
     return fetch(u.replace('.glb', '.glbz')).then(r => { if (!r.ok) throw Error(u + ' ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() }).then(b => gl.parseAsync(b, 'models/'))
   }
@@ -191,7 +191,9 @@ async function fes(q) {
     else if (n === 'celles') { m = p.mats.celles = new THREE.MeshStandardMaterial({ map: tex(info.celles), transparent: true, depthWrite: false, roughness: .9 }); o.castShadow = false }
     else if (n === 'pestanyes') { m = new THREE.MeshStandardMaterial({ map: tex('pestanyes'), color: '#1a1210', opacity: INI[q].dona ? .9 : .45, transparent: true, depthWrite: false, roughness: .9, side: 2 }); o.castShadow = false }
     else if (n.startsWith('cabell_')) { m = p.mats.cabell ??= {}; m = m[n] = new THREE.MeshPhysicalMaterial({ alphaTest: .42, alphaToCoverage: true, roughness: n.endsWith('afro01') ? 1 : .5, specularIntensity: n.endsWith('afro01') ? .15 : 1, anisotropy: n.endsWith('afro01') ? 0 : .6, anisotropyRotation: Math.PI / 2, side: 2 }); p.peca['cabell:' + n.slice(7)] = o
-      m.customProgramCacheKey = () => 'cabell'; m.onBeforeCompile = s => { s.uniforms.uClar = p.clarCab; s.fragmentShader = 'uniform vec3 uClar;\n' + s.fragmentShader.replace('#include <map_fragment>', `#ifdef USE_MAP
+      const nou = ['arrissat', 'rinxols', 'ondulat', 'trenetes'].includes(n.slice(7)); if (nou) { m.roughness = .7; m.specularIntensity = .45; m.anisotropy = 0 }
+      m.customProgramCacheKey = () => 'cabell' + nou; m.onBeforeCompile = s => { if (nou) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0'))     // blens propis: la normal ja mira enfora per les dues cares
+        s.uniforms.uClar = p.clarCab; s.fragmentShader = 'uniform vec3 uClar;\n' + s.fragmentShader.replace('#include <map_fragment>', `#ifdef USE_MAP
         vec4 sampledDiffuseColor = texture2D(map, vMapUv); 
         diffuseColor.a *= sampledDiffuseColor.a; diffuseColor.rgb = sampledDiffuseColor.rgb * mix(diffuseColor.rgb, uClar, smoothstep(.1, .8, sampledDiffuseColor.r) * .6);
         #endif`) } }
