@@ -75,5 +75,8 @@ seva carpeta. `/vesper/` i `/cota-90/` els publica la CI del repo de cadascun (`
 `api/` és un servei petit que compta partides, actes, finals i temps de joc, de forma anònima. No es
 desplega amb la web: vegeu [api/README.md](api/README.md).
 
+Les visites de la web les envia `public/visites.js` al panell (`/api/e`): pàgina i procedència, sense galetes ni
+identificadors. Es veuen a la portada del panell, a «La web».
+
 Pendent:
 - Durada i edat de cada joc (ara són provisionals).

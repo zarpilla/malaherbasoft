@@ -43,7 +43,7 @@ export default defineNuxtConfig({
   telemetry: false,
   devtools: { enabled: false },
   css: ['~/assets/css/base.css'],
-  // Pàgines estàtiques sense el JavaScript de Vue: els únics scripts són els de public/ (joc.js i verba.js)
+  // Pàgines estàtiques sense el JavaScript de Vue: els únics scripts són els de public/ (visites.js, a totes, i els de cada pàgina)
   features: { noScripts: 'all' },
   experimental: { payloadExtraction: false, appManifest: false },
   runtimeConfig: { legal },

@@ -1,0 +1,31 @@
+// Visites de la web, anònimes, per al panell de Mala Herba Soft: quina pàgina s'obre i, si és la primera, d'on es ve.
+// No es desa res al dispositiu ni s'envia cap identificador. Una sessió és una pàgina oberta venint de fora de la web
+// (ho diu el referrer); recarregar o tirar enrere no compta. Els jocs tenen el seu propi recompte.
+// Amb Global Privacy Control o Do Not Track només es compta la sessió, sense dir ni la pàgina ni d'on es ve.
+// Ho diu l'avís legal (app/pages/avis-legal.vue): si canvia una cosa, ha de canviar l'altra. Els valors de `v` i `o` els
+// comprova el panell (panell/src/visits.ts).
+(() => {
+  const nostre = (h) => /(^|\.)malaherbasoft\.cat$/.test(h);
+  const robot = navigator.webdriver || /bot\b|crawl|spider|slurp|headless|lighthouse/i.test(navigator.userAgent);
+  const tipus = performance.getEntriesByType("navigation")[0]?.type;
+  if (!nostre(location.hostname) || robot || tipus === "reload" || tipus === "back_forward") return;
+
+  function origen() {
+    let h = "";
+    try { h = new URL(document.referrer).hostname; } catch { return "directe"; }
+    if (nostre(h)) return "dins";
+    if (/(^|\.)itch\.(io|zone)$/.test(h)) return "itch";
+    if (/(^|\.)(google|bing|duckduckgo|ecosia|qwant|yahoo|startpage|brave|yandex)\.[a-z.]+$/.test(h) && !/^mail\./.test(h)) return "cercador";
+    if (/(^|\.)(facebook|instagram|threads|twitter|x|t|bsky|linkedin|lnkd|reddit|youtube|tiktok|telegram|whatsapp|pinterest|discord)\.(com|net|co|app|org|in)$|(^|\.)(mastodon|mastodont)\./.test(h)) return "xarxes";
+    return "altres";
+  }
+
+  const nomesSessio = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
+  const o = origen();
+  if (nomesSessio && o === "dins") return;
+  // "/" és "inici"; "/jocs/vesper/", "vesper"; "/avis-legal/", "avis-legal"
+  const pagina = location.pathname.split("/").filter(Boolean).pop() ?? "inici";
+  const cos = JSON.stringify({ joc: "web", ev: "visita", ...(nomesSessio ? {} : { v: pagina, o }) });
+  if (navigator.sendBeacon?.("/api/e", new Blob([cos], { type: "text/plain" }))) return;
+  fetch("/api/e", { method: "POST", body: cos, keepalive: true }).catch(() => {});
+})();
