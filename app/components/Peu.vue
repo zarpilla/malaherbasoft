@@ -11,7 +11,8 @@
       </div>
     </section>
     <div class="wrap credits">
-      <span>Mala Herba Soft és un projecte de <a href="https://webcoop.cat/">WebCoop</a>.</span>
+      <span>Mala Herba Soft és un projecte de WebCoop.</span>
+      <span><a href="mailto:info@malaherbasoft.cat">info@malaherbasoft.cat</a></span>
       <span><a href="/avis-legal/">Avís legal i privacitat</a></span>
     </div>
   </footer>
