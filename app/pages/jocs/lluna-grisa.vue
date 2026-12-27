@@ -14,7 +14,7 @@ useHead({ htmlAttrs: { class: 'p-lluna' } })
       <p class="text">L'Iri obre el desguàs de la presa i el llac baixa de debò. Al joc triga dos minuts i mig; aquí, accelerat.</p>
       <figure class="cine">
         <video controls muted playsinline preload="none" poster="/img/lluna-grisa/llac.webp" width="1280" height="720" aria-label="L'Iri mou la palanca del desguàs, l'aigua surt per darrere de la presa i el llac baixa fins que apareix una porta que era sota l'aigua. Per la ràdio, la Vet li pregunta què ha fet, i ella diu que és una fuita">
-          <source src="/img/lluna-grisa/llac.mp4" type="video/mp4">
+          <source src="/img/lluna-grisa/llac.mp4?v=2" type="video/mp4">
         </video>
       </figure>
     </div>
@@ -78,6 +78,11 @@ useHead({ htmlAttrs: { class: 'p-lluna' } })
       <figure class="cine">
         <video controls muted playsinline preload="none" poster="/img/lluna-grisa/nimbus-video.webp" width="1280" height="720" aria-label="La Vet, amb el vestit posat, agafada a una porta de l'estació per fora. Es deixa anar, veu que no cau i vola davant de Nimbus i per sota del rètol, que diu que era una estació meteorològica. Al final mira la lluna, on brilla una cosa">
           <source src="/img/lluna-grisa/nimbus.mp4" type="video/mp4">
+        </video>
+      </figure>
+      <figure class="cine">
+        <video controls muted playsinline preload="none" poster="/img/lluna-grisa/cabal-video.webp" width="1280" height="720" aria-label="La Vet camina entre dipòsits enormes mentre l'altaveu diu que no hi ha tempesta, i la pols ho tapa tot. Amb mascareta, ulleres i un llum, avança a les palpentes parlant amb l'Iri per la ràdio, s'atura quan passa una guarda amb un fanal i desapareix dins la pols">
+          <source src="/img/lluna-grisa/cabal.mp4" type="video/mp4">
         </video>
       </figure>
       <div class="gallery">
