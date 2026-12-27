@@ -8,6 +8,18 @@ useHead({ htmlAttrs: { class: 'p-lluna' } })
 
 <template>
   <JocAventura :joc="j" :ample="['/img/lluna-grisa/vall.webp', '/img/lluna-grisa/vall-960.webp']" subtitol="Una història de Vesper">
+  <section>
+    <div class="wrap">
+      <h2>Una fuita, i prou</h2>
+      <p class="text">L'Iri obre el desguàs de la presa i el llac baixa de debò. Al joc triga dos minuts i mig; aquí, accelerat.</p>
+      <figure class="cine">
+        <video controls muted playsinline preload="none" poster="/img/lluna-grisa/llac.webp" width="1280" height="720" aria-label="L'Iri mou la palanca del desguàs, l'aigua surt per darrere de la presa i el llac baixa fins que apareix una porta que era sota l'aigua. Per la ràdio, la Vet li pregunta què ha fet, i ella diu que és una fuita">
+          <source src="/img/lluna-grisa/llac.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </div>
+  </section>
+
   <section class="banda">
     <div class="wrap">
       <div class="costat">
@@ -65,4 +77,6 @@ useHead({ htmlAttrs: { class: 'p-lluna' } })
 <style>
 /* 3D: les imatges no són de píxels */
 html.p-lluna .hero img, html.p-lluna dialog img { image-rendering: auto; }
+.cine { margin-top: 32px; }
+.cine video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border: 2px solid var(--line); background: #000; }
 </style>
