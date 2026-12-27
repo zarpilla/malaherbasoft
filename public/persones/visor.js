@@ -28,27 +28,29 @@ const ROBA = {
   curts: { gra: ['Fabric030', 11, .45], punt: [0, 0, 0], cus: .022, tapa: ['cuixa'] }, faldilla: { gra: ['Fabric030', 14, .25], punt: [0, 0, 0], cus: .025, tapa: ['cuixa', 'sobregenoll'] },
 }
 const geo = k => ROBA[k].geo ?? k, ESTAMPAT = ['Llis', 'Ratlles', 'Quadres']
-const NEGRES = ['#1d1613', '#15110f', '#2a1d18'], CLARS = ['#7a4526', '#4a2f20', '#b98a4e', '#8c3b1f', '#2a1d18'], BLANCS = ['#c9c6c0', '#a7a29a', '#e4e1da'], TOTS = ['brown', 'brownlight', 'green', 'blue', 'grey']
+// tons de cabell: nom i color dels blens clars. Només n'hi ha de naturals
+const CABELLS = { '#17130f': ['Negre', '#3a2f28'], '#2b1d15': ['Castany fosc', '#5a4030'], '#46301f': ['Castany', '#80593a'], '#6a4a30': ['Castany clar', '#a67c54'], '#80634a': ['Ros fosc', '#b3916c'], '#a58667': ['Ros', '#d3b893'], '#c2a888': ['Ros clar', '#e6d3b5'], '#6b3f28': ['Pèl-roig', '#a8693f'], '#3f221b': ['Caoba', '#6b3d30'], '#6e6963': ['Pebre i sal', '#b5b0a8'], '#9b9690': ['Gris', '#cfcbc4'], '#d2cec6': ['Blanc', '#f2efe8'] }
+const NEGRES = ['#17130f', '#17130f', '#2b1d15'], CLARS = ['#6a4a30', '#46301f', '#80634a', '#a58667', '#6b3f28', '#2b1d15'], BLANCS = ['#9b9690', '#6e6963', '#d2cec6'], TOTS = ['brown', 'brownlight', 'green', 'blue', 'grey']
 // sense: els tipus de cos que no li van; vell: es mou més a poc a poc
 const INI = {
-  jove: { dona: 1, ull: 'brown', pels: ['#1d1613', '#2a1d18', '#4a2f20'], ulls: ['brown', 'brownlight'], cabell: 'melena', dalt: 'samarreta', baix: 'texans', peus: 'shoes05', c: ['#2a1d18', '#b5523b', '#3f4f63', '#ffffff'] },
-  atleta: { dona: 1, ull: 'brown', pels: NEGRES, ulls: ['brown'], sense: ['rodo', 'panxa'], forma: { fort: .5, cintura: -.2 }, cabell: 'afro01', dalt: 'top', baix: 'texamples', peus: 'shoes05', c: ['#15110f', '#d8d3c7', '#2a3b52', '#ffffff'] },
-  baixa: { dona: 1, ull: 'blue', pels: CLARS, ulls: TOTS, sense: ['musculat'], cabell: 'long01', dalt: 'dessuadora', baix: 'pitillo', peus: 'shoes05', c: ['#b98a4e', '#7d93a8', '#26282c', '#ffffff'] },
-  mare: { dona: 1, ull: 'brown', pels: NEGRES, ulls: ['brown'], cabell: 'braid01', dalt: 'jersei', baix: 'llarga', peus: 'shoes01', c: ['#1d1613', '#c99a3c', '#2a3b52', '#ffffff'] },
-  iaia: { dona: 1, vell: 1, ull: 'brown', pels: BLANCS, ulls: ['brown'], sense: ['musculat', 'atletic', 'espatlles', 'corbes'], cabell: 'short02', dalt: 'camisa', baix: 'vestir', peus: 'shoes01', c: ['#a7a29a', '#7d93a8', '#3a3f47', '#ffffff'] },
-  padrina: { dona: 1, vell: 1, ull: 'brown', pels: BLANCS, ulls: ['brown'], sense: ['musculat', 'atletic', 'espatlles', 'corbes'], cabell: 'short01', dalt: 'camisa', estampat: 1, baix: 'faldilla', peus: 'shoes01', c: ['#c9c6c0', '#5b4a6b', '#33475a', '#ffffff'] },
-  oncle: { ull: 'brown', pels: [...NEGRES, '#a7a29a'], ulls: ['brown', 'brownlight'], sense: ['corbes', 'malucs', 'musculat'], cabell: 'short02', dalt: 'camisa', baix: 'vestir', peus: 'shoes01', c: ['#1d1613', '#d8d3c7', '#3a3f47', '#ffffff'] },
-  vei: { ull: 'brown', pels: NEGRES, ulls: ['brown'], sense: ['corbes', 'malucs'], barba: 1, cabell: 'short01', dalt: 'dessuadora', baix: 'texans', peus: 'shoes05', c: ['#1d1613', '#46505a', '#3b5573', '#ffffff'] },
-  padri: { vell: 1, ull: 'brown', pels: BLANCS, ulls: ['brown'], sense: ['musculat', 'corbes', 'malucs', 'atletic', 'robust'], cabell: 'short02', dalt: 'polo', baix: 'vestir', peus: 'shoes01', c: ['#e4e1da', '#7f2f3b', '#6b5d4c', '#ffffff'] },
-  prima: { dona: 1, ull: 'brown', pels: NEGRES, ulls: ['brown', 'brownlight'], sense: ['musculat', 'robust', 'rodo'], cabell: 'serrell', dalt: 'camisa', baix: 'palazzo', peus: 'shoes01', c: ['#1d1613', '#e8e4da', '#3a3f47', '#ffffff'] },
-  ampla: { dona: 1, ull: 'green', pels: CLARS, ulls: TOTS, sense: ['musculat', 'prim', 'atletic'], cabell: 'ponytail01', dalt: 'camisa', baix: 'faldilla', peus: 'shoes01', imc: 28.5, forma: { malucs: .35, panxa: .3 }, c: ['#7a4526', '#2f6f73', '#3a3440', '#ffffff'] },
-  avia: { dona: 1, vell: 1, ull: 'blue', pels: BLANCS, ulls: TOTS, sense: ['musculat', 'atletic', 'espatlles', 'corbes'], cabell: 'short02', dalt: 'jersei', baix: 'faldilla', peus: 'shoes01', c: ['#e4e1da', '#7f2f3b', '#4a4f45', '#ffffff'] },
-  prim: { ull: 'green', pels: CLARS, ulls: TOTS, sense: ['corbes', 'malucs', 'rodo'], cabell: 'short02', dalt: 'dessuadora', baix: 'texans', peus: 'shoes05', c: ['#4a2f20', '#c99a3c', '#5d7892', '#ffffff'] },
-  xicot: { ull: 'brown', pels: NEGRES, ulls: ['brown', 'brownlight'], sense: ['corbes', 'malucs'], cabell: 'short01', dalt: 'polo', baix: 'vestir', peus: 'shoes05', c: ['#15110f', '#46505a', '#8b7d67', '#ffffff'] },
-  alt: { ull: 'brown', pels: NEGRES, ulls: ['brown'], sense: ['corbes', 'malucs'], barba: 1, alt: 1.86, cabell: 'afro01', dalt: 'samarreta', baix: 'curts', peus: 'shoes05', c: ['#1d1613', '#d9a93b', '#46505a', '#ffffff'] },
-  panxa: { ull: 'blue', pels: [...CLARS, '#a7a29a'], ulls: TOTS, sense: ['corbes', 'malucs', 'musculat', 'atletic', 'prim'], barba: 1, imc: 28.5, forma: { panxa: .9, cintura: .2 }, cabell: 'short01', dalt: 'camisa', estampat: 2, baix: 'texans', peus: 'shoes01', c: ['#4a3a30', '#8a3a34', '#3b5573', '#ffffff'] },
-  gran: { vell: 1, ull: 'grey', pels: BLANCS, ulls: TOTS, sense: ['musculat', 'corbes', 'malucs', 'atletic'], cabell: 'short02', dalt: 'jersei', baix: 'vestir', peus: 'shoes01', c: ['#c9c6c0', '#4d6350', '#6b5d4c', '#ffffff'] },
-  avi: { vell: 1, ull: 'brown', pels: BLANCS, ulls: ['brown'], sense: ['musculat', 'corbes', 'malucs', 'atletic', 'prim'], barba: 1, imc: 27.5, forma: { fort: .3, panxa: .2 }, cabell: 'short01', dalt: 'polo', baix: 'vestir', peus: 'shoes01', c: ['#a7a29a', '#33475a', '#8b7d67', '#ffffff'] },
+  jove: { dona: 1, ull: 'brown', pels: ['#17130f', '#2b1d15', '#46301f'], ulls: ['brown', 'brownlight'], cabell: 'melena', dalt: 'samarreta', baix: 'texans', peus: 'shoes05', c: ['#2b1d15', '#b5523b', '#3f4f63', '#ffffff'] },
+  atleta: { dona: 1, ull: 'brown', pels: NEGRES, ulls: ['brown'], sense: ['rodo', 'panxa'], forma: { fort: .5, cintura: -.2 }, cabell: 'afro01', dalt: 'top', baix: 'texamples', peus: 'shoes05', c: ['#17130f', '#d8d3c7', '#2a3b52', '#ffffff'] },
+  baixa: { dona: 1, ull: 'blue', pels: CLARS, ulls: TOTS, sense: ['musculat'], cabell: 'long01', dalt: 'dessuadora', baix: 'pitillo', peus: 'shoes05', c: ['#a58667', '#7d93a8', '#26282c', '#ffffff'] },
+  mare: { dona: 1, ull: 'brown', pels: NEGRES, ulls: ['brown'], cabell: 'braid01', dalt: 'jersei', baix: 'llarga', peus: 'shoes01', c: ['#17130f', '#c99a3c', '#2a3b52', '#ffffff'] },
+  iaia: { dona: 1, vell: 1, ull: 'brown', pels: BLANCS, ulls: ['brown'], sense: ['musculat', 'atletic', 'espatlles', 'corbes'], cabell: 'short02', dalt: 'camisa', baix: 'vestir', peus: 'shoes01', c: ['#6e6963', '#7d93a8', '#3a3f47', '#ffffff'] },
+  padrina: { dona: 1, vell: 1, ull: 'brown', pels: BLANCS, ulls: ['brown'], sense: ['musculat', 'atletic', 'espatlles', 'corbes'], cabell: 'short01', dalt: 'camisa', estampat: 1, baix: 'faldilla', peus: 'shoes01', c: ['#9b9690', '#5b4a6b', '#33475a', '#ffffff'] },
+  oncle: { ull: 'brown', pels: [...NEGRES, '#6e6963'], ulls: ['brown', 'brownlight'], sense: ['corbes', 'malucs', 'musculat'], cabell: 'short02', dalt: 'camisa', baix: 'vestir', peus: 'shoes01', c: ['#17130f', '#d8d3c7', '#3a3f47', '#ffffff'] },
+  vei: { ull: 'brown', pels: NEGRES, ulls: ['brown'], sense: ['corbes', 'malucs'], barba: 1, cabell: 'short01', dalt: 'dessuadora', baix: 'texans', peus: 'shoes05', c: ['#17130f', '#46505a', '#3b5573', '#ffffff'] },
+  padri: { vell: 1, ull: 'brown', pels: BLANCS, ulls: ['brown'], sense: ['musculat', 'corbes', 'malucs', 'atletic', 'robust'], cabell: 'short02', dalt: 'polo', baix: 'vestir', peus: 'shoes01', c: ['#d2cec6', '#7f2f3b', '#6b5d4c', '#ffffff'] },
+  prima: { dona: 1, ull: 'brown', pels: NEGRES, ulls: ['brown', 'brownlight'], sense: ['musculat', 'robust', 'rodo'], cabell: 'serrell', dalt: 'camisa', baix: 'palazzo', peus: 'shoes01', c: ['#17130f', '#e8e4da', '#3a3f47', '#ffffff'] },
+  ampla: { dona: 1, ull: 'green', pels: CLARS, ulls: TOTS, sense: ['musculat', 'prim', 'atletic'], cabell: 'ponytail01', dalt: 'camisa', baix: 'faldilla', peus: 'shoes01', imc: 28.5, forma: { malucs: .35, panxa: .3 }, c: ['#6a4a30', '#2f6f73', '#3a3440', '#ffffff'] },
+  avia: { dona: 1, vell: 1, ull: 'blue', pels: BLANCS, ulls: TOTS, sense: ['musculat', 'atletic', 'espatlles', 'corbes'], cabell: 'short02', dalt: 'jersei', baix: 'faldilla', peus: 'shoes01', c: ['#d2cec6', '#7f2f3b', '#4a4f45', '#ffffff'] },
+  prim: { ull: 'green', pels: CLARS, ulls: TOTS, sense: ['corbes', 'malucs', 'rodo'], cabell: 'short02', dalt: 'dessuadora', baix: 'texans', peus: 'shoes05', c: ['#46301f', '#c99a3c', '#5d7892', '#ffffff'] },
+  xicot: { ull: 'brown', pels: NEGRES, ulls: ['brown', 'brownlight'], sense: ['corbes', 'malucs'], cabell: 'short01', dalt: 'polo', baix: 'vestir', peus: 'shoes05', c: ['#17130f', '#46505a', '#8b7d67', '#ffffff'] },
+  alt: { ull: 'brown', pels: NEGRES, ulls: ['brown'], sense: ['corbes', 'malucs'], barba: 1, alt: 1.86, cabell: 'afro01', dalt: 'samarreta', baix: 'curts', peus: 'shoes05', c: ['#17130f', '#d9a93b', '#46505a', '#ffffff'] },
+  panxa: { ull: 'blue', pels: [...CLARS, '#6e6963'], ulls: TOTS, sense: ['corbes', 'malucs', 'musculat', 'atletic', 'prim'], barba: 1, imc: 28.5, forma: { panxa: .9, cintura: .2 }, cabell: 'short01', dalt: 'camisa', estampat: 2, baix: 'texans', peus: 'shoes01', c: ['#46301f', '#8a3a34', '#3b5573', '#ffffff'] },
+  gran: { vell: 1, ull: 'grey', pels: BLANCS, ulls: TOTS, sense: ['musculat', 'corbes', 'malucs', 'atletic'], cabell: 'short02', dalt: 'jersei', baix: 'vestir', peus: 'shoes01', c: ['#9b9690', '#4d6350', '#6b5d4c', '#ffffff'] },
+  avi: { vell: 1, ull: 'brown', pels: BLANCS, ulls: ['brown'], sense: ['musculat', 'corbes', 'malucs', 'atletic', 'prim'], barba: 1, imc: 27.5, forma: { fort: .3, panxa: .2 }, cabell: 'short01', dalt: 'polo', baix: 'vestir', peus: 'shoes01', c: ['#6e6963', '#33475a', '#8b7d67', '#ffffff'] },
 }
 const ORDRE = Object.keys(PECES)
 const r = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true }); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1
@@ -64,7 +66,7 @@ const gt = new THREE.CanvasTexture(gc); gt.wrapS = gt.wrapT = THREE.RepeatWrappi
 const terra = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ map: gt, roughness: 1 })); terra.rotation.x = -Math.PI / 2; terra.receiveShadow = true; esc.add(terra)
 const tl = new THREE.TextureLoader(), cau = {}
 const tex = (n, color = true) => cau[n] ??= (t => { t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (color) t.colorSpace = THREE.SRGBColorSpace; return t })(tl.load(`textures/${n}.webp?v=${VER}`))
-const VER = '7' + (location.hostname === 'localhost' ? P.get('x') ?? '' : ''), gl = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), carrega = u => {     // a la web, els models van amb gzip (.glbz): el servidor no els comprimeix, i pesen un 40 % menys
+const VER = '8' + (location.hostname === 'localhost' ? P.get('x') ?? '' : ''), gl = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), carrega = u => {     // a la web, els models van amb gzip (.glbz): el servidor no els comprimeix, i pesen un 40 % menys
     if (!location.pathname.startsWith('/persones/')) return gl.loadAsync(u)
     return fetch(u.replace('.glb', '.glbz')).then(r => { if (!r.ok) throw Error(u + ' ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() }).then(b => gl.parseAsync(b, 'models/'))
   }
@@ -148,7 +150,7 @@ function ulls(p, o) {
 }
 async function fes(q) {
   if (gent[q]) return gent[q]
-  const [g, info] = await Promise.all([carrega(`models/${q}.glb?v=${VER}`), fetch(`models/${q}.json?v=${VER}`).then(x => x.json())]), p = { q, info, arrel: new THREE.Group(), peca: {}, pell: {}, morfs: [], esc: { value: 1 }, cames: { value: new THREE.Vector4() }, migZ: { value: 0 }, uPeu: { value: 1e9 }, uFalda: { value: 1e9 }, est: { ...structuredClone(INI[q]), ...FORMA0, ...INI[q].forma, alt: INI[q].alt ?? info.alt, imc: INI[q].imc ?? imcDe(info, 0) }, mats: {} }
+  const [g, info] = await Promise.all([carrega(`models/${q}.glb?v=${VER}`), fetch(`models/${q}.json?v=${VER}`).then(x => x.json())]), p = { q, info, arrel: new THREE.Group(), peca: {}, pell: {}, morfs: [], esc: { value: 1 }, cames: { value: new THREE.Vector4() }, migZ: { value: 0 }, uPeu: { value: 1e9 }, uFalda: { value: 1e9 }, clarCab: { value: new THREE.Color() }, est: { ...structuredClone(INI[q]), ...FORMA0, ...INI[q].forma, alt: INI[q].alt ?? info.alt, imc: INI[q].imc ?? imcDe(info, 0) }, mats: {} }
   g.scene.traverse(o => {
     if (!o.isMesh) return
     const n = o.material.name; o.frustumCulled = false; o.castShadow = o.receiveShadow = true; let m
@@ -157,7 +159,11 @@ async function fes(q) {
     else if (n === 'dents' || n === 'llengua') { m = new THREE.MeshStandardMaterial({ map: n === 'dents' ? null : tex(n), color: n === 'dents' ? '#f3ece0' : '#b98a86', roughness: .3, polygonOffset: true, polygonOffsetFactor: 3, polygonOffsetUnits: 40, emissive: n === 'dents' ? '#3a342e' : '#000' }); o.castShadow = o.receiveShadow = false; (p.boca ??= []).push(o) }
     else if (n === 'celles') { m = p.mats.celles = new THREE.MeshStandardMaterial({ map: tex(info.celles), transparent: true, depthWrite: false, roughness: .9 }); o.castShadow = false }
     else if (n === 'pestanyes') { m = new THREE.MeshStandardMaterial({ map: tex('pestanyes'), color: '#1a1210', opacity: INI[q].dona ? .9 : .45, transparent: true, depthWrite: false, roughness: .9, side: 2 }); o.castShadow = false }
-    else if (n.startsWith('cabell_')) { m = p.mats.cabell ??= {}; m = m[n] = new THREE.MeshPhysicalMaterial({ alphaTest: .42, alphaToCoverage: true, roughness: n.endsWith('afro01') ? 1 : .5, specularIntensity: n.endsWith('afro01') ? .15 : 1, anisotropy: n.endsWith('afro01') ? 0 : .6, anisotropyRotation: Math.PI / 2, side: 2 }); p.peca['cabell:' + n.slice(7)] = o }
+    else if (n.startsWith('cabell_')) { m = p.mats.cabell ??= {}; m = m[n] = new THREE.MeshPhysicalMaterial({ alphaTest: .42, alphaToCoverage: true, roughness: n.endsWith('afro01') ? 1 : .5, specularIntensity: n.endsWith('afro01') ? .15 : 1, anisotropy: n.endsWith('afro01') ? 0 : .6, anisotropyRotation: Math.PI / 2, side: 2 }); p.peca['cabell:' + n.slice(7)] = o
+      m.customProgramCacheKey = () => 'cabell'; m.onBeforeCompile = s => { s.uniforms.uClar = p.clarCab; s.fragmentShader = 'uniform vec3 uClar;\n' + s.fragmentShader.replace('#include <map_fragment>', `#ifdef USE_MAP
+        vec4 sampledDiffuseColor = texture2D(map, vMapUv); 
+        diffuseColor.a *= sampledDiffuseColor.a; diffuseColor.rgb = sampledDiffuseColor.rgb * mix(diffuseColor.rgb, uClar, smoothstep(.1, .8, sampledDiffuseColor.r) * .6);
+        #endif`) } }
     else if (n.startsWith('sabates_')) { m = p.mats[n] = new THREE.MeshStandardMaterial({ map: tex(n.slice(8)), roughness: .6 }); m.onBeforeCompile = s => { s.uniforms.uPeu = p.uPeu; s.vertexShader = 'varying float vAlt;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAlt = position.y;'); s.fragmentShader = 'varying float vAlt; uniform float uPeu;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif (vAlt > uPeu) discard;') }; p.peca['peus:' + n.slice(8)] = o }
     else { const k = n.slice(5); m = o.material; p.peca[(Object.keys(PECES.dalt.op).some(x => geo(x) === k) ? 'dalt:' : 'baix:') + k] = o }
     o.material = m; if (o.morphTargetDictionary) p.morfs.push(o)
@@ -238,7 +244,7 @@ function vesteix(p) {
     if (ROBA[k].fil) u.uFil.value.set(ROBA[k].fil); else u.uFil.value.copy(c).multiplyScalar(clar(c) > .25 ? .72 : 1.5); u.uBoto.value.set(clar(c) > .45 && k !== 'dessuadora' ? '#b9b2a4' : '#e9e4d8'); u.uEst.value = a === 'dalt' ? e.estampat ?? 0 : 0; u.uCol2.value.set(clar(c) > .3 ? '#2c3a4d' : '#e6dfd0')
   }
   const t = [...(ROBA[e.dalt].tapa ?? []), ...(ROBA[e.baix].tapa ?? [])]; for (const [z, o] of Object.entries(p.pell)) o.visible = !t.includes(z)
-  const mc = p.mats.cabell['cabell_' + e.cabell]; if (mc && !mc.map) { mc.map = tex('cabell_' + e.cabell); mc.needsUpdate = true } Object.values(p.mats.cabell).forEach(m => m.color.set(e.c[0]))
+  const mc = p.mats.cabell['cabell_' + e.cabell]; if (mc && !mc.map) { mc.map = tex('cabell_' + e.cabell); mc.needsUpdate = true } Object.values(p.mats.cabell).forEach(m => m.color.set(e.c[0])); p.clarCab.value.set(CABELLS[e.c[0]][1])
   p.cuir.color.value.set(e.c[0]); p.cuir.k.value = e.cabell === 'cap' ? .25 : 1; p.cuir.barba.value = [0, .6, 1.25][e.barba ?? 0]; p.mats.celles.color.set(e.c[0]).multiplyScalar(.7); p.mats.ulls.map = tex('ull_' + e.ull)
   for (const k in PECES.peus.op) p.mats['sabates_' + k].color.set(e.c[3])
   for (const o of p.morfs) for (const k in TRETS) if (k in o.morphTargetDictionary) o.morphTargetInfluences[o.morphTargetDictionary[k]] = e[k] ?? 0
@@ -264,8 +270,9 @@ function enquadra(cara) {
 let sol = QUI[qui] ? qui : 'jove', tipusTriat = ''
 for (const [k, op] of Object.entries(TRIA)) { for (const [v, n] of Object.entries(op)) $(k).add(new Option(n, v)); $(k).onchange = () => { const v = Object.keys(TRIA).map(x => $(x).value || QUI[sol][Object.keys(TRIA).indexOf(x)]); posa(Object.keys(QUI).find(q => QUI[q].every((x, i) => x === v[i]))) } }
 $('grup').onclick = () => posa('totes')
-ORDRE.forEach((k, i) => { const d = document.createElement('div'); d.className = 'fila'; d.innerHTML = `<label><span>${PECES[k].nom}</span><select data-k="${k}"><option value="" hidden>Diversos</option>${Object.entries(PECES[k].op).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label><input type="color" data-i="${i}" aria-label="Color: ${PECES[k].nom}">`; $('peces').append(d)
-  d.querySelector('select').onchange = e => { act.forEach(p => { if (te(p, k, e.target.value)) { p.est[k] = e.target.value; vesteix(p) } }); pinta() }; d.querySelector('input').oninput = e => { act.forEach(p => { p.est.c[i] = e.target.value; vesteix(p) }) } })
+ORDRE.forEach((k, i) => { const d = document.createElement('div'); d.className = 'fila'; d.innerHTML = `<label><span>${PECES[k].nom}</span><select data-k="${k}"><option value="" hidden>Diversos</option>${Object.entries(PECES[k].op).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>${k === 'cabell' ? `<div class="tons" role="group" aria-label="Color del cabell">${Object.entries(CABELLS).map(([c, [n, l]]) => `<button type="button" data-to="${c}" title="${n}" aria-label="${n}" style="background:linear-gradient(135deg,${l},${c} 70%)"></button>`).join('')}</div>` : `<input type="color" data-i="${i}" aria-label="Color: ${PECES[k].nom}">`}`; $('peces').append(d)
+  d.querySelectorAll('[data-to]').forEach(b => b.onclick = () => { act.forEach(p => { p.est.c[0] = b.dataset.to; vesteix(p) }); pinta() })
+  d.querySelector('select').onchange = e => { act.forEach(p => { if (te(p, k, e.target.value)) { p.est[k] = e.target.value; vesteix(p) } }); pinta() }; const inp = d.querySelector('input'); if (inp) inp.oninput = e => { act.forEach(p => { p.est.c[i] = e.target.value; vesteix(p) }) } })
 { const d = document.createElement('div'); d.innerHTML = `<label><span>Estampat de dalt</span><select id="estampat" style="width:100%">${ESTAMPAT.map((n, i) => `<option value="${i}">${n}</option>`).join('')}</select></label>`; $('peces').append(d); $('estampat').onchange = e => act.forEach(p => { p.est.estampat = +e.target.value; vesteix(p) }) }
 for (const [k, n] of Object.entries(TRETS)) { const l = document.createElement('label'); l.innerHTML = `<span>${n}</span><input type="range" id="${k}" min="-1" max="1" step=".05" value="0">`; $('trets').append(l); l.lastChild.oninput = e => act.forEach(p => { p.est[k] = +e.target.value; vesteix(p) }) }
 for (const [k, n] of Object.entries(ULLS)) $('ull').add(new Option(n, k)); BARBA.forEach((n, i) => $('barba').add(new Option(n, i)))
@@ -274,7 +281,7 @@ $('atzarcara').onclick = () => { for (const p of act) { for (const k in TRETS) p
 function pinta() {
   { const e = act[0].est; for (const k in TRETS) $(k).value = e[k] ?? 0; $('ull').value = e.ull; $('barba').value = e.barba ?? 0; $('barba').parentElement.hidden = act.every(p => INI[p.q].dona); $('estampat').value = e.estampat ?? 0; }
   Object.keys(TRIA).forEach((k, i) => { $(k).value = qui === 'totes' ? '' : QUI[qui][i] }); $('grup').setAttribute('aria-pressed', qui === 'totes'); document.querySelectorAll('select[data-k]').forEach(s => { for (const o of s.options) o.hidden = !o.value || !act.some(p => te(p, s.dataset.k, o.value)) }); const e = act[0].est, mix = k => act.every(p => p.est[k] === e[k])
-  document.querySelectorAll('select[data-k]').forEach(s => s.value = mix(s.dataset.k) ? e[s.dataset.k] : ''); document.querySelectorAll('input[data-i]').forEach(s => s.value = e.c[s.dataset.i])
+  document.querySelectorAll('select[data-k]').forEach(s => s.value = mix(s.dataset.k) ? e[s.dataset.k] : ''); document.querySelectorAll('input[data-i]').forEach(s => s.value = e.c[s.dataset.i]); document.querySelectorAll('[data-to]').forEach(b => b.setAttribute('aria-pressed', act.every(p => p.est.c[0] === b.dataset.to)))
   $('peu').textContent = act.length > 1 ? 'La roba i els colors valen per a tothom' : ''; $('mides').hidden = act.length > 1; $('alt').value = e.alt; $('imc').value = e.imc; for (const k in FORMA) $('f-' + k).value = e[k]; $('f-pit').parentElement.hidden = !act[0].info.efecte.pit; $('tipus').value = e.tipus ?? ''; diu()
 }
 const num = (x, n) => x.toFixed(n).replace('.', ',')
