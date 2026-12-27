@@ -74,7 +74,7 @@ useHead({ htmlAttrs: { class: 'p-lluna' } })
   <section class="banda">
     <div class="wrap">
       <h2>La Vet, per fora</h2>
-      <p class="text">L'aigua no s'acaba a la vall. La Vet la segueix fins a Nimbus, on surt a volar amb un vestit que no és seu, i fins a Cabal, on els dipòsits són a l'aire lliure i no s'hi pot respirar.</p>
+      <p class="text">L'aigua no s'acaba a la vall. La Vet la segueix fins a Nimbus, on surt a volar amb un vestit que no és seu, i fins a Cabal, fora de la vall, on ja no s'hi respira.</p>
       <div class="gallery">
         <figure class="full"><a class="zoom" href="/img/lluna-grisa/nimbus.webp"><img src="/img/lluna-grisa/nimbus-1280.webp" srcset="/img/lluna-grisa/nimbus-1280.webp 1280w, /img/lluna-grisa/nimbus.webp 1920w" sizes="(max-width: 1180px) 100vw, 1150px" width="1920" height="1080" loading="lazy" alt="La Vet flota a l'espai, d'esquena, amb un vestit blanc que porta el número 41; al davant, una estació en forma de roda amb glaç a dalt de tot, i a sota, la lluna grisa"></a><figcaption>Nimbus. El vestit és del 41; qui hi va a dins, no.</figcaption></figure>
         <figure><a class="zoom" href="/img/lluna-grisa/cabal.webp"><img src="/img/lluna-grisa/cabal-1280.webp" width="1280" height="720" loading="lazy" alt="La Vet, petita, camina per un pla de pols entre dipòsits enormes: un de fusta amb cèrcols i un de metall amb una ratlla blava"></a><figcaption>Cabal, el camp de dipòsits.</figcaption></figure>
