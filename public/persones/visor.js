@@ -64,19 +64,30 @@ const gt = new THREE.CanvasTexture(gc); gt.wrapS = gt.wrapT = THREE.RepeatWrappi
 const terra = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ map: gt, roughness: 1 })); terra.rotation.x = -Math.PI / 2; terra.receiveShadow = true; esc.add(terra)
 const tl = new THREE.TextureLoader(), cau = {}
 const tex = (n, color = true) => cau[n] ??= (t => { t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (color) t.colorSpace = THREE.SRGBColorSpace; return t })(tl.load(`textures/${n}.webp?v=${VER}`))
-const VER = '6' + (location.hostname === 'localhost' ? P.get('x') ?? '' : ''), gl = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), carrega = u => gl.loadAsync(u)
+const VER = '7' + (location.hostname === 'localhost' ? P.get('x') ?? '' : ''), gl = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), carrega = u => {     // a la web, els models van amb gzip (.glbz): el servidor no els comprimeix, i pesen un 40 % menys
+    if (!location.pathname.startsWith('/persones/')) return gl.loadAsync(u)
+    return fetch(u.replace('.glb', '.glbz')).then(r => { if (!r.ok) throw Error(u + ' ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() }).then(b => gl.parseAsync(b, 'models/'))
+  }
 let mov, movInfo, refPelvis
 const gent = {}
 const DET = await fetch(`textures/detalls.json?v=${VER}`).then(x => x.json())
 // la roba: gra de la tela + dibuix de la peça (detalls.py) + vores (canalé i pespunts) segons la distància a la vora, que porta la malla a uv1.
 // De la part de baix, el tros que queda sota la de dalt no es dibuixa: així no la pot travessar, amb cap forma ni moviment
+const FALDA = ['faldilla', 'curta', 'llarga']
+// faldilla: per davant la tela va tibant de la cama més avançada, i per darrere, de la més endarrerida
+const TIBA = `mat4 mL = getBoneMatrix(uCames.x), mR = getBoneMatrix(uCames.y), nL = getBoneMatrix(uCames.z), nR = getBoneMatrix(uCames.w); mat4 mX = getBoneMatrix(skinIndex.x), mY = getBoneMatrix(skinIndex.y), mZ = getBoneMatrix(skinIndex.z), mW = getBoneMatrix(skinIndex.w);
+  vec4 sV = bindMatrix * vec4(transformed, 1.), sO = vec4(0.); float wC = 0., wP = 0.;
+  for (int i = 0; i < 4; i++) { float b = skinIndex[i], w = skinWeight[i]; if (b == uCames.x || b == uCames.y) wC += w; else if (b == uCames.z || b == uCames.w) wP += w; else sO += w * (getBoneMatrix(b) * sV); }
+  vec3 pL = (bindMatrixInverse * (sO + wC * (mL * sV) + wP * (nL * sV))).xyz, pR = (bindMatrixInverse * (sO + wC * (mR * sV) + wP * (nR * sV))).xyz, pM = (bindMatrixInverse * (mX * sV * skinWeight.x + mY * sV * skinWeight.y + mZ * sV * skinWeight.z + mW * sV * skinWeight.w)).xyz;
+  float dv = smoothstep(-1.2, 1.2, (position.z - uMigZ) / (.15 * uEsc)), dif = pL.z - pR.z, sm = sqrt(dif * dif + .0009), za = .5 * (pL.z + pR.z + sm), zd = .5 * (pL.z + pR.z - sm); pM.z = mix(pM.z, mix(zd, za, dv), .85 * min(1., wC + wP)); pM.y = mix(pM.y, .5 * (pL.y + pR.y), .6); transformed = pM;`
 function teixit(p, k) {
   const R = ROBA[k], [t, rep, f] = R.gra, nt = tex(t + '_n', false).clone(); nt.repeat.set(rep * 4, rep * 4); nt.needsUpdate = true; const baix = k in PECES.baix.op
   const m = new THREE.MeshStandardMaterial({ normalMap: nt, normalScale: new THREE.Vector2(f, f), roughness: k === 'camisa' || k === 'vestir' ? .82 : .95, side: 2, vertexColors: true }), net = n => { const x = tex(n, false); x.wrapS = x.wrapT = THREE.ClampToEdgeWrapping; return x }
-  p.vora ??= { value: 1e9 }; const u = m.userData.u = { uDetN: { value: net(`det_${R.det ?? k}_n`) }, uDetM: { value: net(`det_${R.det ?? k}_m`) }, uRect: { value: new THREE.Vector4(...DET[R.det ?? k]) }, uPunt: { value: new THREE.Vector3(...R.punt) }, uCus: { value: new THREE.Vector2(R.cus ?? 0, R.puny ?? R.cus ?? 0) }, uFil: { value: new THREE.Color() }, uBoto: { value: new THREE.Color('#e9e4d8') }, uEst: { value: 0 }, uCol2: { value: new THREE.Color() }, uVora: baix ? p.vora : { value: 1e9 } }
+  p.vora ??= { value: 1e9 }; const u = m.userData.u = { uDetN: { value: net(`det_${R.det ?? k}_n`) }, uDetM: { value: net(`det_${R.det ?? k}_m`) }, uRect: { value: new THREE.Vector4(...DET[R.det ?? k]) }, uPunt: { value: new THREE.Vector3(...R.punt) }, uCus: { value: new THREE.Vector2(R.cus ?? 0, R.puny ?? R.cus ?? 0) }, uFil: { value: new THREE.Color() }, uBoto: { value: new THREE.Color('#e9e4d8') }, uEst: { value: 0 }, uCol2: { value: new THREE.Color() }, uVora: baix ? p.vora : { value: 1e9 }, uBaix: { value: +baix }, uEsc: p.esc, uCames: p.cames, uMigZ: p.migZ }
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, u)
-    s.vertexShader = 'attribute vec2 uv1; attribute vec2 uv2; uniform vec4 uRect; varying vec2 vDet, vVora, vTela, vRep; varying float vAlt;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAlt = position.y; vDet = (uv - uRect.xy) * uRect.zw; vVora = uv1; vTela = uv * 4.; vRep = vec2(uv2.x, uv2.y);')
+    if (FALDA.includes(k)) s.vertexShader = 'uniform vec4 uCames; uniform float uMigZ;\n' + s.vertexShader.replace('#include <skinning_vertex>', TIBA)
+    s.vertexShader = 'uniform float uVora, uBaix, uEsc; attribute vec2 uv1; attribute vec2 uv2; uniform vec4 uRect; varying vec2 vDet, vVora, vTela, vRep; varying float vAlt;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAlt = position.y; vDet = (uv - uRect.xy) * uRect.zw; vVora = uv1; vTela = uv * 4.; vRep = vec2(uv2.x, uv2.y);').replace('#include <project_vertex>', '#include <project_vertex>\nif (uBaix > .5) gl_Position = projectionMatrix * vec4(mvPosition.xyz * (1. + .06 * smoothstep(uVora - .125 * uEsc, uVora - .075 * uEsc, position.y) / length(mvPosition.xyz)), 1.);')
     s.fragmentShader = `uniform sampler2D uDetN, uDetM; uniform vec3 uPunt, uFil, uBoto, uCol2; uniform vec2 uCus; uniform float uVora; uniform int uEst; varying vec2 vDet, vVora, vTela, vRep; varying float vAlt;
       float quina(vec2 v) { return floor(v.x / 20. + .001); }
       float ampPunt(float k) { return k < .5 ? uPunt.x : k < 1.5 ? uPunt.y : k < 2.5 ? uPunt.z : 0.; }
@@ -96,14 +107,25 @@ function teixit(p, k) {
       .replace('#include <normal_fragment_maps>', `vec3 mapN = texture2D(normalMap, vNormalMapUv).xyz * 2. - 1.; mapN.xy *= normalScale; vec3 dn = texture2D(uDetN, vDet).xyz * 2. - 1.; mapN.xy += dn.xy / max(dn.z, .3); normal = normalize(tbn * mapN);
         if (dV < .08) { vec2 vx = dFdx(vVora), vy = dFdy(vVora); if (abs(vx.x) + abs(vy.x) < .5) { float h0 = vorera(vVora, prim), hx = vorera(vVora + vx, prim) - h0, hy = vorera(vVora + vy, prim) - h0; vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float de = dot(sx, r1) * faceDirection; normal = normalize(abs(de) * normal - sign(de) * (hx * r1 + hy * r2)); } }`)
   }
-  m.customProgramCacheKey = () => 'teixit'; return m
+  m.customProgramCacheKey = () => 'teixit' + FALDA.includes(k)
+  if (FALDA.includes(k)) { const d = m.userData.ombra = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); d.onBeforeCompile = s => { s.uniforms.uCames = p.cames; s.uniforms.uEsc = p.esc; s.uniforms.uMigZ = p.migZ; s.vertexShader = 'uniform vec4 uCames; uniform float uEsc, uMigZ;\n' + s.vertexShader.replace('#include <skinning_vertex>', TIBA) }; d.customProgramCacheKey = () => 'tiba' }
+  return m
 }
 function vores(p) {      // l'alçada del baix de cada peça de dalt, en les unitats de la malla (en repòs)
   const box = o => { const a = o.geometry.attributes.position; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = a.getY(i); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y) } return [x0, x1, y0, y1] }
-  const u = (box(p.pell.cap)[3] - box(p.peca['peus:shoes01'])[2]) / p.info.alt; p.hem = {}
+  const u = (box(p.pell.cap)[3] - box(p.peca['peus:shoes01'])[2]) / p.info.alt; p.hem = {}; p.esc.value = u; p.camal = {}
+  for (const k of ['pantalons', 'estrets', 'amples']) p.camal[k] = box(p.peca['baix:' + k])[2] + .05 * u     // la sabata, sota el camal, no es dibuixa
+  p.falda = {}; for (const k of FALDA) if (p.peca['baix:' + k]) p.falda[k] = box(p.peca['baix:' + k])[2] + .004 * u
+  { const o = p.peca['baix:pantalons'], b = o.skeleton.bones, i = n => b.findIndex(x => x.name === n), a = o.geometry.attributes.position; p.cames.value.set(i('Bip01_L_Thigh'), i('Bip01_R_Thigh'), i('Bip01_L_Calf'), i('Bip01_R_Calf')); let z = 0; for (let n = 0; n < a.count; n++) z += a.getZ(n) / a.count; p.migZ.value = z }
   for (const k of new Set(Object.keys(PECES.dalt.op).map(geo))) { const o = p.peca['dalt:' + k]; if (!o) continue; const a = o.geometry.attributes.position, [x0, x1] = box(o), c = (x0 + x1) / 2, l = []; for (let i = 0; i < a.count; i++) if (Math.abs(a.getX(i) - c) < .12 * u) l.push(a.getY(i)); p.hem[k] = Math.min(...l) + .07 * u }
 }
 // la pell: relleu propi, llavis més humits, on hi ha cuir cabellut el color del cabell, la barba, i la llum que hi entra una mica (vermellosa, al límit de l'ombra)
+// la cama, de la vora de la faldilla en amunt, es dibuixa com si fos 12 cm més lluny: així el genoll no travessa la tela en caminar
+function cama(p, base) {
+  const m = base.clone(); m.customProgramCacheKey = () => 'cama' + base.customProgramCacheKey()
+  m.onBeforeCompile = s => { base.onBeforeCompile(s); s.uniforms.uFalda = p.uFalda; s.uniforms.uEsc = p.esc; s.vertexShader = 'uniform float uFalda, uEsc;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\ngl_Position = projectionMatrix * vec4(mvPosition.xyz * (1. + .12 * smoothstep(uFalda - .05 * uEsc, uFalda + .01 * uEsc, position.y) / length(mvPosition.xyz)), 1.);') }
+  return m
+}
 function pell(p, info) {
   const m = new THREE.MeshStandardMaterial({ map: tex('pell_' + info.pell), normalMap: tex(`pell_${info.pell}_n`, false), normalScale: new THREE.Vector2(.8, .8), roughness: .58, vertexColors: true, polygonOffset: true, polygonOffsetFactor: 3, polygonOffsetUnits: 40 }); p.cuir = { color: { value: new THREE.Color() }, k: { value: 1 }, barba: { value: 0 } }
   m.customProgramCacheKey = () => 'pell' + !!INI[p.q].dona
@@ -126,17 +148,17 @@ function ulls(p, o) {
 }
 async function fes(q) {
   if (gent[q]) return gent[q]
-  const [g, info] = await Promise.all([carrega(`models/${q}.glb?v=${VER}`), fetch(`models/${q}.json?v=${VER}`).then(x => x.json())]), p = { q, info, arrel: new THREE.Group(), peca: {}, pell: {}, morfs: [], est: { ...structuredClone(INI[q]), ...FORMA0, ...INI[q].forma, alt: INI[q].alt ?? info.alt, imc: INI[q].imc ?? imcDe(info, 0) }, mats: {} }
+  const [g, info] = await Promise.all([carrega(`models/${q}.glb?v=${VER}`), fetch(`models/${q}.json?v=${VER}`).then(x => x.json())]), p = { q, info, arrel: new THREE.Group(), peca: {}, pell: {}, morfs: [], esc: { value: 1 }, cames: { value: new THREE.Vector4() }, migZ: { value: 0 }, uPeu: { value: 1e9 }, uFalda: { value: 1e9 }, est: { ...structuredClone(INI[q]), ...FORMA0, ...INI[q].forma, alt: INI[q].alt ?? info.alt, imc: INI[q].imc ?? imcDe(info, 0) }, mats: {} }
   g.scene.traverse(o => {
     if (!o.isMesh) return
     const n = o.material.name; o.frustumCulled = false; o.castShadow = o.receiveShadow = true; let m
-    if (n.startsWith('pell_')) { m = p.matPell ??= pell(p, info); p.pell[n.slice(5)] = o }
+    if (n.startsWith('pell_')) { m = p.matPell ??= pell(p, info); if (['sobregenoll', 'genoll', 'cama'].includes(n.slice(5))) m = p.matCama ??= cama(p, m); p.pell[n.slice(5)] = o }
     else if (n === 'ulls') m = p.mats.ulls = ulls(p, o)
     else if (n === 'dents' || n === 'llengua') { m = new THREE.MeshStandardMaterial({ map: n === 'dents' ? null : tex(n), color: n === 'dents' ? '#f3ece0' : '#b98a86', roughness: .3, polygonOffset: true, polygonOffsetFactor: 3, polygonOffsetUnits: 40, emissive: n === 'dents' ? '#3a342e' : '#000' }); o.castShadow = o.receiveShadow = false; (p.boca ??= []).push(o) }
     else if (n === 'celles') { m = p.mats.celles = new THREE.MeshStandardMaterial({ map: tex(info.celles), transparent: true, depthWrite: false, roughness: .9 }); o.castShadow = false }
     else if (n === 'pestanyes') { m = new THREE.MeshStandardMaterial({ map: tex('pestanyes'), color: '#1a1210', opacity: INI[q].dona ? .9 : .45, transparent: true, depthWrite: false, roughness: .9, side: 2 }); o.castShadow = false }
     else if (n.startsWith('cabell_')) { m = p.mats.cabell ??= {}; m = m[n] = new THREE.MeshPhysicalMaterial({ alphaTest: .42, alphaToCoverage: true, roughness: n.endsWith('afro01') ? 1 : .5, specularIntensity: n.endsWith('afro01') ? .15 : 1, anisotropy: n.endsWith('afro01') ? 0 : .6, anisotropyRotation: Math.PI / 2, side: 2 }); p.peca['cabell:' + n.slice(7)] = o }
-    else if (n.startsWith('sabates_')) { m = p.mats[n] = new THREE.MeshStandardMaterial({ map: tex(n.slice(8)), roughness: .6 }); p.peca['peus:' + n.slice(8)] = o }
+    else if (n.startsWith('sabates_')) { m = p.mats[n] = new THREE.MeshStandardMaterial({ map: tex(n.slice(8)), roughness: .6 }); m.onBeforeCompile = s => { s.uniforms.uPeu = p.uPeu; s.vertexShader = 'varying float vAlt;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvAlt = position.y;'); s.fragmentShader = 'varying float vAlt; uniform float uPeu;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif (vAlt > uPeu) discard;') }; p.peca['peus:' + n.slice(8)] = o }
     else { const k = n.slice(5); m = o.material; p.peca[(Object.keys(PECES.dalt.op).some(x => geo(x) === k) ? 'dalt:' : 'baix:') + k] = o }
     o.material = m; if (o.morphTargetDictionary) p.morfs.push(o)
   })
@@ -173,9 +195,19 @@ function cos(p) {
   p.arrel.position.y = -p.info.sola[e.peus] * s; p.graus = p.pes < 0 ? -p.pes * p.info.obre.prim : p.pes * p.info.obre.gras; p.graus += Math.max(0, e.fort) * 5 + Math.max(0, e.malucs) * 3
 }
 const Q1 = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), Z = new THREE.Vector3(0, 0, 1)
+// els ossos que retoquem es desen després del moviment i es tornen a lloc abans del següent
+const torna = p => p.ossos?.forEach(x => x.o.quaternion.copy(x.q))
+function desa(p) { p.ossos ??= ['L', 'R'].flatMap(c => ['UpperArm', 'Forearm', 'Hand', 'Thigh', 'Calf', 'Foot'].map(n => ({ n: `Bip01_${c}_${n}`, o: p.arrel.getObjectByName(`Bip01_${c}_${n}`), q: new THREE.Quaternion() }))); p.ossos.forEach(x => x.q.copy(x.o.quaternion)) }
+// la gent gran: passes i braceig més curts. Cada os s'acosta a la seva postura mitjana del moviment
+const PAS_VELL = .7, mitjanes = {}
+function pausat(p) {
+  if (!movInfo.anims[anim]?.v) return
+  const m = mitjanes[anim] ??= (() => { const c = mov.find(c => c.name === anim), o = {}; for (const x of p.ossos) { const t = c.tracks.find(t => t.name === x.n + '.quaternion'); if (!t) continue; const v = t.values, q = new THREE.Vector4(); for (let i = 0; i < v.length; i += 4) { const s = v[i] * v[0] + v[i + 1] * v[1] + v[i + 2] * v[2] + v[i + 3] * v[3] < 0 ? -1 : 1; q.x += s * v[i]; q.y += s * v[i + 1]; q.z += s * v[i + 2]; q.w += s * v[i + 3] } q.normalize(); o[x.n] = new THREE.Quaternion(q.x, q.y, q.z, q.w) } return o })()
+  for (const x of p.ossos) if (m[x.n]) x.o.quaternion.slerp(m[x.n], 1 - PAS_VELL)
+}
 function bracos(p) {     // com més gruix, més oberts: si no, travessarien el cos
   p.arrel.updateMatrixWorld(true)
-  for (const x of p.obre) { x.q.copy(x.o.quaternion); x.o.parent.getWorldQuaternion(Q1); Q2.setFromAxisAngle(Z, p.graus * x.k * Math.PI / 180).multiply(Q1); x.o.quaternion.premultiply(Q1.invert().multiply(Q2)) }
+  for (const x of p.obre) { x.o.parent.getWorldQuaternion(Q1); Q2.setFromAxisAngle(Z, p.graus * x.k * Math.PI / 180).multiply(Q1); x.o.quaternion.premultiply(Q1.invert().multiply(Q2)) }
 }
 const TRETS = { t_nas: 'Nas', t_nasample: 'Amplada del nas', t_mandibula: 'Mandíbula', t_llavis: 'Llavis', t_galtes: 'Galtes' }, BARBA = ['Afaitat', 'De tres dies', 'Curta'], ULLS = { brown: 'Marrons', brownlight: 'Mel', green: 'Verds', blue: 'Blaus', grey: 'Grisos' }
 const clar = c => { const x = new THREE.Color(c); return x.r * .3 + x.g * .59 + x.b * .11 }
@@ -202,7 +234,7 @@ function vesteix(p) {
   const e = p.est
   for (const [k, o] of Object.entries(p.peca)) { const [a, b] = k.split(':'); o.visible = (ROBA[e[a]] ? geo(e[a]) : e[a]) === b }
   for (const a of ['dalt', 'baix']) {
-    const k = e[a], i = a === 'dalt' ? 1 : 2, m = p.mats[k] ??= teixit(p, k), u = m.userData.u, c = m.color.set(e.c[i]); p.peca[a + ':' + geo(k)].material = m
+    const k = e[a], i = a === 'dalt' ? 1 : 2, m = p.mats[k] ??= teixit(p, k), u = m.userData.u, c = m.color.set(e.c[i]); p.peca[a + ':' + geo(k)].material = m; if (m.userData.ombra) p.peca[a + ':' + geo(k)].customDepthMaterial = m.userData.ombra
     if (ROBA[k].fil) u.uFil.value.set(ROBA[k].fil); else u.uFil.value.copy(c).multiplyScalar(clar(c) > .25 ? .72 : 1.5); u.uBoto.value.set(clar(c) > .45 && k !== 'dessuadora' ? '#b9b2a4' : '#e9e4d8'); u.uEst.value = a === 'dalt' ? e.estampat ?? 0 : 0; u.uCol2.value.set(clar(c) > .3 ? '#2c3a4d' : '#e6dfd0')
   }
   const t = [...(ROBA[e.dalt].tapa ?? []), ...(ROBA[e.baix].tapa ?? [])]; for (const [z, o] of Object.entries(p.pell)) o.visible = !t.includes(z)
@@ -210,7 +242,7 @@ function vesteix(p) {
   p.cuir.color.value.set(e.c[0]); p.cuir.k.value = e.cabell === 'cap' ? .25 : 1; p.cuir.barba.value = [0, .6, 1.25][e.barba ?? 0]; p.mats.celles.color.set(e.c[0]).multiplyScalar(.7); p.mats.ulls.map = tex('ull_' + e.ull)
   for (const k in PECES.peus.op) p.mats['sabates_' + k].color.set(e.c[3])
   for (const o of p.morfs) for (const k in TRETS) if (k in o.morphTargetDictionary) o.morphTargetInfluences[o.morphTargetDictionary[k]] = e[k] ?? 0
-  p.vora.value = p.hem[geo(e.dalt)]; cos(p)
+  p.vora.value = p.hem[geo(e.dalt)]; p.uPeu.value = p.camal[geo(e.baix)] ?? 1e9; p.uFalda.value = p.falda[geo(e.baix)] ?? 1e9; cos(p)
 }
 let qui = P.get('qui') ?? 'jove', act = [], anim = P.get('anim') ?? 'Quieta', posat = 0
 const te = (p, k, v) => v === 'cap' || !!p.peca[k + ':' + (ROBA[v] ? geo(v) : v)]
@@ -285,8 +317,8 @@ function pas(ara) {
   const dt = Math.min(.05, (ara - ant) / 1000); ant = ara; t += dt; const v = +$('vel').value
   if (t > parp + .22) parp = t + 1.5 + Math.random() * 4
   const x = t - parp, tanca = x > 0 ? Math.sin(Math.min(1, x / .2) * Math.PI) : 0
-  for (const p of act) { p.obre.forEach(x => x.o.quaternion.copy(x.q)); p.mixer.update(dt * v * (INI[p.q].vell && movInfo.anims[anim].v ? .84 : 1)); bracos(p); seu(p, dt); cara(p, dt, act.indexOf(p)); for (const o of p.morfs) { const d = o.morphTargetDictionary; if ('parpella' in d) o.morphTargetInfluences[d.parpella] = window.__ulls ?? tanca; for (const n in p.expr) if (n in d) o.morphTargetInfluences[d[n]] = p.expr[n] } }
-  if (act.length) gt.offset.y = (gt.offset.y + movInfo.anims[anim].v * act[0].k * act[0].s * v * (INI[act[0].q].vell ? .84 : 1) * dt * 2) % 1     // dues rajoles per metre
+  for (const p of act) { torna(p); p.mixer.update(dt * v * (INI[p.q].vell && movInfo.anims[anim].v ? .84 : 1)); desa(p); if (INI[p.q].vell) pausat(p); bracos(p); seu(p, dt); cara(p, dt, act.indexOf(p)); for (const o of p.morfs) { const d = o.morphTargetDictionary; if ('parpella' in d) o.morphTargetInfluences[d.parpella] = window.__ulls ?? tanca; for (const n in p.expr) if (n in d) o.morphTargetInfluences[d[n]] = p.expr[n] } }
+  if (act.length) gt.offset.y = (gt.offset.y + movInfo.anims[anim].v * act[0].k * act[0].s * v * (INI[act[0].q].vell ? .84 * PAS_VELL : 1) * dt * 2) % 1     // dues rajoles per metre
   ctl.update(); r.render(esc, cam)
 }
 r.setAnimationLoop(pas)     // el navegador l'atura sol quan la pestanya no es veu
