@@ -1,7 +1,7 @@
 // Visites de la web, anònimes, per al panell de Mala Herba Soft: quina pàgina s'obre i, si és la primera, d'on es ve.
 // No es desa res al dispositiu (tret de ?no-em-comptis) ni s'envia cap identificador. Una sessió és una pàgina oberta venint de fora de la web
 // (ho diu el referrer); recarregar o tirar enrere no compta. Els jocs tenen el seu propi recompte.
-// Amb Global Privacy Control o Do Not Track només es compta la sessió, sense dir ni la pàgina ni d'on es ve.
+// Amb Global Privacy Control o Do Not Track només es compta la sessió, sense dir ni la pàgina ni d'on es ve, i cap clic.
 // Ho diu l'avís legal (app/pages/avis-legal.vue): si canvia una cosa, ha de canviar l'altra. Els valors de `v` i `o` els
 // comprova el panell (panell/src/visits.ts).
 (() => {
@@ -16,8 +16,20 @@
 
   const nostre = (h) => /(^|\.)malaherbasoft\.cat$/.test(h);
   const robot = navigator.webdriver || /bot\b|crawl|spider|slurp|headless|lighthouse/i.test(navigator.userAgent);
+  if (!nostre(location.hostname) || robot) return;
+  const nomesSessio = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
+
+  function envia(avis) {
+    const cos = JSON.stringify({ joc: "web", ...avis });
+    if (navigator.sendBeacon?.("/api/e", new Blob([cos], { type: "text/plain" }))) return;
+    fetch("/api/e", { method: "POST", body: cos, keepalive: true }).catch(() => {});
+  }
+
+  // Els clics als enllaços amb data-clic (el cafè del peu), un cop per pàgina
+  if (!nomesSessio) for (const a of document.querySelectorAll("[data-clic]")) a.addEventListener("click", () => envia({ ev: "clic", v: a.dataset.clic }), { once: true });
+
   const tipus = performance.getEntriesByType("navigation")[0]?.type;
-  if (!nostre(location.hostname) || robot || tipus === "reload" || tipus === "back_forward") return;
+  if (tipus === "reload" || tipus === "back_forward") return;
 
   function origen() {
     let h = "";
@@ -29,12 +41,9 @@
     return "altres";
   }
 
-  const nomesSessio = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
   const o = origen();
   if (nomesSessio && o === "dins") return;
   // "/" és "inici"; "/jocs/vesper/", "vesper"; "/avis-legal/", "avis-legal"
   const pagina = location.pathname.split("/").filter(Boolean).pop() ?? "inici";
-  const cos = JSON.stringify({ joc: "web", ev: "visita", ...(nomesSessio ? {} : { v: pagina, o }) });
-  if (navigator.sendBeacon?.("/api/e", new Blob([cos], { type: "text/plain" }))) return;
-  fetch("/api/e", { method: "POST", body: cos, keepalive: true }).catch(() => {});
+  envia({ ev: "visita", ...(nomesSessio ? {} : { v: pagina, o }) });
 })();

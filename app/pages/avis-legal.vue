@@ -23,6 +23,7 @@ useHead({ htmlAttrs: { class: 'p-legal' } })
 
   <h2>Condicions d'ús</h2>
   <p>Mala Herba Soft publica aventures gràfiques en català per jugar al navegador. Els jocs són gratuïts, no tenen anuncis i no cal registrar-se per jugar-hi.</p>
+  <p>Si vols donar suport al projecte, ho pots fer a través de Buy Me a Coffee. Les aportacions són voluntàries i no donen accés a cap contingut extra. Buy Me a Coffee és un servei extern, amb les seves pròpies condicions i política de privacitat: les dades que hi facis servir les tracta Buy Me a Coffee, no aquesta web.</p>
   <p>La web i els jocs s'ofereixen tal com són. Es fa el possible perquè funcionin bé, però no es pot garantir que estiguin sempre disponibles ni lliures d'errors.</p>
 
   <h2>Propietat intel·lectual</h2>
@@ -33,8 +34,8 @@ useHead({ htmlAttrs: { class: 'p-legal' } })
   <p>La responsable del tractament de les dades és la persona titular indicada a dalt. En resum: aquesta web no fa servir galetes, no té anuncis i no et segueix. Només guardem dades que t'identifiquin si tu ens les dones: quan ens escrius o quan crees un compte.</p>
 
   <h3>Visites a la web</h3>
-  <p>Per saber quanta gent passa per la web, quan n'obres una pàgina s'envia un avís anònim al nostre servidor: quina pàgina és i si hi arribes des d'aquesta mateixa web, directament, des d'un cercador, d'una xarxa social, d'itch.io o d'un altre lloc. Només es guarda un comptador per dia, pàgina i procedència. No es desa res al teu dispositiu, no es guarda cap adreça IP, identificador ni hora exacta, i no hi intervé cap servei de tercers.</p>
-  <p>Si el teu navegador té activat Global Privacy Control o Do Not Track, només es compta que algú ha entrat a la web, sense dir a quina pàgina ni des d'on.</p>
+  <p>Per saber quanta gent passa per la web, quan n'obres una pàgina s'envia un avís anònim al nostre servidor: quina pàgina és i si hi arribes des d'aquesta mateixa web, directament, des d'un cercador, d'una xarxa social, d'itch.io o d'un altre lloc. També comptem quants cops es clica el botó de convidar-nos a un cafè. Només es guarda un comptador per dia, pàgina i procedència, i un altre per als clics. No es desa res al teu dispositiu, no es guarda cap adreça IP, identificador ni hora exacta, i no hi intervé cap servei de tercers.</p>
+  <p>Si el teu navegador té activat Global Privacy Control o Do Not Track, només es compta que algú ha entrat a la web, sense dir a quina pàgina ni des d'on, i els clics no es compten.</p>
 
   <h3>Estadístiques de joc</h3>
   <p>Els jocs envien avisos anònims quan comences o continues una partida, quan hi avances (un acte, una missió, una fase, una sala o un final), quan valores una missió, quan demanes una pista a Cota 90 o a Orbital Aqua, i quanta estona hi has jugat. Cada avís diu també si jugues des d'aquesta web, des d'itch.io, amb la versió d'escriptori o des d'un altre lloc. Al servidor només es guarda un comptador per dia, joc, lloc i esdeveniment. No es guarda cap adreça IP, identificador, galeta ni hora exacta, i amb aquestes dades no se't pot identificar.</p>
