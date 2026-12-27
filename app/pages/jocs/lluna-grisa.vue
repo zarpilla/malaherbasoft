@@ -7,7 +7,7 @@ useHead({ htmlAttrs: { class: 'p-lluna' } })
 </script>
 
 <template>
-  <JocAventura :joc="j" :ample="['/img/lluna-grisa/vall.webp', '/img/lluna-grisa/vall-960.webp']" subtitol="Una història de Vesper">
+  <JocAventura :joc="j" :ample="['/img/lluna-grisa/vall.webp', '/img/lluna-grisa/vall-960.webp']" subtitol="Una història de Vesper" :banda-final="false">
   <section>
     <div class="wrap">
       <h2>Una fuita, i prou</h2>
@@ -67,6 +67,18 @@ useHead({ htmlAttrs: { class: 'p-lluna' } })
           <dt>Vet</dt><dd>Doncs apaga els llums.</dd>
         </dl>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda">
+    <div class="wrap">
+      <h2>La Vet, per fora</h2>
+      <p class="text">L'aigua no s'acaba a la vall. La Vet la segueix fins a Nimbus, on surt a volar amb un vestit que no és seu, i fins a Cabal, on els dipòsits són a l'aire lliure i no s'hi pot respirar.</p>
+      <div class="gallery">
+        <figure class="full"><a class="zoom" href="/img/lluna-grisa/nimbus.webp"><img src="/img/lluna-grisa/nimbus-1280.webp" srcset="/img/lluna-grisa/nimbus-1280.webp 1280w, /img/lluna-grisa/nimbus.webp 1920w" sizes="(max-width: 1180px) 100vw, 1150px" width="1920" height="1080" loading="lazy" alt="La Vet flota a l'espai, d'esquena, amb un vestit blanc que porta el número 41; al davant, una estació en forma de roda amb glaç a dalt de tot, i a sota, la lluna grisa"></a><figcaption>Nimbus. El vestit és del 41; qui hi va a dins, no.</figcaption></figure>
+        <figure><a class="zoom" href="/img/lluna-grisa/cabal.webp"><img src="/img/lluna-grisa/cabal-1280.webp" width="1280" height="720" loading="lazy" alt="La Vet, petita, camina per un pla de pols entre dipòsits enormes: un de fusta amb cèrcols i un de metall amb una ratlla blava"></a><figcaption>Cabal, el camp de dipòsits.</figcaption></figure>
+        <figure><a class="zoom" href="/img/lluna-grisa/tempesta.webp"><img src="/img/lluna-grisa/tempesta-1280.webp" width="1280" height="720" loading="lazy" alt="La Vet, amb una mascareta i un llum, enmig d'una tempesta de pols que ho tapa tot"></a><figcaption>El mateix lloc, amb tempesta.</figcaption></figure>
       </div>
       <p class="text">Lluna Grisa és una història de <a href="/jocs/vesper/">Vesper</a>, com <a href="/jocs/cota-90/">Cota 90</a> i <a href="/jocs/orbital-aqua/">Orbital Aqua</a>. No cal haver-hi jugat.</p>
     </div>
